@@ -1,5 +1,5 @@
-# AS - Abrar Shariff Portfolio
+# Abrar Shariff Portfolio
 
-Personal portfolio of Abrar Shariff Mohammed, Business Analyst working with emerging AI, based in Charlotte, NC.
+The AI Scout. Smart AI for Boy Scouts of America, member experience and data.
 
 Live at https://abrarai-dev.github.io/

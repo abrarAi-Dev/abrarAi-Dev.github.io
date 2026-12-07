@@ -4,57 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Abrar Shariff Mohammed. Business Analyst working with emerging AI in Charlotte, NC. Open to AI Prompt Engineer, Agentic AI, Business Analyst and Data Analyst roles.">
+<meta name="description" content="Abrar Shariff Mohammed, The AI Scout. Member Experience and AI Systems Coordinator at Indian Waters Council, Scouting America. Smart AI for member experience and data.">
 <link rel="icon" href="data:,">
-<title>Abrar Shariff | Business Analyst and AI</title>
+<title>Abrar Shariff | The AI Scout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0a0d16; --bg2:#0e1220; --card:rgba(255,255,255,.035); --card2:rgba(255,255,255,.06);
-  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
-  --text:#f4f1ea; --muted:#b6b3ad; --muted2:#8b897f;
-  --accent:#8f83e8; --accent-soft:rgba(143,131,232,.14); --accent-line:rgba(143,131,232,.4);
-  --radius:18px;
+  --bg:#0a0c10; --bg2:#10131b; --card:rgba(255,255,255,.032); --card2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.18);
+  --text:#f3efe4; --muted:#b5b0a1; --muted2:#86816f;
+  --accent:#c9a44e; --accent-soft:rgba(201,164,78,.13); --accent-line:rgba(201,164,78,.45);
+  --green:#7ee2a0;
+  --radius:16px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth; scroll-padding-top:110px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Outfit",system-ui,sans-serif;overflow-x:hidden;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button,[role="button"]{min-height:44px}
-::selection{background:var(--accent);color:#0a0d16}
+::selection{background:var(--accent);color:#14100a}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
-/* ambient background: one quiet gradient wash, nothing animated */
 .ambient{position:fixed;inset:0;pointer-events:none;z-index:0;background:
-  radial-gradient(ellipse 70% 42% at 50% -8%,rgba(143,131,232,.16),transparent 70%),
-  radial-gradient(ellipse 55% 40% at 88% 108%,rgba(64,86,160,.12),transparent 70%),
+  radial-gradient(ellipse 70% 42% at 50% -8%,rgba(201,164,78,.10),transparent 70%),
+  radial-gradient(ellipse 55% 40% at 90% 110%,rgba(52,72,120,.12),transparent 70%),
   linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%)}
 
-/* nav */
-.topbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 20px));z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo-badge{width:42px;height:42px;border-radius:11px;background:linear-gradient(140deg,#6f62d6,#4c439e);display:grid;place-items:center;font-size:15px;font-weight:700;letter-spacing:.04em;color:#fff;border:1px solid rgba(255,255,255,.22);flex:none}
-.logo-name{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
-.logo-name small{display:block;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.22em;color:var(--muted2);font-weight:500;margin-top:2px}
-.pillnav{display:flex;gap:2px;background:rgba(12,15,26,.78);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;padding:5px}
-.pillnav a{text-decoration:none;font-size:13.5px;font-weight:500;padding:9px 14px;border-radius:999px;color:var(--muted);white-space:nowrap;transition:color .2s,background .2s}
+/* header */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(9,11,16,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topbar-in{width:min(1180px,calc(100% - 36px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.logo{display:inline-flex;text-decoration:none;flex:none}
+.logo-badge{width:44px;height:44px;border-radius:11px;background:linear-gradient(140deg,#dcb95e,#97742a);display:grid;place-items:center;font-size:15px;font-weight:700;letter-spacing:.05em;color:#171204;border:1px solid rgba(255,255,255,.25)}
+.pillnav{display:flex;gap:2px}
+.pillnav a{text-decoration:none;font-size:13.5px;font-weight:500;padding:9px 13px;border-radius:999px;color:var(--muted);white-space:nowrap;transition:color .2s,background .2s}
 .pillnav a:hover{background:rgba(255,255,255,.07);color:#fff}
-.open-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--line2);color:var(--text);font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;padding:10px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
-.dot{width:7px;height:7px;border-radius:50%;background:#7ee2a0;flex:none}
-@media(max-width:860px){.pillnav{display:none}.open-pill{font-size:10px;padding:9px 11px}.logo-name small{display:none}}
+.pillnav a.active{background:var(--accent-soft);color:#ecd28a}
+.menu-btn{display:none;background:rgba(255,255,255,.04);border:1px solid var(--line2);color:var(--text);border-radius:10px;padding:10px 16px;font-family:"Outfit",sans-serif;font-size:14px;font-weight:600;cursor:pointer}
+@media(max-width:1020px){
+  .menu-btn{display:inline-flex;align-items:center;gap:8px}
+  .pillnav{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;gap:2px;background:#10131d;border:1px solid var(--line2);border-radius:14px;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+  .topbar.menu-open .pillnav{display:flex}
+  .pillnav a{padding:12px 14px;border-radius:9px;font-size:15px}
+}
 
 main{position:relative;z-index:1}
 .wrap{width:min(1180px,calc(100% - 36px));margin:0 auto}
+.view{display:none;padding:138px 0 30px}
+.view.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view h1:focus,.view h2:focus{outline:none}
 
-/* hero */
-.hero{padding:168px 0 20px;position:relative}
-.hero-eyebrow{display:flex;align-items:center;gap:12px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:28px}
-.hero-eyebrow::before{content:"";width:36px;height:1px;background:var(--accent)}
-h1{font-size:clamp(52px,8.5vw,96px);line-height:.98;letter-spacing:-.03em;margin:0;font-weight:700}
-h1 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--accent);letter-spacing:-.01em}
-.hero-sub{max-width:660px;font-size:clamp(17px,2vw,19.5px);color:var(--muted);margin:28px 0 0;font-weight:400}
-.hero-sub strong{color:var(--text);font-weight:600}
+/* shared */
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:26px}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--accent)}
+h1{font-size:clamp(46px,7.5vw,84px);line-height:1.0;letter-spacing:-.03em;margin:0;font-weight:700}
+h1 em,h2 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--accent);letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,44px);line-height:1.1;margin:0 0 14px;letter-spacing:-.025em;font-weight:700}
+.lede{max-width:680px;font-size:clamp(17px,2vw,19.5px);color:var(--muted);margin:26px 0 0}
+.lede strong{color:var(--text);font-weight:600}
+.sec-intro{color:var(--muted);max-width:680px;font-size:17px;margin:0 0 34px}
 .role-line{margin-top:22px;font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.1em;color:var(--muted2)}
 .role-line b{color:var(--text);font-weight:600}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
@@ -62,35 +71,59 @@ h1 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var
 .btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.04)}
 .btn.primary{background:var(--text);color:#0c0f18;border-color:var(--text)}
 .btn.primary:hover{background:#fff}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:64px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.btn.gold{background:var(--accent);border-color:var(--accent);color:#171204}
+.btn.gold:hover{background:#dcb95e}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:var(--accent);text-decoration:none;padding:10px 0;margin-bottom:18px}
+.back-link:hover{text-decoration:underline}
+.block{margin-top:64px}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.block-head h2{margin:0;font-size:clamp(26px,3.4vw,36px)}
+.block-head a.more{font-weight:600;font-size:14.5px;color:var(--accent);text-decoration:none;white-space:nowrap}
+.block-head a.more:hover{text-decoration:underline}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:58px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
 .stat{background:var(--bg2);padding:22px 20px}
 .stat b{font-size:30px;font-weight:700;display:block;line-height:1;letter-spacing:-.02em}
 .stat b.word{font-size:19px;padding-top:6px}
 .stat span{font-size:11px;color:var(--muted2);font-family:"JetBrains Mono",monospace;letter-spacing:.06em;display:block;margin-top:9px;line-height:1.5}
 
-/* sections */
-section{padding:96px 0 8px}
-.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
-.sec-num{font-family:"JetBrains Mono",monospace;color:var(--muted2);font-size:12px;letter-spacing:.18em;font-weight:500}
-.sec-num::after{content:"";display:inline-block;width:44px;height:1px;background:var(--line2);vertical-align:middle;margin-left:12px}
-h2{font-size:clamp(32px,4.5vw,46px);line-height:1.08;margin:6px 0 14px;letter-spacing:-.025em;font-weight:700}
-h2 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--accent)}
-.sec-intro{color:var(--muted);max-width:660px;font-size:17px;margin:0 0 34px}
-.reveal{opacity:1;transform:none}
-.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
-.js .reveal.in{opacity:1;transform:none}
-
-/* about */
-.about-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:20px}
-@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+/* panels and cards */
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
 .panel p{color:var(--muted);margin:0 0 16px;font-size:16.5px}
 .panel p strong{color:var(--text);font-weight:600}
 .panel p:last-child{margin-bottom:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+.card{border-radius:var(--radius);padding:26px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;position:relative;transition:border-color .25s ease,background .25s ease}
+.card:hover{border-color:var(--line2);background:var(--card2)}
+.card .idx{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--muted2)}
+.card h3{margin:2px 0 0;font-size:19px;font-weight:600;line-height:1.3;letter-spacing:-.01em;padding-right:56px}
+.card h3.plain{padding-right:0}
+.card p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.card .go{font-weight:600;font-size:14px;color:var(--accent);text-decoration:none;display:inline-flex;gap:6px;align-items:center;padding:6px 0}
+.card .go:hover{text-decoration:underline}
+.metric{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted2);letter-spacing:.05em}
+.badge{position:absolute;top:22px;right:22px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.09em;padding:4px 8px;border-radius:999px;font-weight:600;color:var(--muted2);border:1px solid var(--line)}
+.badge.live{color:var(--green);border-color:rgba(126,226,160,.35)}
+.badge.code{color:#ecd28a;border-color:var(--accent-line);background:var(--accent-soft)}
+.link-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.link-btn{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;padding:9px 13px;border-radius:9px;text-decoration:none;border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.03);transition:border-color .2s,background .2s;line-height:1.2}
+.link-btn:hover{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.06)}
+.link-btn.primary{background:var(--text);color:#0c0f18;border-color:var(--text)}
+.link-btn.primary:hover{background:#fff;border-color:#fff}
+.link-btn.subtle{color:var(--muted);font-weight:500}
+.note{font-size:13px;color:var(--muted2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:rgba(255,255,255,.02);line-height:1.45}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:20px}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+.quote{border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:var(--radius);padding:28px 30px;margin:22px 0}
+.quote p{font-family:"Newsreader",serif;font-style:italic;font-size:clamp(19px,2.4vw,23px);line-height:1.5;color:var(--text);margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chip{font-family:"JetBrains Mono",monospace;font-size:11.5px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted)}
-.chip:first-child{background:var(--accent-soft);border-color:var(--accent-line);color:#d9d4ff}
 .fact-list{display:flex;flex-direction:column;padding:14px 30px}
 .fact{padding:15px 0;border-bottom:1px solid var(--line)}
 .fact:last-child{border-bottom:none}
@@ -101,8 +134,7 @@ h2 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var
 
 /* skills */
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.bcard{border-radius:var(--radius);padding:28px;border:1px solid var(--line);background:var(--card);transition:border-color .25s ease,background .25s ease}
-.bcard:hover{border-color:var(--line2);background:var(--card2)}
+.bcard{border-radius:var(--radius);padding:28px;border:1px solid var(--line);background:var(--card)}
 .bcard h3{margin:0 0 6px;font-size:20px;font-weight:600;letter-spacing:-.01em}
 .bcard p{margin:0 0 18px;color:var(--muted2);font-size:14px}
 .span7{grid-column:span 7}.span5{grid-column:span 5}.span6{grid-column:span 6}
@@ -110,70 +142,52 @@ h2 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tag{font-size:13px;font-weight:500;padding:7px 12px;border-radius:8px;background:rgba(255,255,255,.045);border:1px solid var(--line);color:var(--muted)}
 .tag.hot{background:var(--text);color:#0c0f18;border-color:var(--text);font-weight:600}
+.svc{display:flex;flex-direction:column}
+.svc-row{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:24px 4px;border-bottom:1px solid var(--line)}
+.svc-row:last-child{border-bottom:none}
+.svc-row .n{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:13px;padding-top:4px}
+.svc-row h3{margin:0 0 6px;font-size:19px;font-weight:600}
+.svc-row p{margin:0;color:var(--muted);font-size:15.5px;max-width:720px}
 
 /* timeline */
 .timeline{position:relative;margin-left:8px;padding-left:30px;border-left:1px solid var(--line2)}
 .t-item{position:relative;padding:0 0 26px}
 .t-item:last-child{padding-bottom:4px}
 .t-item::before{content:"";position:absolute;left:-36px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.t-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:border-color .25s ease}
-.t-card:hover{border-color:var(--line2)}
+.t-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
 .t-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
 .t-date{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:var(--muted)}
+.t-date.now{background:var(--accent-soft);border-color:var(--accent-line);color:#ecd28a}
 .t-loc{font-size:13px;color:var(--muted2)}
 .t-card h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}
 .t-card h4{margin:3px 0 10px;color:var(--accent);font-size:15px;font-weight:500}
 .t-card p{margin:0;color:var(--muted);font-size:15.5px}
 
-/* projects */
-.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:980px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.proj-grid{grid-template-columns:1fr}}
-.pcard{border-radius:var(--radius);padding:26px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;transition:border-color .25s ease,background .25s ease;position:relative}
-.pcard:hover{border-color:var(--line2);background:var(--card2)}
-.pcard .idx{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--muted2)}
-.pcard h3{margin:2px 0 0;font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.01em;padding-right:52px}
-.pcard p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
-.metric{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted2);letter-spacing:.05em}
-.pcard a.live{font-weight:600;font-size:14px;color:var(--accent);text-decoration:none;display:inline-flex;gap:6px;align-items:center;padding:6px 0}
-.pcard a.live:hover{text-decoration:underline}
-.proj-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.proj-btn{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;padding:9px 13px;border-radius:9px;text-decoration:none;border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.03);transition:border-color .2s,background .2s;line-height:1.2}
-.proj-btn:hover{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.06)}
-.proj-btn.primary{background:var(--text);color:#0c0f18;border-color:var(--text)}
-.proj-btn.primary:hover{background:#fff;border-color:#fff}
-.proj-btn.subtle{color:var(--muted);font-weight:500}
-.proj-note{font-size:13px;color:var(--muted2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:rgba(255,255,255,.02);line-height:1.45}
-.badge-live{position:absolute;top:22px;right:22px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.1em;color:#7ee2a0;border:1px solid rgba(126,226,160,.35);padding:4px 8px;border-radius:999px;font-weight:600}
-.badge-soon{position:absolute;top:22px;right:22px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.1em;color:var(--muted2);border:1px solid var(--line);padding:4px 8px;border-radius:999px;font-weight:600}
-.badge-code{position:absolute;top:22px;right:22px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.08em;color:#d9d4ff;border:1px solid var(--accent-line);background:var(--accent-soft);padding:4px 8px;border-radius:999px;font-weight:600}
-
 /* education */
-.edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-@media(max-width:760px){.edu-grid{grid-template-columns:1fr}}
 .ecard{border-radius:var(--radius);padding:28px;border:1px solid var(--line);background:var(--card)}
 .ecard .gpa{font-size:38px;font-weight:700;line-height:1;letter-spacing:-.02em}
 .ecard .gpa span{font-size:14px;color:var(--muted2);font-family:"JetBrains Mono",monospace;letter-spacing:.08em;font-weight:500}
 .ecard h3{margin:12px 0 4px;font-size:18px;font-weight:600}
 .ecard p{margin:0;color:var(--muted);font-size:14.5px}
-.ecard.featured{grid-column:span 2;background:linear-gradient(120deg,rgba(143,131,232,.13),rgba(255,255,255,.02) 65%)}
-@media(max-width:760px){.ecard.featured{grid-column:span 1}}
+.ecard.featured{grid-column:span 2;background:linear-gradient(120deg,rgba(201,164,78,.12),rgba(255,255,255,.02) 65%)}
+@media(max-width:900px){.ecard.featured{grid-column:span 1}}
 
-/* beyond */
-.beyond-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:860px){.beyond-grid{grid-template-columns:1fr}}
-.beyond-card{border-radius:var(--radius);padding:28px;background:var(--card);border:1px solid var(--line)}
-.beyond-card .kicker{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.16em;color:var(--muted2)}
-.beyond-card h3{margin:10px 0 8px;font-size:19px;font-weight:600}
-.beyond-card p{margin:0;color:var(--muted);font-size:15px}
+/* detail pages */
+.detail-head{max-width:760px}
+.detail-head h1{font-size:clamp(36px,5.5vw,58px)}
+.detail-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:20px;margin-top:36px}
+@media(max-width:860px){.detail-grid{grid-template-columns:1fr}}
+.proof-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.proof-list a{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;font-size:14.5px;font-weight:500;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);transition:border-color .2s}
+.proof-list a:hover{border-color:var(--line2)}
+.proof-list span{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;color:var(--muted2)}
 .travel{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .travel span{font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 
 /* contact */
-.contact-box{border-radius:24px;padding:clamp(30px,5vw,56px);background:linear-gradient(135deg,rgba(143,131,232,.14),rgba(255,255,255,.02) 55%);border:1px solid var(--line2);position:relative;overflow:hidden}
+.contact-box{border-radius:24px;padding:clamp(30px,5vw,56px);background:linear-gradient(135deg,rgba(201,164,78,.13),rgba(255,255,255,.02) 55%);border:1px solid var(--line2)}
 .contact-box .kicker{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--accent);display:block;margin-bottom:18px}
-.contact-box h2{font-size:clamp(34px,5.5vw,56px);margin:0 0 14px}
-.contact-box p{color:var(--muted);max-width:640px;font-size:17px;margin:0}
+.contact-box p{color:var(--muted);max-width:640px;font-size:17px;margin:14px 0 0}
 .contact-box p strong{color:var(--text);font-weight:600}
 .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px}
 @media(max-width:700px){.contact-grid{grid-template-columns:1fr}}
@@ -181,111 +195,152 @@ h2 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var
 a.contact-item:hover{border-color:var(--line2)}
 .contact-item small{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.16em;color:var(--muted2);display:block;margin-bottom:4px}
 .contact-item strong{font-size:16px;font-weight:500;word-break:break-all}
-footer{padding:52px 0 110px;color:var(--muted2);font-size:14px}
+
+footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2);font-size:14px}
 .footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
 .footer-row strong{color:var(--text);font-weight:600}
+.footer-nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}
+.footer-nav a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500}
+.footer-nav a:hover{color:var(--text)}
 .fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--text);color:#0c0f18;font-weight:600;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.45);font-size:14.5px;transition:transform .2s}
 .fab:hover{transform:translateY(-1px)}
 @media(max-width:640px){.fab{padding:11px 16px;font-size:14px;right:14px;bottom:14px}}
 @media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
-  .reveal,.js .reveal{opacity:1;transform:none}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .view.active{animation:none}
 }
 </style>
 </head>
 <body>
 <div class="ambient"></div>
 
-<header class="topbar">
-  <a class="logo" href="#top" aria-label="Abrar Shariff home"><span class="logo-badge">AS</span><span class="logo-name">Abrar Shariff<small>BUSINESS ANALYST · AI</small></span></a>
-  <nav class="pillnav" aria-label="Main navigation">
-    <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#beyond">Beyond</a><a href="#contact">Contact</a>
-  </nav>
-  <a class="open-pill" href="#contact"><span class="dot"></span> OPEN TO WORK</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="#/home" aria-label="Abrar Shariff, home"><span class="logo-badge">AS</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="pillnav" id="mainNav" aria-label="Main navigation">
+      <a href="#/home" data-nav="home">Home</a>
+      <a href="#/about" data-nav="about">About</a>
+      <a href="#/experience" data-nav="experience">Experience</a>
+      <a href="#/community" data-nav="community">Community</a>
+      <a href="#/projects" data-nav="projects">Projects</a>
+      <a href="#/skills" data-nav="skills">Skills &amp; Services</a>
+      <a href="#/contact" data-nav="contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main id="top">
-  <!-- HERO -->
-  <div class="hero wrap">
-    <div class="hero-eyebrow">CHARLOTTE, NC · OPEN TO RELOCATE IN THE US</div>
-    <h1>Abrar Shariff,<br>business analysis<br>meets <em>applied AI.</em></h1>
-    <p class="hero-sub">Business Analyst working with <strong>emerging AI</strong>. I turn complex business problems into clear requirements, well crafted prompts, agentic workflows and dashboards that teams rely on. Currently at <strong>Eficens Systems</strong>, completing an MS in Business Analytics, and preparing for fully funded AI PhD research in Fall 2027.</p>
-    <p class="role-line">FOCUS · <b>AI PROMPT ENGINEERING</b> · <b>AGENTIC AI</b> · <b>AI EVALUATION</b> · <b>DATA ANALYSIS</b></p>
+
+<!-- ============ HOME ============ -->
+<section class="view" data-route="home" data-title="Home">
+  <div class="wrap">
+    <div class="eyebrow">ABRAR SHARIFF MOHAMMED · THE AI SCOUT</div>
+    <h1 tabindex="-1">The AI <em>Scout.</em></h1>
+    <p class="lede">Smart AI for Boy Scouts of America, member experience and data. I am the <strong>Member Experience and AI Systems Coordinator</strong> at <strong>Indian Waters Council, Scouting America</strong> in Columbia, SC, an appointment beginning in December 2026. I bring AI tools together with SQL, Tableau, Excel and careful human checking, and I stay open to learning whatever the work asks for next.</p>
+    <p class="role-line">FOCUS · <b>MEMBER EXPERIENCE</b> · <b>AI SYSTEMS</b> · <b>DATA AND REPORTING</b> · <b>WORKFLOW IMPROVEMENT</b></p>
     <div class="cta-row">
-      <a class="btn primary" href="#contact">Get in touch</a>
-      <a class="btn" href="#projects">View projects</a>
-      <a class="btn" href="https://linkedin.com/in/abrarshariff" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="https://github.com/abrarAi-Dev" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn gold" href="#/projects">View projects</a>
+      <a class="btn" href="#/about">My story</a>
+      <a class="btn" href="#/contact">Get in touch</a>
     </div>
     <div class="stats">
-      <div class="stat"><b><span class="count" data-target="3.80" data-dec="2">3.80</span></b><span>GPA · MS COMPUTER SCIENCE</span></div>
-      <div class="stat"><b><span class="count" data-target="3.80" data-dec="2">3.80</span></b><span>GPA · MS BUSINESS ANALYTICS</span></div>
-      <div class="stat"><b><span class="count" data-target="3" data-dec="0">3</span></b><span>DEGREES COMPLETED AND IN PROGRESS</span></div>
+      <div class="stat"><b>3.80</b><span>GPA · MS COMPUTER SCIENCE</span></div>
+      <div class="stat"><b>3.80</b><span>GPA · MS BUSINESS ANALYTICS</span></div>
+      <div class="stat"><b>181</b><span>PARTICIPANTS · NATIONAL YOUTH FORUM 2019</span></div>
       <div class="stat"><b class="word">UNICEF</b><span>YOUTH REPRESENTATIVE TO THE BOARD</span></div>
       <div class="stat"><b class="word">Tableau</b><span>CERTIFIED ANALYST</span></div>
     </div>
-  </div>
 
-  <!-- 01 ABOUT -->
-  <section id="about" class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">01 · ABOUT</span></div>
-    <h2>About</h2>
-    <p class="sec-intro">Abrar Shariff Mohammed. Analyst first, technologist by training, focused on where business, data and AI meet.</p>
+    <div class="block">
+      <div class="block-head"><h2>The work ahead</h2><a class="more" href="#/experience">Full experience</a></div>
+      <div class="panel">
+        <p>The role at Indian Waters Council begins in December 2026, so this page makes no claims about results inside Scouting America yet. What I bring on day one is a way of working: understand the member experience first, clean and structure the data behind it, use AI tools where they genuinely help, and keep a human check on everything that reaches a family, a volunteer or a leader.</p>
+        <p>My remit covers member experience, AI systems, membership and registration data, reporting and dashboards, and steady workflow improvement across the council office. The tools change fast. The standard does not: accurate data, honest reporting, and technology that serves people.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>Selected projects</h2><a class="more" href="#/projects">All projects</a></div>
+      <div class="grid3">
+        <article class="card"><span class="badge live">LIVE</span><span class="idx">P · 04</span><h3>Trauma Tester</h3><p>A gentle personal trauma self assessment tool, built with care for people doing difficult inner work.</p><span class="metric">LIVE ON VERCEL AND LOVABLE</span><a class="go" href="#/project/trauma-tester">View project</a></article>
+        <article class="card"><span class="badge code">CODE</span><span class="idx">P · 02</span><h3>SponsorLens</h3><p>Helps international students find H-1B sponsoring employers quickly, replacing hours of spreadsheet research with one focused search.</p><span class="metric">FOR INTERNATIONAL STUDENTS</span><a class="go" href="#/project/sponsorlens">View project</a></article>
+        <article class="card"><span class="badge live">LIVE</span><span class="idx">P · 05</span><h3>Genuine Interiors</h3><p>Client website built for Genuine Interiors Constructions, Chennai, with a services showcase and consultation booking.</p><span class="metric">CLIENT SITE · CHENNAI</span><a class="go" href="#/project/genuine-interiors">View project</a></article>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>Community and service</h2><a class="more" href="#/community">All community work</a></div>
+      <div class="grid3">
+        <article class="card"><span class="idx">C · 01</span><h3 class="plain">Bharat Scouts and Guides</h3><p>Chairman of the National Youth Forum 2019 in Odisha, with 181 participants from 25 states, plus SDG webinar hosting and plastic segregation work.</p><a class="go" href="#/community/bharat-scouts">Read more</a></article>
+        <article class="card"><span class="idx">C · 02</span><h3 class="plain">Walk For Plastic and Art Kingdom</h3><p>Active volunteer work in Chennai as Butterfly Abrar: cleanup drives, the ICF walk, the Corona Edition, and Covid vaccine awareness art.</p><a class="go" href="#/community/walk-for-plastic">Read more</a></article>
+        <article class="card"><span class="idx">C · 03</span><h3 class="plain">UNICEF and YuWaah</h3><p>UNICEF India staff member and Youth Representative to the Board, UReport chatbot developer, and a YuWaah affiliation through Dr. MGR University.</p><a class="go" href="#/community/unicef-yuwaah">Read more</a></article>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="panel">
+        <p><strong>Future ready, on purpose.</strong> AI tools linked with SQL, Tableau, Excel, Java, Spring Boot, REST APIs, Python and iOS development, reporting, dashboards, workflow improvement and human checking. I learn new tools quickly, apply them where they earn their place, and document what I learn so the next person can build on it.</p>
+        <div class="cta-row"><a class="btn" href="#/skills">Skills and services</a><a class="btn" href="#/community">Community work</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" data-route="about" data-title="About">
+  <div class="wrap">
+    <div class="eyebrow">ABOUT</div>
+    <h2 tabindex="-1" style="font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.03em">Rooted in service,<br><em>learning in public.</em></h2>
+    <p class="sec-intro" style="margin-top:22px">Abrar Shariff Mohammed. Analyst and technologist by training, Scout by formation, focused on where people, data and AI meet.</p>
     <div class="about-grid">
       <div class="panel">
-        <p>I work where <strong>business, data and AI meet</strong>. As a Business Analyst at Eficens Systems, I evaluate and implement AI workflows, design prompts, test agentic systems, and translate open ended questions such as "can AI help here?" into clear requirements, dashboards and working products.</p>
-        <p>Before Charlotte, my path ran through <strong>UNICEF India</strong>, where I served as a staff member and Youth Representative to the Board and helped build the UReport chatbot for young people across India, and <strong>McDonald's</strong> in Chicago, as a Software Engineering Intern. That combination taught me to weigh the technology and the people using it equally.</p>
-        <p>I am now completing my <strong>MS in Business Analytics at Anderson University</strong> while applying to fully funded AI PhD programs for Fall 2027. My focus is applied AI that solves concrete business problems, explained in language any stakeholder can act on.</p>
+        <p>I lead <strong>through work</strong>. Long before any job title, my mother showed me what quiet, daily service looks like, and Bharat Scouts and Guides camps turned that example into a discipline: show up, do the unglamorous task well, and leave every place better than you found it. That is still how I run a project, a dashboard or a team.</p>
+        <p>For most of my life I have been <strong>the invisible guy</strong>, happiest behind the scenes making sure things worked for other people. I am now learning to let the work be seen. Not for applause, but because visible work finds the people it can help, and invites the next collaboration.</p>
+        <p>The Chennai years left me with names that stuck. On Walk For Plastic drives I was <strong>Butterfly Abrar</strong>. Friends reach for <strong>Gigglemug</strong> when the mood is light, and online I have long been <strong>scoutAbrar</strong>. Underneath all of them, just Abrar.</p>
+        <div class="quote"><p>Some chapters of service stay unnamed. The work was quiet, the people were protected, and the lesson remains. Leadership through work, even when no name is written.</p></div>
+        <p>Professionally, my path ran through <strong>UNICEF India</strong> as a staff member and Youth Representative to the Board, <strong>McDonald's</strong> in Chicago as a Software Engineering Intern, and <strong>Eficens Systems</strong> as a Business Analyst and Java Full Stack Developer. In December 2026 I begin as <strong>Member Experience and AI Systems Coordinator</strong> at Indian Waters Council, Scouting America, while completing my MS in Business Analytics at Anderson University and preparing for fully funded AI PhD research in Fall 2027.</p>
+        <p><strong>The five year view.</strong> Five years from now I want to hold a position of real responsibility, with the resources and influence to invest freely in grassroots ideas for India and its young people. That is not ambition for its own sake. It is freedom to serve at a larger scale, so that a good idea in a small town gets the backing it deserves.</p>
         <div class="chips">
           <span class="chip">Prompt Engineering</span><span class="chip">Agentic AI</span><span class="chip">AI Evaluation</span><span class="chip">Business Analysis</span><span class="chip">Tableau Certified</span><span class="chip">SQL</span><span class="chip">Chatbots</span>
         </div>
       </div>
       <div class="panel fact-list">
-        <div class="fact"><small>LOCATION</small><div>Charlotte, NC, USA · open to relocate anywhere in the US</div></div>
-        <div class="fact"><small>CURRENT ROLE</small><div>Business Analyst · Eficens Systems (2023 to Present)</div></div>
-        <div class="fact"><small>EDUCATION</small><div>MS Business Analytics, Anderson · Expected May 2027</div></div>
+        <div class="fact"><small>CURRENT ROLE</small><div>Member Experience and AI Systems Coordinator · Indian Waters Council, Scouting America · from December 2026</div></div>
+        <div class="fact"><small>LOCATION</small><div>Columbia, SC for the new role · Charlotte, NC base · open to relocate in the US</div></div>
+        <div class="fact"><small>EDUCATION</small><div>MS Business Analytics, Anderson University · Expected May 2027</div></div>
         <div class="fact"><small>EMAIL</small><div><a href="mailto:abrarshariffmohammed@gmail.com">abrarshariffmohammed@gmail.com</a></div></div>
         <div class="fact"><small>PHONE</small><div><a href="tel:+17043138377">+1 (704) 313-8377</a></div></div>
         <div class="fact"><small>LANGUAGES</small><div>English, Hindi, Malayalam, Telugu, plus basics of German, Spanish, Kannada, Bengali</div></div>
       </div>
     </div>
-  </section>
 
-  <!-- 02 SKILLS -->
-  <section id="skills" class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">02 · SKILLS</span></div>
-    <h2>Expertise</h2>
-    <p class="sec-intro">Four areas of practice, one standard: AI and analytics work that business teams understand, trust and use.</p>
-    <div class="bento">
-      <article class="bcard span7">
-        <h3>AI and Emerging Technology</h3><p>Applied AI work, from prompt design to evaluation and rollout.</p>
-        <div class="tags"><span class="tag hot">Prompt Engineering</span><span class="tag">Agentic AI Workflows</span><span class="tag">AI Evaluation</span><span class="tag">LLM Applications</span><span class="tag">AI Implementation</span><span class="tag">Chatbot Development</span></div>
-      </article>
-      <article class="bcard span5">
-        <h3>Business and Data Analytics</h3><p>The foundation of my practice, and still its core strength.</p>
-        <div class="tags"><span class="tag hot">Business Analysis</span><span class="tag">Requirements Gathering</span><span class="tag">Data Analysis</span><span class="tag">Tableau Certified</span><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">BI Reporting</span><span class="tag">Stakeholder Management</span></div>
-      </article>
-      <article class="bcard span6">
-        <h3>Technical Stack</h3><p>Enough engineering depth to work directly with development teams and prototype independently.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">AngularJS</span><span class="tag">REST APIs</span><span class="tag">AWS</span><span class="tag">Swift / SwiftUI / iOS</span><span class="tag">Agile and Scrum</span><span class="tag">Git</span></div>
-      </article>
-      <article class="bcard span6">
-        <h3>Languages</h3><p>Useful with global teams, users and stakeholders.</p>
-        <div class="tags"><span class="tag hot">English</span><span class="tag hot">Hindi</span><span class="tag">Malayalam</span><span class="tag">Telugu</span><span class="tag">German (basics)</span><span class="tag">Spanish (basics)</span><span class="tag">Kannada (basics)</span><span class="tag">Bengali (basics)</span></div>
-      </article>
+    <div class="block">
+      <div class="block-head"><h2>Beyond the desk</h2></div>
+      <div class="grid2">
+        <article class="card"><h3 class="plain">Travel informs the work</h3><p>I have explored widely and document the journey as I go. New places make me a better analyst, because they make me a better listener.</p><div class="travel"><span>USA</span><span>Thailand</span><span>Malaysia</span><span>Bangladesh</span><span>Nepal</span><span>Dubai</span></div></article>
+        <article class="card"><h3 class="plain">America in Frames</h3><p>An Instagram creator series sharing America one state and one story at a time. Part travel diary, part study of the everyday moments most people walk past.</p></article>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 03 EXPERIENCE -->
-  <section id="experience" class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">03 · EXPERIENCE</span></div>
-    <h2>Experience</h2>
-    <p class="sec-intro">From youth advocacy in India to enterprise AI work in Charlotte. Each role added a distinct lens.</p>
+<!-- ============ EXPERIENCE ============ -->
+<section class="view" data-route="experience" data-title="Experience">
+  <div class="wrap">
+    <div class="eyebrow">EXPERIENCE</div>
+    <h2 tabindex="-1" style="font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.03em">Experience</h2>
+    <p class="sec-intro" style="margin-top:22px">From youth advocacy in India to enterprise AI work in Charlotte, and now Scouting America in Columbia. Each role added a distinct lens.</p>
     <div class="timeline">
       <div class="t-item"><div class="t-card">
-        <div class="t-meta"><span class="t-date">2023 · PRESENT</span><span class="t-loc">Charlotte, NC · Hybrid</span></div>
+        <div class="t-meta"><span class="t-date now">DEC 2026 · BEGINNING</span><span class="t-loc">Columbia, SC</span></div>
+        <h3>Indian Waters Council, Scouting America</h3><h4>Member Experience and AI Systems Coordinator</h4>
+        <p>My current appointment, beginning in December 2026. The remit: member experience, AI systems, membership and registration data, reporting and dashboards, and workflow improvement for the council office. Smart AI in service of members, families and volunteers, with human checking on the work that matters. No results are claimed here yet. The work starts now, and it will be documented as it happens.</p>
+      </div></div>
+      <div class="t-item"><div class="t-card">
+        <div class="t-meta"><span class="t-date">2023 · 2026</span><span class="t-loc">Charlotte, NC · Hybrid</span></div>
         <h3>Eficens Systems</h3><h4>Business Analyst (Contract), with a Java Full Stack Developer background</h4>
-        <p>Business analysis, requirements gathering, dashboards, APIs and Agile delivery for enterprise clients. I also lead the AI side of the work: evaluating workflows, designing prompts, and helping teams adopt agentic tools in a practical, measurable way.</p>
+        <p>Business analysis, requirements gathering, dashboards, APIs and Agile delivery for enterprise clients. I also led the AI side of the work: evaluating workflows, designing prompts, and helping teams adopt agentic tools in a practical, measurable way.</p>
       </div></div>
       <div class="t-item"><div class="t-card">
         <div class="t-meta"><span class="t-date">2020 · 2022</span><span class="t-loc">Chicago, IL, USA</span></div>
@@ -303,106 +358,420 @@ footer{padding:52px 0 110px;color:var(--muted2);font-size:14px}
         <p>Taught Python, built websites for clients, and learned to explain difficult ideas simply. That teaching discipline still shows up in every stakeholder meeting and demo I run.</p>
       </div></div>
     </div>
-  </section>
 
-  <!-- 04 PROJECTS -->
-  <section id="projects" class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">04 · PROJECTS</span></div>
-    <h2>Selected Projects</h2>
-    <p class="sec-intro">Products designed around a specific problem, built and shipped end to end.</p>
-    <div class="proj-grid">
-      <article class="pcard"><span class="badge-soon">CAMPUS</span><span class="idx">P · 01</span><h3>University Dating App</h3><p>AI matched dating app built at Anderson University. Smarter matching using interests and compatibility signals, designed for a campus community.</p><span class="metric">AI MATCHING · CAMPUS PRODUCT</span><div class="proj-note">Campus project, no public demo</div></article>
-      <article class="pcard"><span class="badge-code">CODE ON GITHUB</span><span class="idx">P · 02</span><h3>SponsorLens</h3><p>Helps international students find H-1B sponsoring employers quickly, replacing hours of spreadsheet research with one focused search.</p><span class="metric">FOR INTERNATIONAL STUDENTS</span><div class="proj-links"><a class="proj-btn" href="https://github.com/abrarAi-Dev/sponsorlens" target="_blank" rel="noopener">View code on GitHub ↗</a></div></article>
-      <article class="pcard"><span class="badge-live">LIVE</span><span class="idx">P · 03</span><h3>Realtime Expense Tracker Pro</h3><p>Expense tracking with a clean, instant feel. Built to make everyday money habits visible without friction.</p><span class="metric">LIVE ON VERCEL · PERSONAL FINANCE</span><div class="proj-links"><a class="proj-btn primary" href="https://realtime-expense-tracker-pro.vercel.app" target="_blank" rel="noopener">Visit live site ↗</a><a class="proj-btn subtle" href="https://github.com/abrarAi-Dev/realtime-expense-tracker-pro" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-      <article class="pcard"><span class="badge-live">LIVE</span><span class="idx">P · 04</span><h3>Trauma Tester: Light Up From Within</h3><p>A gentle personal trauma self assessment tool. Thoughtful, private by design, and built with care for people doing difficult inner work.</p><span class="metric">LIVE ON VERCEL AND LOVABLE</span><div class="proj-links"><a class="proj-btn primary" href="https://a-personal-touch-to-calm-yourself.vercel.app" target="_blank" rel="noopener">Visit live site ↗</a><a class="proj-btn" href="https://light-within-gentle-grounding.lovable.app" target="_blank" rel="noopener">Lovable version ↗</a><a class="proj-btn subtle" href="https://github.com/abrarAi-Dev/trauma-tester" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-      <article class="pcard"><span class="badge-live">LIVE</span><span class="idx">P · 05</span><h3>Genuine Interiors</h3><p>Client website built for Genuine Interiors Constructions, Chennai, with a services showcase and free consultation booking.</p><span class="metric">CLIENT SITE · CHENNAI</span><div class="proj-links"><a class="proj-btn primary" href="https://genuine-interiors.vercel.app" target="_blank" rel="noopener">Visit live site ↗</a><a class="proj-btn subtle" href="https://github.com/abrarAi-Dev/genuine-interiors" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-      <article class="pcard"><span class="badge-soon">UNICEF</span><span class="idx">P · 06</span><h3>UReport Chatbot</h3><p>UNICEF India youth engagement chatbot. Helped young people share opinions and access information at national scale.</p><span class="metric">UNICEF INDIA · YOUTH AT SCALE</span><div class="proj-note">UNICEF India program work</div></article>
-      <article class="pcard"><span class="badge-live">LIVE</span><span class="idx">P · 07</span><h3>Pen with Abrar</h3><p>A personal blog on digital wellness and life. Honest writing about phones, focus, and staying human online.</p><span class="metric">BLOG · DIGITAL WELLNESS</span><div class="proj-links"><a class="proj-btn primary" href="https://penwithabrar.blogspot.com" target="_blank" rel="noopener">Read the blog ↗</a></div></article>
+    <div class="block">
+      <div class="block-head"><h2>Education</h2></div>
+      <p class="sec-intro">Two master's degrees, one bachelor's, and doctoral research planned for Fall 2027.</p>
+      <div class="grid2">
+        <article class="ecard featured"><div class="gpa">3.80 <span>GPA</span></div><h3>MS Business Analytics · Anderson University, SC</h3><p>Expected May 2027. Completing the final phase while working, with a focus on analytics, AI and decision making.</p></article>
+        <article class="ecard"><div class="gpa">3.80 <span>GPA</span></div><h3>MS Computer Science · University of Illinois Springfield</h3><p>2022 to 2023. Deepened my computer science foundation in the US and opened the door to combined analyst and engineering roles.</p></article>
+        <article class="ecard"><div class="gpa">3.79 <span>GPA</span></div><h3>BTech Computer Science · Dr. MGR Educational and Research Institute, India</h3><p>2017 to 2021. Where the technical foundation began. High school: ICF Higher Secondary School, Chennai.</p></article>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 05 EDUCATION -->
-  <section id="education" class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">05 · EDUCATION</span></div>
-    <h2>Education</h2>
-    <p class="sec-intro">Two master's degrees, one bachelor's, and doctoral research planned for Fall 2027.</p>
-    <div class="edu-grid">
-      <article class="ecard featured"><div class="gpa">3.80 <span>GPA</span></div><h3>MS Business Analytics · Anderson University, SC</h3><p>Expected May 2027. Completing the final phase while working full time in Charlotte, with a focus on analytics, AI and decision making.</p></article>
-      <article class="ecard"><div class="gpa">3.80 <span>GPA</span></div><h3>MS Computer Science · University of Illinois Springfield</h3><p>2022 to 2023. Deepened my computer science foundation in the US and opened the door to combined analyst and engineering roles.</p></article>
-      <article class="ecard"><div class="gpa">3.79 <span>GPA</span></div><h3>BTech Computer Science · Dr. MGR Educational and Research Institute, India</h3><p>2017 to 2021. Where the technical foundation began. High school: ICF Higher Secondary School, Chennai.</p></article>
+<!-- ============ COMMUNITY ============ -->
+<section class="view" data-route="community" data-title="Community">
+  <div class="wrap">
+    <div class="eyebrow">COMMUNITY</div>
+    <h2 tabindex="-1" style="font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.03em">Community <em>and service</em></h2>
+    <p class="sec-intro" style="margin-top:22px">Service came before career. These are the communities that formed how I lead, each with its record linked for anyone who wants to check.</p>
+    <div class="grid3">
+      <article class="card"><span class="idx">C · 01</span><h3 class="plain">Bharat Scouts and Guides</h3><p>Chairman of the National Youth Forum 2019 in Odisha, 181 participants from 25 states. SDG webinar hosting and plastic segregation work in June 2021, and a district level Chennai focus on SDG 2 and SDG 17 through my Rashtrapati Award journey.</p><span class="metric">SCOUTS AND GUIDES · INDIA</span><a class="go" href="#/community/bharat-scouts">Read more</a></article>
+      <article class="card"><span class="idx">C · 02</span><h3 class="plain">Walk For Plastic and Art Kingdom</h3><p>Active volunteer work in Chennai as Butterfly Abrar: backend drives, the ICF walk, the Corona Edition, Covid vaccine awareness art, and a Spotlight The Butterfly feature.</p><span class="metric">CHENNAI · VOLUNTEER</span><a class="go" href="#/community/walk-for-plastic">Read more</a></article>
+      <article class="card"><span class="idx">C · 03</span><h3 class="plain">UNICEF and YuWaah</h3><p>UNICEF India staff member and Youth Representative to the Board, UReport chatbot developer, and a UNICEF YuWaah affiliation through Dr. MGR Educational and Research Institute.</p><span class="metric">UNICEF INDIA · YOUTH VOICE</span><a class="go" href="#/community/unicef-yuwaah">Read more</a></article>
     </div>
-  </section>
-
-  <!-- 06 BEYOND WORK -->
-  <section id="beyond" class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">06 · BEYOND WORK</span></div>
-    <h2>Beyond Work</h2>
-    <p class="sec-intro">The commitments and interests that shape how I work.</p>
-    <div class="beyond-grid">
-      <article class="beyond-card"><span class="kicker">LEADERSHIP</span><h3>Youth voice and service</h3><p>UNICEF Youth Representative to the Board and a national leader with Bharat Scouts and Guides. Leadership and service have been part of my life since I was young, and they still shape how I show up at work.</p></article>
-      <article class="beyond-card"><span class="kicker">TRAVEL</span><h3>Travel informs the work</h3><p>I have explored widely and document the journey as I go. New places make me a better analyst, because they make me a better listener.</p><div class="travel"><span>USA</span><span>Thailand</span><span>Malaysia</span><span>Bangladesh</span><span>Nepal</span><span>Dubai</span></div></article>
-      <article class="beyond-card"><span class="kicker">CREATOR</span><h3>America in Frames</h3><p>An Instagram creator series sharing America one state and one story at a time. Part travel diary, part study of the everyday moments most people walk past.</p></article>
+    <div class="block">
+      <div class="panel">
+        <p><strong>Also part of the journey.</strong> A UNDP youth engagement journey added an early window into how large institutions listen to young people. It sits alongside the Scouting and UNICEF chapters as formation, and it is described here as exactly that: a youth engagement journey.</p>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 07 CONTACT -->
-  <section id="contact" class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">07 · CONTACT</span></div>
+<!-- ============ COMMUNITY DETAIL: BHARAT SCOUTS ============ -->
+<section class="view" data-route="community/bharat-scouts" data-title="Bharat Scouts and Guides">
+  <div class="wrap">
+    <a class="back-link" href="#/community">Back to Community</a>
+    <div class="detail-head">
+      <div class="eyebrow">COMMUNITY · C 01</div>
+      <h1 tabindex="-1">Bharat Scouts <em>and Guides</em></h1>
+      <p class="lede">The movement that raised me as a leader. Camps, service projects and national youth work with Bharat Scouts and Guides taught me to lead through work, long before I had a title anywhere else.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="panel">
+        <p><strong>National Youth Forum 2019.</strong> I served as chairman of the National Youth Forum 2019, hosted in Odisha, which brought together 181 participants from 25 states. The forum gave young Scouts and Guides a national stage to debate, decide and lead.</p>
+        <p><strong>SDG work, June 2021.</strong> I hosted webinars in the global citizen series on the Sustainable Development Goals and supported plastic segregation awareness, connecting everyday local action to the global goals.</p>
+        <p><strong>A personal district focus.</strong> SDG 2, Zero Hunger, and SDG 17, Partnerships for the Goals, were my personal focus at district level in Chennai through my Rashtrapati Award journey. That was a district level commitment, and it is recorded here as exactly that, not a national claim.</p>
+      </div>
+      <div class="panel">
+        <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--muted2);margin-bottom:14px">PROOF AND RECORDS</p>
+        <div class="proof-list">
+          <a href="https://sdgs.scout.org/project/national-youth-forum-2019-0" target="_blank" rel="noopener">National Youth Forum 2019 <span>SCOUTS FOR SDGS</span></a>
+          <a href="https://sdgs.scout.org/post/im-global-citizen-series-webinars-sdgs-day-7" target="_blank" rel="noopener">Global Citizen webinar series, Day 7 <span>SCOUTS FOR SDGS</span></a>
+          <a href="https://sdgs.scout.org/post/sdgs-and-wagggs" target="_blank" rel="noopener">SDGs and WAGGGS webinar <span>SCOUTS FOR SDGS</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY DETAIL: WALK FOR PLASTIC ============ -->
+<section class="view" data-route="community/walk-for-plastic" data-title="Walk For Plastic and Art Kingdom">
+  <div class="wrap">
+    <a class="back-link" href="#/community">Back to Community</a>
+    <div class="detail-head">
+      <div class="eyebrow">COMMUNITY · C 02</div>
+      <h1 tabindex="-1">Walk For Plastic <em>and Art Kingdom</em></h1>
+      <p class="lede">Chennai volunteer work under the name Butterfly Abrar: picking up plastic, organising the backend of drives, and using art to carry public health messages.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="panel">
+        <p><strong>Walk For Plastic.</strong> As an active volunteer, I joined cleanup drives across Chennai and worked the backend of the drives, the planning, coordination and follow through that makes a public walk actually happen. That included the ICF walk and the Corona Edition drives held during the pandemic period.</p>
+        <p><strong>Art Kingdom.</strong> With Art Kingdom, I contributed art for Covid vaccine awareness, using illustration to make a public health message friendly and shareable at a moment when fear was spreading faster than facts.</p>
+        <p><strong>Spotlight The Butterfly.</strong> The work was featured in Spotlight The Butterfly, a kind recognition for the volunteer behind the Butterfly Abrar name. The name stayed because the lesson did: small wings, steady work, visible change.</p>
+      </div>
+      <div class="panel">
+        <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--muted2);margin-bottom:14px">PROOF ON INSTAGRAM</p>
+        <div class="proof-list">
+          <a href="https://www.instagram.com/p/CKLnv8XrGm6/" target="_blank" rel="noopener">Drive record <span>INSTAGRAM POST</span></a>
+          <a href="https://www.instagram.com/p/B7YhgHhDdhx/" target="_blank" rel="noopener">Drive record <span>INSTAGRAM POST</span></a>
+          <a href="https://www.instagram.com/p/B_VGsgojZY2/" target="_blank" rel="noopener">Drive record <span>INSTAGRAM POST</span></a>
+          <a href="https://www.instagram.com/p/CEMp_Efjjyy/" target="_blank" rel="noopener">Drive record <span>INSTAGRAM POST</span></a>
+          <a href="https://www.instagram.com/reel/CQjTMKuFOXk/" target="_blank" rel="noopener">Drive record <span>INSTAGRAM REEL</span></a>
+          <a href="https://www.instagram.com/p/CLJ4neqDotV/" target="_blank" rel="noopener">Drive record <span>INSTAGRAM POST</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY DETAIL: UNICEF YUWAAH ============ -->
+<section class="view" data-route="community/unicef-yuwaah" data-title="UNICEF and YuWaah">
+  <div class="wrap">
+    <a class="back-link" href="#/community">Back to Community</a>
+    <div class="detail-head">
+      <div class="eyebrow">COMMUNITY · C 03</div>
+      <h1 tabindex="-1">UNICEF <em>and YuWaah</em></h1>
+      <p class="lede">Youth voice at national scale: building the tools, and sitting at the table where youth concerns were heard.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="panel">
+        <p><strong>UNICEF India, 2019 to 2020.</strong> I served as a staff member and Youth Representative to the Board, and helped build the UReport chatbot that let young people across India share opinions and access information. It remains the chapter that set my direction: technology measured by the people it serves.</p>
+        <p><strong>YuWaah affiliation.</strong> My UNICEF YuWaah affiliation runs through Dr. MGR Educational and Research Institute, where I completed my BTech in Computer Science. The university record linked here documents that affiliation.</p>
+        <p>The UReport chatbot also appears in my projects, as the product side of the same chapter.</p>
+        <div class="cta-row"><a class="btn" href="#/project/ureport">View the UReport project</a><a class="btn" href="#/experience">See the role in Experience</a></div>
+      </div>
+      <div class="panel">
+        <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--muted2);margin-bottom:14px">PROOF AND RECORDS</p>
+        <div class="proof-list">
+          <a href="https://drmgrdu.ac.in/engineering/cse/placement" target="_blank" rel="noopener">YuWaah affiliation record <span>DR. MGR UNIVERSITY</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="view" data-route="projects" data-title="Projects">
+  <div class="wrap">
+    <div class="eyebrow">PROJECTS</div>
+    <h2 tabindex="-1" style="font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.03em">Selected <em>Projects</em></h2>
+    <p class="sec-intro" style="margin-top:22px">Products designed around a specific problem, built and shipped end to end. Open any project for its full story and links.</p>
+    <div class="grid3">
+      <article class="card"><span class="badge">CAMPUS</span><span class="idx">P · 01</span><h3>University Dating App</h3><p>AI matched dating app built at Anderson University. Smarter matching using interests and compatibility signals, designed for a campus community.</p><span class="metric">AI MATCHING · CAMPUS PRODUCT</span><a class="go" href="#/project/university-dating-app">View project</a></article>
+      <article class="card"><span class="badge code">CODE</span><span class="idx">P · 02</span><h3>SponsorLens</h3><p>Helps international students find H-1B sponsoring employers quickly, replacing hours of spreadsheet research with one focused search.</p><span class="metric">FOR INTERNATIONAL STUDENTS</span><a class="go" href="#/project/sponsorlens">View project</a></article>
+      <article class="card"><span class="badge live">LIVE</span><span class="idx">P · 03</span><h3>Realtime Expense Tracker Pro</h3><p>Expense tracking with a clean, instant feel. Built to make everyday money habits visible without friction.</p><span class="metric">REALTIME · PERSONAL FINANCE</span><a class="go" href="#/project/expense-tracker">View project</a></article>
+      <article class="card"><span class="badge live">LIVE</span><span class="idx">P · 04</span><h3>Trauma Tester: Light Up From Within</h3><p>A gentle personal trauma self assessment tool. Thoughtful, private by design, and built with care for people doing difficult inner work.</p><span class="metric">LIVE ON VERCEL AND LOVABLE</span><a class="go" href="#/project/trauma-tester">View project</a></article>
+      <article class="card"><span class="badge live">LIVE</span><span class="idx">P · 05</span><h3>Genuine Interiors</h3><p>Client website built for Genuine Interiors Constructions, Chennai, with a services showcase and free consultation booking.</p><span class="metric">CLIENT SITE · CHENNAI</span><a class="go" href="#/project/genuine-interiors">View project</a></article>
+      <article class="card"><span class="badge">UNICEF</span><span class="idx">P · 06</span><h3>UReport Chatbot</h3><p>UNICEF India youth engagement chatbot. Helped young people share opinions and access information at national scale.</p><span class="metric">UNICEF INDIA · YOUTH AT SCALE</span><a class="go" href="#/project/ureport">View project</a></article>
+      <article class="card"><span class="badge live">LIVE</span><span class="idx">P · 07</span><h3>Pen with Abrar</h3><p>A personal blog on digital wellness and life. Honest writing about phones, focus, and staying human online.</p><span class="metric">BLOG · DIGITAL WELLNESS</span><a class="go" href="#/project/pen-with-abrar">View project</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT DETAIL: UNIVERSITY DATING APP ============ -->
+<section class="view" data-route="project/university-dating-app" data-title="University Dating App">
+  <div class="wrap">
+    <a class="back-link" href="#/projects">Back to Projects</a>
+    <div class="detail-head">
+      <div class="eyebrow">PROJECT · P 01 · CAMPUS</div>
+      <h1 tabindex="-1">University <em>Dating App</em></h1>
+      <p class="lede">An AI matched dating app built at Anderson University, designed for a campus community.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="panel">
+        <p>The idea is simple: matching works better when it looks beyond photos. The app uses interests and compatibility signals to suggest smarter matches inside a defined campus community, where trust and shared context already exist.</p>
+        <p>Built as a university project, it was also a study in product judgment: what an algorithm should decide, what it should never decide, and where human choice stays in charge. That same judgment now shapes how I evaluate AI tools at work.</p>
+      </div>
+      <div class="panel fact-list">
+        <div class="fact"><small>TYPE</small><div>Campus product · Anderson University</div></div>
+        <div class="fact"><small>FOCUS</small><div>AI matching · Interests and compatibility signals</div></div>
+        <div class="fact"><small>ACCESS</small><div>Campus project, no public demo</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT DETAIL: SPONSORLENS ============ -->
+<section class="view" data-route="project/sponsorlens" data-title="SponsorLens">
+  <div class="wrap">
+    <a class="back-link" href="#/projects">Back to Projects</a>
+    <div class="detail-head">
+      <div class="eyebrow">PROJECT · P 02 · CODE ON GITHUB</div>
+      <h1 tabindex="-1">Sponsor<em>Lens</em></h1>
+      <p class="lede">One focused search that helps international students find H-1B sponsoring employers, replacing hours of spreadsheet research.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="panel">
+        <p>Every international student knows the spreadsheet marathon: hundreds of company names, scattered sponsorship records, and no clear answer to the only question that matters, which employers actually sponsor.</p>
+        <p>SponsorLens turns that research into a single focused search. It is a data product built from lived experience, designed to give students back their time for applications that count. The full source is public on GitHub.</p>
+        <div class="cta-row"><a class="btn primary" href="https://github.com/abrarAi-Dev/sponsorlens" target="_blank" rel="noopener">View code on GitHub</a></div>
+      </div>
+      <div class="panel fact-list">
+        <div class="fact"><small>TYPE</small><div>Search tool · Open source</div></div>
+        <div class="fact"><small>FOR</small><div>International students job hunting in the US</div></div>
+        <div class="fact"><small>ACCESS</small><div>Code on GitHub</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT DETAIL: EXPENSE TRACKER ============ -->
+<section class="view" data-route="project/expense-tracker" data-title="Realtime Expense Tracker Pro">
+  <div class="wrap">
+    <a class="back-link" href="#/projects">Back to Projects</a>
+    <div class="detail-head">
+      <div class="eyebrow">PROJECT · P 03 · LIVE</div>
+      <h1 tabindex="-1">Realtime Expense <em>Tracker Pro</em></h1>
+      <p class="lede">Expense tracking with a clean, instant feel, built to make everyday money habits visible without friction.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="panel">
+        <p>Most expense tools fail at the same point: entry takes too long, so people stop. Realtime Expense Tracker Pro is built around instant capture and immediate feedback, so a spending habit becomes visible the moment it happens.</p>
+        <p>Try the live demo, or read the source on GitHub.</p>
+        <div class="cta-row"><a class="btn primary" href="https://realtime-expense-tracker-pro.vercel.app" target="_blank" rel="noopener">Visit live demo</a><a class="btn" href="https://github.com/abrarAi-Dev/realtime-expense-tracker-pro" target="_blank" rel="noopener">View code on GitHub</a></div>
+      </div>
+      <div class="panel fact-list">
+        <div class="fact"><small>TYPE</small><div>Web app · Personal finance</div></div>
+        <div class="fact"><small>FOCUS</small><div>Realtime tracking · Everyday money habits</div></div>
+        <div class="fact"><small>ACCESS</small><div>Live demo and code on GitHub</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT DETAIL: TRAUMA TESTER ============ -->
+<section class="view" data-route="project/trauma-tester" data-title="Trauma Tester">
+  <div class="wrap">
+    <a class="back-link" href="#/projects">Back to Projects</a>
+    <div class="detail-head">
+      <div class="eyebrow">PROJECT · P 04 · LIVE</div>
+      <h1 tabindex="-1">Trauma Tester: <em>Light Up From Within</em></h1>
+      <p class="lede">A gentle personal trauma self assessment tool, built with care for people doing difficult inner work.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="panel">
+        <p>Some tools should never rush their user. Trauma Tester is a calm, private by design self assessment experience: soft pacing, plain language, and no pressure, built for people in the middle of difficult inner work.</p>
+        <p>It is live in two builds, on Vercel and on Lovable, with the source public on GitHub.</p>
+        <div class="cta-row"><a class="btn primary" href="https://a-personal-touch-to-calm-yourself.vercel.app" target="_blank" rel="noopener">Visit live site</a><a class="btn" href="https://light-within-gentle-grounding.lovable.app" target="_blank" rel="noopener">Lovable version</a><a class="btn" href="https://github.com/abrarAi-Dev/trauma-tester" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+      <div class="panel fact-list">
+        <div class="fact"><small>TYPE</small><div>Web app · Wellbeing</div></div>
+        <div class="fact"><small>FOCUS</small><div>Gentle self assessment · Privacy by design</div></div>
+        <div class="fact"><small>ACCESS</small><div>Live on Vercel and Lovable · Code on GitHub</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT DETAIL: GENUINE INTERIORS ============ -->
+<section class="view" data-route="project/genuine-interiors" data-title="Genuine Interiors">
+  <div class="wrap">
+    <a class="back-link" href="#/projects">Back to Projects</a>
+    <div class="detail-head">
+      <div class="eyebrow">PROJECT · P 05 · LIVE</div>
+      <h1 tabindex="-1">Genuine <em>Interiors</em></h1>
+      <p class="lede">A client website for Genuine Interiors Constructions, Chennai, with a services showcase and free consultation booking.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="panel">
+        <p>Freelance client work, done properly: a clean showcase of the firm's services and a straightforward path for a visitor to book a free consultation. Small business sites earn their keep when they answer questions fast and make the next step obvious.</p>
+        <div class="cta-row"><a class="btn primary" href="https://genuine-interiors.vercel.app" target="_blank" rel="noopener">Visit live site</a><a class="btn" href="https://github.com/abrarAi-Dev/genuine-interiors" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+      <div class="panel fact-list">
+        <div class="fact"><small>TYPE</small><div>Client website · Chennai</div></div>
+        <div class="fact"><small>FOCUS</small><div>Services showcase · Consultation booking</div></div>
+        <div class="fact"><small>ACCESS</small><div>Live site · Code on GitHub</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT DETAIL: UREPORT ============ -->
+<section class="view" data-route="project/ureport" data-title="UReport Chatbot">
+  <div class="wrap">
+    <a class="back-link" href="#/projects">Back to Projects</a>
+    <div class="detail-head">
+      <div class="eyebrow">PROJECT · P 06 · UNICEF INDIA</div>
+      <h1 tabindex="-1">UReport <em>Chatbot</em></h1>
+      <p class="lede">The UNICEF India youth engagement chatbot, helping young people share opinions and access information at national scale.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="panel">
+        <p>UReport turns a phone into a voice. The chatbot let young people across India answer polls, share opinions and receive useful information through a channel they already used every day.</p>
+        <p>I helped build it during my time at UNICEF India, where I also served as a staff member and Youth Representative to the Board. The community page tells the fuller story of that chapter.</p>
+        <div class="cta-row"><a class="btn" href="#/community/unicef-yuwaah">Read the UNICEF chapter</a></div>
+      </div>
+      <div class="panel fact-list">
+        <div class="fact"><small>TYPE</small><div>Chatbot · UNICEF India program work</div></div>
+        <div class="fact"><small>FOCUS</small><div>Youth engagement at national scale</div></div>
+        <div class="fact"><small>ACCESS</small><div>Program work, no public demo</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT DETAIL: PEN WITH ABRAR ============ -->
+<section class="view" data-route="project/pen-with-abrar" data-title="Pen with Abrar">
+  <div class="wrap">
+    <a class="back-link" href="#/projects">Back to Projects</a>
+    <div class="detail-head">
+      <div class="eyebrow">PROJECT · P 07 · LIVE BLOG</div>
+      <h1 tabindex="-1">Pen with <em>Abrar</em></h1>
+      <p class="lede">A personal blog on digital wellness and life: honest writing about phones, focus, and staying human online.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="panel">
+        <p>Writing is my oldest tool. Pen with Abrar is where I think in public about digital wellness, attention, and the everyday choices that shape a life lived partly through a screen.</p>
+        <p>It is also practice for the work itself: if I cannot explain an idea clearly in a blog post, I am not ready to explain it to a stakeholder.</p>
+        <div class="cta-row"><a class="btn primary" href="https://penwithabrar.blogspot.com" target="_blank" rel="noopener">Read the blog</a></div>
+      </div>
+      <div class="panel fact-list">
+        <div class="fact"><small>TYPE</small><div>Blog · Writing</div></div>
+        <div class="fact"><small>FOCUS</small><div>Digital wellness · Life and focus</div></div>
+        <div class="fact"><small>ACCESS</small><div>Live on Blogspot</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS AND SERVICES ============ -->
+<section class="view" data-route="skills" data-title="Skills and Services">
+  <div class="wrap">
+    <div class="eyebrow">SKILLS AND SERVICES</div>
+    <h2 tabindex="-1" style="font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.03em">Skills <em>and Services</em></h2>
+    <p class="sec-intro" style="margin-top:22px">One standard across every tool: AI and analytics work that people understand, trust and use, with a human check before anything reaches a member, a family or a leader.</p>
+    <div class="bento">
+      <article class="bcard span7">
+        <h3>AI Tools and Emerging Technology</h3><p>Applied AI, from prompt design to evaluation and rollout, always paired with human checking.</p>
+        <div class="tags"><span class="tag hot">Prompt Engineering</span><span class="tag">Agentic AI Workflows</span><span class="tag">AI Evaluation</span><span class="tag">LLM Applications</span><span class="tag">AI Implementation</span><span class="tag">Chatbot Development</span><span class="tag">Human Checking</span></div>
+      </article>
+      <article class="bcard span5">
+        <h3>Data, Reporting and Dashboards</h3><p>The evidence layer: clean data in, honest reporting out.</p>
+        <div class="tags"><span class="tag hot">SQL</span><span class="tag hot">Tableau Certified</span><span class="tag">Excel</span><span class="tag">MySQL</span><span class="tag">Data Analysis</span><span class="tag">BI Reporting</span><span class="tag">Dashboards</span></div>
+      </article>
+      <article class="bcard span6">
+        <h3>Engineering Stack</h3><p>Enough depth to build prototypes and work directly with development teams.</p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">Python</span><span class="tag">Swift / SwiftUI / iOS</span><span class="tag">AngularJS</span><span class="tag">AWS</span><span class="tag">Git</span><span class="tag">Agile and Scrum</span></div>
+      </article>
+      <article class="bcard span6">
+        <h3>Business Practice and Languages</h3><p>Requirements, workflow improvement and stakeholder work, in several languages.</p>
+        <div class="tags"><span class="tag hot">Business Analysis</span><span class="tag">Requirements Gathering</span><span class="tag">Workflow Improvement</span><span class="tag">Stakeholder Management</span><span class="tag hot">English</span><span class="tag hot">Hindi</span><span class="tag">Malayalam</span><span class="tag">Telugu</span><span class="tag">German (basics)</span><span class="tag">Spanish (basics)</span><span class="tag">Kannada (basics)</span><span class="tag">Bengali (basics)</span></div>
+      </article>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>Services</h2></div>
+      <div class="svc">
+        <div class="svc-row"><span class="n">01</span><div><h3>AI workflow design and evaluation</h3><p>Find the places where AI genuinely helps a team, design the prompts and workflows around them, and evaluate the output before it ships. Human checking stays in the loop by design, not as an afterthought.</p></div></div>
+        <div class="svc-row"><span class="n">02</span><div><h3>Member experience and data operations</h3><p>Membership and registration data kept clean, structured and trustworthy, so every report, renewal and family interaction starts from accurate records.</p></div></div>
+        <div class="svc-row"><span class="n">03</span><div><h3>Reporting and dashboards</h3><p>SQL, Tableau and Excel reporting that leaders actually read: the right numbers, refreshed on time, explained in plain language.</p></div></div>
+        <div class="svc-row"><span class="n">04</span><div><h3>Business analysis and workflow improvement</h3><p>Requirements gathering, process mapping and steady workflow improvement for offices adopting new tools, documented so the improvement survives staff changes.</p></div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="panel">
+        <p><strong>How I work.</strong> Learn the tool properly. Apply it to a real problem, small first. Check the output like a skeptic. Document what worked so the team keeps the gain. I am always open to learning the next tool, and equally willing to set one aside when the simple way is better.</p>
+        <div class="cta-row"><a class="btn gold" href="#/contact">Start a conversation</a><a class="btn" href="#/experience">See experience</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="view" data-route="contact" data-title="Contact">
+  <div class="wrap">
     <div class="contact-box">
       <span class="kicker">CONTACT</span>
-      <h2>Open to the right <em>opportunity.</em></h2>
-      <p>I am <strong>Abrar Shariff Mohammed</strong>, actively open to AI Prompt Engineer, Agentic AI, AI Analyst, Business Analyst, Data Analyst, Business Systems Analyst, Product Analyst, BI Analyst, Business Operations Analyst and Implementation Analyst roles across the US. Email or a call is the fastest way to reach me.</p>
+      <h2 tabindex="-1">Let us <em>talk.</em></h2>
+      <p>I am <strong>Abrar Shariff Mohammed</strong>, Member Experience and AI Systems Coordinator at Indian Waters Council, Scouting America, from December 2026. For Scouting, AI, data and community conversations, collaborations, or future opportunities, email or a call is the fastest way to reach me.</p>
       <div class="contact-grid">
         <a class="contact-item" href="mailto:abrarshariffmohammed@gmail.com"><small>EMAIL</small><strong>abrarshariffmohammed@gmail.com</strong></a>
         <a class="contact-item" href="tel:+17043138377"><small>CALL / TEXT</small><strong>+1 (704) 313-8377</strong></a>
-        <a class="contact-item" href="https://linkedin.com/in/abrarshariff" target="_blank" rel="noopener"><small>LINKEDIN</small><strong>linkedin.com/in/abrarshariff ↗</strong></a>
-        <a class="contact-item" href="https://github.com/abrarAi-Dev" target="_blank" rel="noopener"><small>GITHUB</small><strong>github.com/abrarAi-Dev ↗</strong></a>
-        <a class="contact-item" href="https://penwithabrar.blogspot.com" target="_blank" rel="noopener"><small>BLOG · PEN WITH ABRAR</small><strong>penwithabrar.blogspot.com ↗</strong></a>
-        <div class="contact-item"><small>BASED IN</small><strong>Charlotte, NC · open to relocate in the US</strong></div>
+        <a class="contact-item" href="https://linkedin.com/in/abrarshariff" target="_blank" rel="noopener"><small>LINKEDIN</small><strong>linkedin.com/in/abrarshariff</strong></a>
+        <a class="contact-item" href="https://github.com/abrarAi-Dev" target="_blank" rel="noopener"><small>GITHUB</small><strong>github.com/abrarAi-Dev</strong></a>
+        <a class="contact-item" href="https://penwithabrar.blogspot.com" target="_blank" rel="noopener"><small>BLOG · PEN WITH ABRAR</small><strong>penwithabrar.blogspot.com</strong></a>
+        <div class="contact-item"><small>BASED IN</small><strong>Columbia, SC · Charlotte, NC · open to relocate in the US</strong></div>
       </div>
-      <div class="cta-row"><a class="btn primary" href="mailto:abrarshariffmohammed@gmail.com">Send an email</a><a class="btn" href="#top">Back to top ↑</a></div>
+      <div class="cta-row"><a class="btn primary" href="mailto:abrarshariffmohammed@gmail.com">Send an email</a><a class="btn" href="#/home">Back to home</a></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer class="wrap">
-    <div class="footer-row">
-      <div><strong>Abrar Shariff Mohammed</strong> · Business Analyst working with emerging AI</div>
-      <div>© 2026 Abrar Shariff Mohammed · Charlotte, NC</div>
-    </div>
-    <div style="margin-top:14px;font-size:13.5px"><a href="https://github.com/abrarAi-Dev/abrarAi-Dev.github.io" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:500">Portfolio source on GitHub ↗</a></div>
-  </footer>
 </main>
 
-<a class="fab" href="#contact">Get in touch</a>
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-row">
+      <div><strong>Abrar Shariff Mohammed</strong> · The AI Scout · Member Experience and AI Systems Coordinator, Indian Waters Council</div>
+      <div>© 2026 Abrar Shariff Mohammed</div>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="#/home">Home</a><a href="#/about">About</a><a href="#/experience">Experience</a><a href="#/community">Community</a><a href="#/projects">Projects</a><a href="#/skills">Skills &amp; Services</a><a href="#/contact">Contact</a>
+      <a href="https://github.com/abrarAi-Dev/abrarAi-Dev.github.io" target="_blank" rel="noopener">Portfolio source on GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="fab" href="#/contact">Get in touch</a>
 
 <script>
-document.documentElement.classList.add('js');
 (function(){
-  // counters
-  function animateCount(node){
-    var target=parseFloat(node.getAttribute('data-target')); var dec=parseInt(node.getAttribute('data-dec')||'0',10);
-    var start=null, dur=900;
-    function step(ts){ if(!start) start=ts; var p=Math.min((ts-start)/dur,1); var eased=1-Math.pow(1-p,3); node.textContent=(target*eased).toFixed(dec); if(p<1) requestAnimationFrame(step); else node.textContent=target.toFixed(dec); }
-    requestAnimationFrame(step);
+  var topbar = document.getElementById('topbar');
+  var menuBtn = document.getElementById('menuBtn');
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+
+  function routeFromHash(){
+    var h = location.hash.replace(/^#\/?/, '').replace(/\/$/, '');
+    return h || 'home';
   }
-  var counted=false;
-  function runCounters(){ if(counted) return; counted=true; document.querySelectorAll('.count').forEach(animateCount); }
 
-  // gentle scroll reveal
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  },{threshold:.02,rootMargin:'0px 0px 120px 0px'});
-  document.querySelectorAll('.reveal').forEach(function(n){ io.observe(n); });
-  // Safety fallback so content is never hidden for long, even in screenshot or print views
-  setTimeout(function(){ document.querySelectorAll('.reveal').forEach(function(n){ n.classList.add('in'); }); },2200);
+  function show(route){
+    var view = null;
+    views.forEach(function(v){ if (v.getAttribute('data-route') === route) view = v; });
+    if (!view) { view = views[0]; route = 'home'; }
+    views.forEach(function(v){ v.classList.toggle('active', v === view); });
+    var top = route.split('/')[0];
+    navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-nav') === top); });
+    document.title = view.getAttribute('data-title') + ' · Abrar Shariff, The AI Scout';
+    topbar.classList.remove('menu-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    window.scrollTo(0, 0);
+    var head = view.querySelector('h1, h2');
+    if (head) head.focus({ preventScroll: true });
+  }
 
-  var statIO=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ runCounters(); statIO.disconnect(); } });
-  },{threshold:.08,rootMargin:'0px 0px 80px 0px'});
-  var statsEl=document.querySelector('.stats'); if(statsEl) statIO.observe(statsEl);
-  setTimeout(runCounters,2600);
+  menuBtn.addEventListener('click', function(){
+    var open = topbar.classList.toggle('menu-open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  window.addEventListener('hashchange', function(){ show(routeFromHash()); });
+  show(routeFromHash());
 })();
 </script>
 </body>
