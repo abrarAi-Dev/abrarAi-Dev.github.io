@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="description" content="Service taught me people. Data taught me patterns. AI helps me connect both. Abrar Shariff Mohammed, The AI Scout, Member Experience and AI Systems Coordinator at Indian Waters Council, Scouting America.">
 <link rel="icon" href="data:,">
 <title>Abrar Shariff | The AI Scout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
   --bg:#0a0c10; --bg2:#10131b; --card:rgba(255,255,255,.032); --card2:rgba(255,255,255,.06);
@@ -205,9 +208,296 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
 .fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--text);color:#0c0f18;font-weight:600;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.45);font-size:14.5px;transition:transform .2s}
 .fab:hover{transform:translateY(-1px)}
 @media(max-width:640px){.fab{padding:11px 16px;font-size:14px;right:14px;bottom:14px}}
+/* ===== Expensive depth layer: camera scroll, living hero, spatial browsing ===== */
+:root{--peach:#e8b48f;--peach-soft:rgba(232,180,143,.14);--slate:#93a7c4;--slate-soft:rgba(147,167,196,.13);--scrollP:0;--ease:cubic-bezier(.22,1,.36,1)}
+body{background:#0a0c11}
+.ambient{inset:-70px;background:
+  radial-gradient(ellipse 62% 40% at 18% -4%,rgba(147,167,196,.16),transparent 68%),
+  radial-gradient(ellipse 55% 38% at 88% 6%,rgba(232,180,143,.13),transparent 70%),
+  radial-gradient(ellipse 70% 42% at 50% 108%,rgba(201,164,78,.09),transparent 70%),
+  linear-gradient(180deg,#0b0e14 0%,#10141d 52%,#0a0c11 100%);
+  transform:translateY(calc(var(--scrollP)*46px)) scale(1.04);will-change:transform}
+.topbar{top:14px;left:14px;right:14px;border:1px solid var(--line);border-radius:18px;box-shadow:0 22px 55px rgba(0,0,0,.42);background:rgba(11,14,20,.78)}
+.topbar-in{width:min(1180px,calc(100% - 32px));padding:10px 0}
+.pillnav a{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:10px 12px}
+.view{padding:152px 0 36px}
+.wrap{width:min(1200px,calc(100% - 40px))}
+.eyebrow{font-size:10.5px;letter-spacing:.26em}
+.block{margin-top:92px}
+.panel,.card,.bcard,.ecard,.t-card{border-radius:22px;background:linear-gradient(155deg,rgba(147,167,196,.075),rgba(255,255,255,.026) 46%,rgba(232,180,143,.05));box-shadow:0 26px 60px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.06)}
+.panel{padding:34px}
+.card{padding:28px;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,240,220,.13) 50%,transparent 62%);transform:translateX(-130%);transition:transform .9s var(--ease)}
+.card:hover::after,.card:focus-within::after{transform:translateX(130%)}
+.btn{border-radius:999px;padding:15px 24px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.stats{border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.34)}
+.stat{background:linear-gradient(160deg,rgba(147,167,196,.10),rgba(16,19,27,.96) 55%,rgba(232,180,143,.07));padding:26px 22px}
+.contact-box{border-radius:30px;box-shadow:0 36px 90px rgba(0,0,0,.38)}
+.fab{bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transition:opacity .45s ease,transform .45s var(--ease)}
+.js .fab{display:none}
+.js body.fab-show .fab{display:block;animation:fabIn .45s var(--ease) both}
+@keyframes fabIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* blur to sharp entrances */
+@keyframes labelIn{from{opacity:0;filter:blur(9px);transform:translateY(10px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes headIn{from{opacity:0;filter:blur(12px);transform:translateY(22px) scale(.985)}to{opacity:1;filter:blur(0);transform:none}}
+.view.active .eyebrow{animation:labelIn .8s var(--ease) both}
+.view.active .wrap>h2,.view.active .detail-head h1{animation:headIn .9s var(--ease) .06s both}
+body::after{content:"";position:fixed;top:0;bottom:0;left:0;width:34vw;z-index:80;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent,rgba(232,180,143,.10) 45%,rgba(147,167,196,.12) 60%,transparent);transform:translateX(-120vw) skewX(-12deg)}
+body.sweep::after{animation:sweep .85s var(--ease) both}
+@keyframes sweep{0%{opacity:0;transform:translateX(-120vw) skewX(-12deg)}25%{opacity:1}100%{opacity:0;transform:translateX(125vw) skewX(-12deg)}}
+
+/* scroll as camera: depth reveals */
+.js .block,.js .stats,.js .about-grid,.js .bento,.js .svc,.js .t-item,.js .detail-grid,.js .contact-box,.js .grid3:not(.spatial-track),.js .grid2{
+  opacity:.14;transform:perspective(1100px) translateY(42px) scale(.962) rotateX(3.5deg);filter:blur(5px);
+  transition:opacity .95s var(--ease),transform .95s var(--ease),filter .95s var(--ease);transition-delay:var(--d,0ms);will-change:transform,opacity}
+.js .block.inview,.js .stats.inview,.js .about-grid.inview,.js .bento.inview,.js .svc.inview,.js .t-item.inview,.js .detail-grid.inview,.js .contact-box.inview,.js .grid3:not(.spatial-track).inview,.js .grid2.inview{
+  opacity:1;transform:none;filter:blur(0)}
+
+/* hero */
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center;
+  transform:translateY(calc(var(--scrollP)*-34px)) scale(calc(1 - var(--scrollP)*.045));
+  opacity:calc(1 - var(--scrollP)*.28);will-change:transform,opacity}
+.hero-copy h1{font-size:clamp(64px,8.6vw,112px);letter-spacing:-.04em}
+.hero-copy .lede{font-size:clamp(17px,1.7vw,20px)}
+.hero-stage{position:relative;height:clamp(470px,52vw,580px);border-radius:32px;cursor:pointer;outline-offset:5px;
+  background:radial-gradient(ellipse 78% 62% at 50% 38%,rgba(147,167,196,.17),transparent 70%),radial-gradient(ellipse 60% 46% at 78% 88%,rgba(232,180,143,.16),transparent 72%),linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.014) 55%,rgba(232,180,143,.045));
+  border:1px solid rgba(255,255,255,.13);box-shadow:0 44px 110px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.09);overflow:hidden;perspective:1300px}
+.hero-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 34%,rgba(255,242,224,.11) 50%,transparent 66%);transform:translateX(-125%);transition:transform 1.1s var(--ease);pointer-events:none;z-index:6}
+.hero-stage:hover::before,.hero-stage:focus-visible::before{transform:translateX(125%)}
+#orbitCanvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s ease}
+.hero-stage.is-blueprint #orbitCanvas{opacity:.12}
+.stage-tilt{position:absolute;inset:0;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .35s var(--ease)}
+.stage-flip{position:absolute;inset:26px;transform-style:preserve-3d;transition:transform 1s var(--ease)}
+.hero-stage.is-blueprint .stage-flip{transform:rotateY(180deg)}
+.stage-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px}
+.stage-front{display:grid;place-items:center}
+.stage-back{transform:rotateY(180deg);padding:clamp(24px,4vw,40px);border:1px solid var(--accent-line);
+  background:linear-gradient(rgba(147,167,196,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(147,167,196,.13) 1px,transparent 1px),linear-gradient(160deg,rgba(24,32,48,.94),rgba(13,16,24,.96));
+  background-size:34px 34px,34px 34px,100% 100%;box-shadow:inset 0 0 80px rgba(147,167,196,.12)}
+.stage-back h3{margin:0 0 6px;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em}
+.stage-back h3 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--peach)}
+.stage-back>p{margin:0 0 22px;color:var(--muted);font-size:15px;max-width:420px}
+.blueprint-rows{display:flex;flex-direction:column}
+.blueprint-row{display:flex;justify-content:space-between;gap:18px;padding:15px 2px;border-top:1px dashed rgba(147,167,196,.4);font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.05em}
+.blueprint-row span:first-child{color:var(--muted2)}
+.blueprint-row span:last-child{color:var(--text);text-align:right;font-weight:600}
+.ring{position:absolute;left:50%;top:47%;border-radius:50%;pointer-events:none;transform-style:preserve-3d}
+.ring-a{width:min(430px,86%);aspect-ratio:1;border:1px solid rgba(232,180,143,.34);transform:translate(-50%,-50%) rotateX(69deg);animation:ringSpin 26s linear infinite}
+.ring-b{width:min(340px,70%);aspect-ratio:1;border:1px dashed rgba(147,167,196,.42);transform:translate(-50%,-50%) rotateX(72deg) rotateZ(28deg);animation:ringSpinB 34s linear infinite}
+.ring-c{width:min(500px,98%);aspect-ratio:1;border:1px solid rgba(255,255,255,.09);transform:translate(-50%,-50%) rotateX(64deg) rotateZ(-18deg)}
+@keyframes ringSpin{from{transform:translate(-50%,-50%) rotateX(69deg) rotateZ(0)}to{transform:translate(-50%,-50%) rotateX(69deg) rotateZ(360deg)}}
+@keyframes ringSpinB{from{transform:translate(-50%,-50%) rotateX(72deg) rotateZ(28deg)}to{transform:translate(-50%,-50%) rotateX(72deg) rotateZ(-332deg)}}
+.core{position:relative;width:clamp(148px,19vw,196px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 32% 26%,rgba(255,244,226,.95),rgba(232,180,143,.72) 34%,rgba(147,167,196,.55) 68%,rgba(35,45,66,.92));
+  box-shadow:0 34px 80px rgba(0,0,0,.5),0 0 90px rgba(232,180,143,.30),inset 0 2px 18px rgba(255,255,255,.55),inset 0 -22px 42px rgba(20,28,44,.5);
+  animation:coreFloat 6s ease-in-out infinite;transform:translateZ(70px)}
+@keyframes coreFloat{0%,100%{transform:translateZ(70px) translateY(-7px)}50%{transform:translateZ(70px) translateY(9px)}}
+.core svg{width:86px;height:86px;filter:drop-shadow(0 4px 10px rgba(20,16,8,.35))}
+.core-label{position:absolute;left:50%;top:calc(50% + clamp(96px,12vw,128px));transform:translateX(-50%);font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.3em;color:var(--muted);white-space:nowrap}
+.orbit-chip{position:absolute;z-index:3;padding:9px 13px;border-radius:999px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;font-weight:600;color:var(--text);
+  background:rgba(14,18,27,.72);border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 42px rgba(0,0,0,.42);backdrop-filter:blur(10px);animation:chipFloat 5.5s ease-in-out infinite;white-space:nowrap}
+.orbit-chip small{display:block;font-size:9px;color:var(--peach);letter-spacing:.14em;margin-top:2px}
+.chip-1{top:9%;left:7%}.chip-2{top:13%;right:6%;animation-delay:-1.4s}.chip-3{bottom:7.5%;left:5%;animation-delay:-2.6s}.chip-4{bottom:7.5%;right:6%;animation-delay:-3.8s}
+@keyframes chipFloat{0%,100%{transform:translateY(-5px)}50%{transform:translateY(7px)}}
+.stage-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:7;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.2em;color:var(--muted);
+  background:rgba(10,13,19,.66);border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap;backdrop-filter:blur(8px)}
+.stage-corner{position:absolute;top:20px;left:22px;z-index:4;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.24em;color:var(--muted2)}
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-stage{height:500px}
+}
+@media(max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .view{padding-top:132px}
+  .topbar{left:10px;right:10px;top:10px}
+  .hero-copy h1{font-size:clamp(58px,17vw,76px)}
+  .hero-stage{height:452px;border-radius:26px}
+  .stage-flip{inset:16px}
+  .orbit-chip{font-size:9px;padding:8px 10px}
+  .chip-1{left:3%}.chip-2{right:3%}.chip-3{left:2%}.chip-4{right:3%}
+  .panel{padding:26px}
+  .block{margin-top:68px}
+  .stage-back{padding:22px 20px 52px}
+  .stage-back h3{font-size:28px}
+  .stage-back>p{margin-bottom:12px;font-size:14px}
+  .blueprint-row{padding:10px 2px;font-size:11px;gap:12px}
+}
+
+/* spatial browsing */
+.spatial{position:relative;overflow:hidden;border-radius:30px;border:1px solid rgba(255,255,255,.12);padding:30px 0 28px;
+  background:radial-gradient(ellipse 66% 58% at 50% 0%,rgba(147,167,196,.15),transparent 72%),radial-gradient(ellipse 52% 48% at 92% 105%,rgba(232,180,143,.12),transparent 72%),linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  box-shadow:0 40px 100px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07)}
+.spatial-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 34px}
+.spatial-label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.24em;color:var(--muted2)}
+.spatial-count{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--peach);white-space:nowrap}
+.spatial-viewport{overflow:hidden;perspective:1300px;padding:30px 0 34px;touch-action:pan-y;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.grid3.spatial-track{display:flex;gap:24px;transition:transform .75s var(--ease);will-change:transform}
+.spatial-track .card{flex:0 0 min(372px,76vw);min-height:330px;cursor:pointer;outline-offset:4px;
+  transform:perspective(1100px) translateY(16px) scale(.875) rotateY(var(--ry,0deg));opacity:.42;filter:saturate(.65) blur(.7px);
+  transition:transform .75s var(--ease),opacity .75s var(--ease),filter .75s var(--ease),border-color .3s ease,box-shadow .75s var(--ease)}
+.spatial-track .card.is-near{transform:perspective(1100px) translateY(6px) scale(.94) rotateY(var(--ry,0deg));opacity:.74;filter:saturate(.85)}
+.spatial-track .card.is-center{transform:perspective(1100px) translateY(-8px) scale(1) rotateY(0deg);opacity:1;filter:none;border-color:rgba(232,180,143,.5);
+  box-shadow:0 44px 96px rgba(0,0,0,.52),0 0 0 1px rgba(232,180,143,.12),inset 0 1px 0 rgba(255,255,255,.1)}
+.spatial-track .card h3{font-size:23px}
+.spatial-detail{margin:2px 34px 0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px;border-radius:22px;
+  background:rgba(9,12,18,.58);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.spatial-detail h3{margin:0 0 5px;font-size:22px;letter-spacing:-.015em}
+.spatial-detail p{margin:0;color:var(--muted);font-size:15px;max-width:680px}
+.spatial-detail .detail-meta{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;color:var(--peach);display:block;margin-bottom:8px}
+.spatial-detail .btn{flex:none}
+.spatial-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:24px;padding:0 20px}
+.spatial-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text);font-size:19px;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,background .2s,transform .2s}
+.spatial-btn:hover{border-color:rgba(232,180,143,.6);background:rgba(232,180,143,.1);transform:translateY(-1px)}
+.spatial-dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.spatial-dot{width:9px;height:9px;min-height:9px;border-radius:999px;border:none;padding:0;background:rgba(255,255,255,.24);cursor:pointer;transition:width .35s var(--ease),background .35s ease}
+.spatial-dot.active{width:30px;background:var(--peach)}
+@media(max-width:700px){
+  .spatial{border-radius:24px;padding-top:24px}
+  .spatial-top{padding:0 20px}
+  .spatial-detail{margin:2px 16px 0;flex-direction:column;align-items:flex-start;padding:22px}
+  .spatial-track .card{min-height:312px}
+}
+
+/* ===== Persistent compass character, scrubbed story, process, ways to work ===== */
+:root{--live-accent:#e8b48f}
+.story-block{margin-top:92px}
+.story-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.story-head h2{margin:0;font-size:clamp(26px,3.4vw,36px)}
+.story-head p{margin:0;color:var(--muted2);font-size:14px;max-width:380px}
+
+/* scroll-scrubbed capability story */
+.cap-story{height:260vh;position:relative}
+.cap-sticky{position:sticky;top:96px;border-radius:30px;border:1px solid rgba(255,255,255,.12);overflow:hidden;
+  background:radial-gradient(ellipse 60% 55% at 22% 30%,color-mix(in srgb,var(--live-accent) 16%,transparent),transparent 72%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+  box-shadow:0 40px 100px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07);padding:34px;transition:background .6s ease}
+.cap-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center}
+.cap-orbit{position:relative;height:380px;display:grid;place-items:center}
+.cap-orbit .ring-a{width:min(330px,88%)}.cap-orbit .ring-b{width:min(250px,68%)}.cap-orbit .ring-c{width:min(380px,100%)}
+.cap-core{width:132px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;z-index:2;
+  background:radial-gradient(circle at 32% 26%,rgba(255,244,226,.95),color-mix(in srgb,var(--live-accent) 72%,transparent) 38%,rgba(147,167,196,.55) 72%,rgba(35,45,66,.92));
+  box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 80px color-mix(in srgb,var(--live-accent) 38%,transparent),inset 0 2px 16px rgba(255,255,255,.55);
+  animation:coreFloat 6s ease-in-out infinite;transition:background .6s ease,box-shadow .6s ease}
+.cap-core svg{width:62px;height:62px}
+.cap-chip{position:absolute;z-index:3;padding:10px 14px;border-radius:999px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.15em;font-weight:600;
+  color:var(--muted);background:rgba(14,18,27,.72);border:1px solid rgba(255,255,255,.16);cursor:pointer;backdrop-filter:blur(10px);
+  transition:transform .55s var(--ease),color .3s,border-color .3s,box-shadow .55s,background .3s;animation:chipFloat 5.5s ease-in-out infinite}
+.cap-chip[data-cap="0"]{top:6%;left:2%}.cap-chip[data-cap="1"]{top:6%;right:2%;animation-delay:-1.4s}
+.cap-chip[data-cap="2"]{bottom:6%;left:2%;animation-delay:-2.6s}.cap-chip[data-cap="3"]{bottom:6%;right:2%;animation-delay:-3.8s}
+.cap-chip.active{color:#171204;background:var(--chip,#e8b48f);border-color:var(--chip,#e8b48f);transform:scale(1.16);
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--chip,#e8b48f) 18%,transparent),0 22px 48px rgba(0,0,0,.5)}
+.cap-panels{position:relative;min-height:300px}
+.cap-panel{position:absolute;inset:0;opacity:0;transform:translateY(18px) scale(.985);filter:blur(6px);pointer-events:none;
+  transition:opacity .65s var(--ease),transform .65s var(--ease),filter .65s var(--ease)}
+.cap-panel.active{opacity:1;transform:none;filter:blur(0);pointer-events:auto}
+.cap-panel .cap-k{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.24em;color:var(--live-accent);transition:color .5s}
+.cap-panel h3{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.025em;margin:12px 0 14px}
+.cap-panel h3 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--live-accent);transition:color .5s}
+.cap-panel p{color:var(--muted);font-size:16.5px;max-width:520px;margin:0 0 18px}
+.cap-proof{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;color:var(--text);
+  border:1px solid var(--line2);border-radius:999px;padding:8px 13px;background:rgba(255,255,255,.03)}
+.cap-rail{display:flex;align-items:center;gap:16px;margin-top:26px}
+.cap-rail-track{flex:1;height:3px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.cap-rail-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#e8b48f,#93a7c4,#c9a44e,#7ee2a0);transition:width .25s linear}
+.cap-ticks{display:flex;gap:8px}
+.cap-tick{width:9px;height:9px;min-height:9px;border-radius:999px;border:none;padding:0;background:rgba(255,255,255,.22);cursor:pointer;transition:width .35s var(--ease),background .35s}
+.cap-tick.active{width:30px;background:var(--live-accent)}
+.cap-count{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--muted2);white-space:nowrap}
+
+/* count-up proof band */
+.proof-band{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.34)}
+.proof-cell{background:linear-gradient(160deg,rgba(147,167,196,.10),rgba(16,19,27,.96) 55%,rgba(232,180,143,.07));padding:28px 24px}
+.proof-cell b{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.03em;display:block;font-variant-numeric:tabular-nums}
+.proof-cell b.word{font-size:24px;padding-top:12px}
+.proof-cell span{font-size:11px;color:var(--muted2);font-family:"JetBrains Mono",monospace;letter-spacing:.06em;display:block;margin-top:10px;line-height:1.55}
+@media(max-width:900px){.proof-band{grid-template-columns:repeat(2,1fr)}}
+
+/* process giant numerals */
+.process-list{display:flex;flex-direction:column}
+.process-step{display:grid;grid-template-columns:190px 1fr;gap:30px;align-items:center;padding:26px 4px;border-bottom:1px solid var(--line)}
+.process-step:last-child{border-bottom:none}
+.process-num{font-size:clamp(84px,11vw,140px);font-weight:700;line-height:.95;letter-spacing:-.04em;color:transparent;
+  background-image:linear-gradient(180deg,var(--step,#e8b48f) var(--fill,0%),rgba(255,255,255,.13) var(--fill,0%));
+  -webkit-background-clip:text;background-clip:text;font-variant-numeric:tabular-nums}
+.process-step h3{margin:0 0 7px;font-size:24px;font-weight:600;letter-spacing:-.015em}
+.process-step p{margin:0;color:var(--muted);font-size:16px;max-width:640px}
+@media(max-width:640px){.process-step{grid-template-columns:104px 1fr;gap:18px;padding:20px 2px}.process-num{font-size:76px}.process-step h3{font-size:20px}.process-step p{font-size:15px}}
+
+/* ways to work floating tiles */
+.ways-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.way-tile{border-radius:24px;padding:30px 26px;text-align:left;cursor:pointer;color:var(--text);font-family:"Outfit",sans-serif;
+  background:linear-gradient(155deg,rgba(147,167,196,.08),rgba(255,255,255,.026) 48%,rgba(232,180,143,.05));
+  border:1px solid var(--line);box-shadow:0 24px 56px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);
+  opacity:.62;transform:translateY(10px) scale(.965);filter:saturate(.7);
+  transition:opacity .55s var(--ease),transform .55s var(--ease),filter .55s var(--ease),border-color .35s,box-shadow .55s var(--ease)}
+.way-tile:hover{opacity:.88}
+.way-tile.selected{opacity:1;transform:translateY(-8px) scale(1.02);filter:none;border-color:color-mix(in srgb,var(--way,#e8b48f) 62%,transparent);
+  box-shadow:0 44px 96px rgba(0,0,0,.52),0 0 0 1px color-mix(in srgb,var(--way,#e8b48f) 22%,transparent),0 0 64px color-mix(in srgb,var(--way,#e8b48f) 20%,transparent),inset 0 1px 0 rgba(255,255,255,.1)}
+.way-tile .way-k{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.2em;color:var(--way,#e8b48f);display:block;margin-bottom:14px}
+.way-tile h3{margin:0 0 10px;font-size:23px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.way-tile p{margin:0;color:var(--muted);font-size:15px}
+.ways-detail{margin-top:22px;border-radius:22px;padding:28px 30px;background:rgba(9,12,18,.58);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.ways-detail h3{margin:0 0 6px;font-size:22px;letter-spacing:-.015em}
+.ways-detail p{margin:0;color:var(--muted);font-size:15.5px;max-width:700px}
+.ways-detail .btn{flex:none}
+@media(max-width:860px){.ways-grid{grid-template-columns:1fr}.way-tile{transform:none}.way-tile.selected{transform:translateY(-3px) scale(1.01)}
+  .ways-detail{flex-direction:column;align-items:flex-start;padding:24px}}
+
+/* persistent compass companion */
+.compass-companion{position:fixed;left:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:59;
+  display:flex;align-items:center;gap:11px;background:none;border:none;cursor:pointer;padding:0;font-family:"Outfit",sans-serif;
+  opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .5s ease,transform .55s var(--ease)}
+.compass-companion.show{opacity:1;transform:none;pointer-events:auto}
+.js .compass-companion{display:none}
+.js .compass-companion.show{display:flex;animation:fabIn .5s var(--ease) both}
+.compass-orb{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:radial-gradient(circle at 32% 26%,rgba(255,244,226,.95),color-mix(in srgb,var(--live-accent) 72%,transparent) 40%,rgba(35,45,66,.94));
+  border:1px solid rgba(255,255,255,.28);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 42px color-mix(in srgb,var(--live-accent) 34%,transparent);
+  animation:chipFloat 5.5s ease-in-out infinite;transition:background .6s ease,box-shadow .6s ease}
+.compass-orb svg{width:30px;height:30px}
+.compass-label{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.2em;color:var(--text);white-space:nowrap;
+  background:rgba(10,13,19,.72);border:1px solid var(--line);border-radius:999px;padding:8px 12px;backdrop-filter:blur(8px)}
+@media(max-width:640px){.compass-companion{left:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .compass-orb{width:46px;height:46px}.compass-label{display:none}}
+
+/* desktop ring cursor, native cursor stays visible */
+.ring-cursor{position:fixed;left:0;top:0;width:36px;height:36px;border-radius:50%;z-index:90;pointer-events:none;
+  border:1.5px solid color-mix(in srgb,var(--live-accent) 78%,transparent);
+  box-shadow:0 0 22px color-mix(in srgb,var(--live-accent) 26%,transparent),inset 0 0 14px color-mix(in srgb,var(--live-accent) 14%,transparent);
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .35s ease,width .3s var(--ease),height .3s var(--ease),border-color .5s}
+.ring-cursor.on{opacity:1}
+.ring-cursor.hot{width:56px;height:56px}
+
+@media(max-width:900px){
+  .cap-story{height:230vh}
+  .cap-sticky{top:88px;padding:24px 20px}
+  .cap-grid{grid-template-columns:1fr;gap:8px}
+  .cap-orbit{height:250px}
+  .cap-core{width:96px}.cap-core svg{width:46px;height:46px}
+  .cap-chip{font-size:9px;padding:8px 10px}
+  .cap-panels{min-height:252px}
+  .cap-panel h3{font-size:29px}
+  .cap-panel p{font-size:15px}
+  .story-block{margin-top:68px}
+}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   .view.active{animation:none}
+  .js .block,.js .stats,.js .about-grid,.js .bento,.js .svc,.js .t-item,.js .detail-grid,.js .contact-box,.js .grid3:not(.spatial-track),.js .grid2{opacity:1;transform:none;filter:none}
+  .hero-grid,.ambient{transform:none;opacity:1}
+  .core,.orbit-chip,.ring-a,.ring-b{animation:none}
+  body.sweep::after{animation:none;opacity:0}
+  .cap-story{height:auto}
+  .cap-sticky{position:static}
+  .cap-panels{min-height:0;display:flex;flex-direction:column;gap:30px}
+  .cap-panel{position:static;opacity:1;transform:none;filter:none;pointer-events:auto}
+  .cap-chip,.cap-core,.compass-orb{animation:none}
+  .way-tile{transform:none}
+  .ring-cursor{display:none}
+  .process-num{--fill:100%}
 }
 </style>
 </head>
@@ -235,14 +525,49 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
 <!-- ============ HOME ============ -->
 <section class="view" data-route="home" data-title="Home">
   <div class="wrap">
-    <div class="eyebrow">ABRAR SHARIFF MOHAMMED · THE AI SCOUT</div>
-    <h1 tabindex="-1">The AI <em>Scout.</em></h1>
-    <p class="lede">Service taught me people. Data taught me patterns. AI helps me connect both. I am the <strong>Member Experience and AI Systems Coordinator</strong> at <strong>Indian Waters Council, Scouting America</strong> in Columbia, SC, beginning in December 2026. My work sits where member experience, clean data and practical AI meet, with a person checking what matters before it reaches a family.</p>
-    <p class="role-line">PEOPLE FIRST · <b>MEMBER EXPERIENCE</b> · <b>AI SYSTEMS</b> · <b>DATA PEOPLE CAN TRUST</b></p>
-    <div class="cta-row">
-      <a class="btn gold" href="#/projects">See the work</a>
-      <a class="btn" href="#/about">Explore the story</a>
-      <a class="btn" href="#/contact">Start a conversation</a>
+    <div class="hero-grid" id="heroGrid">
+      <div class="hero-copy">
+        <div class="eyebrow">ABRAR SHARIFF MOHAMMED · THE AI SCOUT</div>
+        <h1 tabindex="-1">The AI <em>Scout.</em></h1>
+        <p class="lede">Service taught me people. Data taught me patterns. AI helps me connect both. I am the <strong>Member Experience and AI Systems Coordinator</strong> at <strong>Indian Waters Council, Scouting America</strong> in Columbia, SC, beginning in December 2026. My work sits where member experience, clean data and practical AI meet, with a person checking what matters before it reaches a family.</p>
+        <p class="role-line">PEOPLE FIRST · <b>MEMBER EXPERIENCE</b> · <b>AI SYSTEMS</b> · <b>DATA PEOPLE CAN TRUST</b></p>
+        <div class="cta-row">
+          <a class="btn gold" href="#/projects">See the work</a>
+          <a class="btn" href="#/about">Explore the story</a>
+          <a class="btn" href="#/contact">Start a conversation</a>
+        </div>
+      </div>
+      <div class="hero-stage" id="heroStage" tabindex="0" role="button" aria-pressed="false" aria-label="Living compass of service, data and AI. Activate to reveal the proof blueprint.">
+        <canvas id="orbitCanvas" aria-hidden="true"></canvas>
+        <span class="stage-corner">SERVICE · DATA · AI</span>
+        <div class="stage-tilt" id="stageTilt">
+          <div class="stage-flip">
+            <div class="stage-face stage-front" aria-hidden="true">
+              <span class="ring ring-c"></span><span class="ring ring-a"></span><span class="ring ring-b"></span>
+              <span class="orbit-chip chip-1">UNICEF<small>YOUTH REPRESENTATIVE</small></span>
+              <span class="orbit-chip chip-2">181 YOUTH<small>25 STATES · 2019</small></span>
+              <span class="orbit-chip chip-3">TABLEAU<small>CERTIFIED ANALYST</small></span>
+              <span class="orbit-chip chip-4">SCOUTING AMERICA<small>INDIAN WATERS COUNCIL</small></span>
+              <div class="core">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="27" stroke="#2a2113" stroke-width="2.4" opacity=".55"/><polygon points="32,9 38,32 32,55 26,32" fill="#2a2113"/><polygon points="9,32 32,26 55,32 32,38" fill="#f7ead2" opacity=".9"/><circle cx="32" cy="32" r="4.5" fill="#c9a44e" stroke="#2a2113" stroke-width="1.6"/></svg>
+              </div>
+              <span class="core-label">PEOPLE AT THE CENTER</span>
+            </div>
+            <div class="stage-face stage-back">
+              <h3>The <em>blueprint</em></h3>
+              <p>Proof behind the promise, drawn to scale. Service first, then the system that serves.</p>
+              <div class="blueprint-rows">
+                <div class="blueprint-row"><span>FORUM</span><span>181 youth · 25 states</span></div>
+                <div class="blueprint-row"><span>VOICE</span><span>UNICEF Youth Representative</span></div>
+                <div class="blueprint-row"><span>DATA</span><span>Tableau Certified · SQL</span></div>
+                <div class="blueprint-row"><span>NOW</span><span>Indian Waters Council · Dec 2026</span></div>
+                <div class="blueprint-row"><span>STANDARD</span><span>A person checks the result</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="stage-hint" id="stageHint">TOUCH TO REVEAL THE BLUEPRINT</span>
+      </div>
     </div>
     <div class="stats">
       <div class="stat"><b>3.80</b><span>GPA · MS COMPUTER SCIENCE</span></div>
@@ -252,7 +577,7 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
       <div class="stat"><b class="word">Tableau</b><span>CERTIFIED ANALYST</span></div>
     </div>
 
-    <div class="block">
+    <div class="block" data-compass="THE PROMISE" data-accent="#e8b48f">
       <div class="block-head"><h2>Proof, not promises</h2><a class="more" href="#/experience">See the full road</a></div>
       <div class="panel">
         <p>I begin at Indian Waters Council in December 2026, so I will not claim results inside Scouting America before the work exists. What I bring on day one is a habit formed over years: listen to people first, clean the data behind the experience, use AI only where it truly helps, and check the result like someone's family is on the other side. Because they are.</p>
@@ -260,7 +585,58 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
       </div>
     </div>
 
-    <div class="block">
+    <section class="story-block" data-compass="CAPABILITIES" data-accent="#93a7c4" aria-label="Capabilities story">
+      <div class="story-head"><h2>One compass, <em>four directions</em></h2><p>Keep scrolling, or tap a direction. The compass stays at the center.</p></div>
+      <div class="cap-story" id="capStory">
+        <div class="cap-sticky">
+          <div class="cap-grid">
+            <div class="cap-orbit" role="tablist" aria-label="Capabilities">
+              <span class="ring ring-c" aria-hidden="true"></span><span class="ring ring-a" aria-hidden="true"></span><span class="ring ring-b" aria-hidden="true"></span>
+              <button type="button" class="cap-chip active" role="tab" aria-selected="true" data-cap="0" style="--chip:#e8b48f">MEMBER EXPERIENCE</button>
+              <button type="button" class="cap-chip" role="tab" aria-selected="false" data-cap="1" style="--chip:#93a7c4">CLEAN DATA</button>
+              <button type="button" class="cap-chip" role="tab" aria-selected="false" data-cap="2" style="--chip:#c9a44e">PRACTICAL AI</button>
+              <button type="button" class="cap-chip" role="tab" aria-selected="false" data-cap="3" style="--chip:#7ee2a0">PLAIN LANGUAGE</button>
+              <div class="cap-core" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="27" stroke="#2a2113" stroke-width="2.4" opacity=".55"/><polygon points="32,9 38,32 32,55 26,32" fill="#2a2113"/><polygon points="9,32 32,26 55,32 32,38" fill="#f7ead2" opacity=".9"/><circle cx="32" cy="32" r="4.5" fill="#c9a44e" stroke="#2a2113" stroke-width="1.6"/></svg>
+              </div>
+            </div>
+            <div class="cap-panels" aria-live="polite">
+              <article class="cap-panel active" data-panel="0">
+                <span class="cap-k">DIRECTION 01 · PEOPLE</span>
+                <h3>Member experience, <em>felt first</em></h3>
+                <p>Every system I touch is judged by the family on the other side of it. Registration, renewal and reporting should feel simple, accurate and human, even when the work behind them is not.</p>
+                <span class="cap-proof">INDIAN WATERS COUNCIL · FROM DEC 2026</span>
+              </article>
+              <article class="cap-panel" data-panel="1">
+                <span class="cap-k">DIRECTION 02 · TRUTH</span>
+                <h3>Clean data, <em>honest numbers</em></h3>
+                <p>Membership and registration records kept clean and trustworthy, so every report starts from the truth. SQL and Tableau turn that truth into dashboards leaders can act on.</p>
+                <span class="cap-proof">TABLEAU CERTIFIED · SQL · EXCEL</span>
+              </article>
+              <article class="cap-panel" data-panel="2">
+                <span class="cap-k">DIRECTION 03 · TOOLS</span>
+                <h3>Practical AI, <em>checked by a person</em></h3>
+                <p>Prompt design, agentic workflows and evaluation, used only where they truly help. A human check is part of the design, never an afterthought, before anyone relies on the result.</p>
+                <span class="cap-proof">PROMPT ENGINEERING · AI EVALUATION</span>
+              </article>
+              <article class="cap-panel" data-panel="3">
+                <span class="cap-k">DIRECTION 04 · VOICE</span>
+                <h3>Plain language, <em>every time</em></h3>
+                <p>Requirements, reports and hard ideas explained simply, in several languages. If a leader cannot repeat it back, the work is not finished yet.</p>
+                <span class="cap-proof">ENGLISH · HINDI · MALAYALAM · TELUGU</span>
+              </article>
+            </div>
+          </div>
+          <div class="cap-rail">
+            <span class="cap-count" id="capCount">01 / 04</span>
+            <div class="cap-rail-track" aria-hidden="true"><div class="cap-rail-fill" id="capRailFill"></div></div>
+            <div class="cap-ticks" id="capTicks"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="block" data-compass="THE WORK" data-accent="#c9a44e">
       <div class="block-head"><h2>Built from real problems</h2><a class="more" href="#/projects">See all seven</a></div>
       <div class="grid3">
         <article class="card"><span class="badge live">LIVE</span><span class="idx">P · 04</span><h3>Trauma Tester</h3><p>A quieter way to check in with yourself, built with care for people doing difficult inner work.</p><span class="metric">LIVE ON VERCEL AND LOVABLE</span><a class="go" href="#/project/trauma-tester">Open the project</a></article>
@@ -269,7 +645,7 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
       </div>
     </div>
 
-    <div class="block">
+    <div class="block" data-compass="SERVICE" data-accent="#7ee2a0">
       <div class="block-head"><h2>Before the title, there was service</h2><a class="more" href="#/community">See all chapters</a></div>
       <div class="grid3">
         <article class="card"><span class="idx">C · 01</span><h3 class="plain">Bharat Scouts and Guides</h3><p>Where leadership began: chairman of the National Youth Forum 2019 in Odisha, bringing 181 young people from 25 states into one room.</p><a class="go" href="#/community/bharat-scouts">Read the chapter</a></article>
@@ -278,7 +654,49 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
       </div>
     </div>
 
-    <div class="block">
+    <section class="story-block" data-compass="THE PROOF" data-accent="#e8b48f" aria-label="Proof in numbers">
+      <div class="story-head"><h2>Proof, <em>counted honestly</em></h2><p>Only numbers already on the record. Nothing dressed up.</p></div>
+      <div class="proof-band" id="proofBand">
+        <div class="proof-cell"><b data-count="181">181</b><span>PARTICIPANTS · NATIONAL YOUTH FORUM 2019, ODISHA</span></div>
+        <div class="proof-cell"><b data-count="25">25</b><span>STATES REPRESENTED IN THAT ONE ROOM</span></div>
+        <div class="proof-cell"><b class="word">Chairman</b><span>OF THE NATIONAL YOUTH FORUM · BHARAT SCOUTS AND GUIDES</span></div>
+        <div class="proof-cell"><b class="word">UNICEF</b><span>YOUTH REPRESENTATIVE TO THE BOARD · UREPORT DEVELOPER</span></div>
+      </div>
+    </section>
+
+    <section class="story-block" data-compass="THE PROCESS" data-accent="#93a7c4" aria-label="How the work moves">
+      <div class="story-head"><h2>How the work <em>moves</em></h2><p>Four steps, in order, every time. Scroll and watch each one fill.</p></div>
+      <div class="process-list" id="processList">
+        <div class="process-step"><span class="process-num" style="--step:#e8b48f">01</span><div><h3>Listen</h3><p>Start with the people who feel the problem. Their words set the brief, not the tool catalogue.</p></div></div>
+        <div class="process-step"><span class="process-num" style="--step:#93a7c4">02</span><div><h3>Shape</h3><p>Clean the data, map the workflow, and agree what good looks like in plain language before building anything.</p></div></div>
+        <div class="process-step"><span class="process-num" style="--step:#c9a44e">03</span><div><h3>Build</h3><p>Small first. A working slice people can touch, with AI only where it earns its place and a person checking the result.</p></div></div>
+        <div class="process-step"><span class="process-num" style="--step:#7ee2a0">04</span><div><h3>Improve</h3><p>Write down what worked, fix what did not, and leave the next person starting further ahead than I did.</p></div></div>
+      </div>
+    </section>
+
+    <section class="story-block" data-compass="WAYS TO WORK" data-accent="#c9a44e" aria-label="Ways to work together">
+      <div class="story-head"><h2>Ways to <em>work together</em></h2><p>Pick the one that sounds like you. No packages, no price list, just a conversation.</p></div>
+      <div class="ways-grid" id="waysGrid" role="group" aria-label="Choose a way to work together">
+        <button type="button" class="way-tile" data-way="0" aria-pressed="false" style="--way:#93a7c4">
+          <span class="way-k">FOR A COUNCIL OFFICE</span><h3>Systems that serve members</h3>
+          <p>Membership data, reporting and everyday workflows made cleaner and calmer.</p>
+        </button>
+        <button type="button" class="way-tile selected" data-way="1" aria-pressed="true" style="--way:#e8b48f">
+          <span class="way-k">FOR A TEAM ADOPTING AI</span><h3>AI with a human check</h3>
+          <p>Workflows, prompts and evaluation your team can measure and trust.</p>
+        </button>
+        <button type="button" class="way-tile" data-way="2" aria-pressed="false" style="--way:#7ee2a0">
+          <span class="way-k">FOR A COMMUNITY IDEA</span><h3>Grassroots, built properly</h3>
+          <p>A small idea for young people, given structure, data and a fair chance.</p>
+        </button>
+      </div>
+      <div class="ways-detail" aria-live="polite">
+        <div><h3 id="wayTitle">AI with a human check</h3><p id="wayText">I find where AI genuinely helps, design the workflow around people, and test the output before it ships. Your team keeps the gain because the method is written down, not locked in one person's head.</p></div>
+        <a class="btn gold" href="#/contact">Start a conversation</a>
+      </div>
+    </section>
+
+    <div class="block" data-compass="THE STANDARD" data-accent="#e8b48f">
       <div class="panel">
         <p><strong>Tools change. Standards do not.</strong> SQL, Tableau, Excel, Java, Spring Boot, REST APIs, Python, iOS and the newest AI tools all serve the same test: does this help a real person, and can we trust the result? I learn fast, build small first, and write down what worked so the next person starts further ahead.</p>
         <div class="cta-row"><a class="btn" href="#/skills">See how I can help</a><a class="btn" href="#/community">See the proof</a></div>
@@ -377,7 +795,7 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
     <div class="eyebrow">COMMUNITY</div>
     <h2 tabindex="-1" style="font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.03em">Community <em>and service</em></h2>
     <p class="sec-intro" style="margin-top:22px">Service came before career. These communities formed how I lead, and the proof sits right beside each claim.</p>
-    <div class="grid3">
+    <div class="grid3" data-spatial="Community chapters">
       <article class="card"><span class="idx">C · 01</span><h3 class="plain">Bharat Scouts and Guides</h3><p>Chairman of the National Youth Forum 2019 in Odisha, with 181 participants from 25 states, SDG webinar hosting in June 2021, and a district level Chennai focus on SDG 2 and SDG 17 through my Rashtrapati Award journey.</p><span class="metric">SCOUTS AND GUIDES · INDIA</span><a class="go" href="#/community/bharat-scouts">Read the chapter</a></article>
       <article class="card"><span class="idx">C · 02</span><h3 class="plain">Walk For Plastic and Art Kingdom</h3><p>Volunteer work in Chennai as Butterfly Abrar: cleanup drives, the ICF walk, the Corona Edition, Covid vaccine awareness art, and a Spotlight The Butterfly feature.</p><span class="metric">CHENNAI · VOLUNTEER</span><a class="go" href="#/community/walk-for-plastic">Read the chapter</a></article>
       <article class="card"><span class="idx">C · 03</span><h3 class="plain">UNICEF and YuWaah</h3><p>Staff member and Youth Representative to the Board, UReport chatbot developer, with a UNICEF YuWaah affiliation through Dr. MGR Educational and Research Institute.</p><span class="metric">UNICEF INDIA · YOUTH VOICE</span><a class="go" href="#/community/unicef-yuwaah">Read the chapter</a></article>
@@ -408,9 +826,9 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
       <div class="panel">
         <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--muted2);margin-bottom:14px">PROOF AND RECORDS</p>
         <div class="proof-list">
-          <a href="https://sdgs.scout.org/project/national-youth-forum-2019-0" target="_blank" rel="noopener">National Youth Forum 2019 <span>SCOUTS FOR SDGS</span></a>
-          <a href="https://sdgs.scout.org/post/im-global-citizen-series-webinars-sdgs-day-7" target="_blank" rel="noopener">Global Citizen webinar series, Day 7 <span>SCOUTS FOR SDGS</span></a>
-          <a href="https://sdgs.scout.org/post/sdgs-and-wagggs" target="_blank" rel="noopener">SDGs and WAGGGS webinar <span>SCOUTS FOR SDGS</span></a>
+          <a href="https://sdgs.scout.org/project/national-youth-forum-2019-0" target="_blank" rel="noopener noreferrer">National Youth Forum 2019 <span>SCOUTS FOR SDGS</span></a>
+          <a href="https://sdgs.scout.org/post/im-global-citizen-series-webinars-sdgs-day-7" target="_blank" rel="noopener noreferrer">Global Citizen webinar series, Day 7 <span>SCOUTS FOR SDGS</span></a>
+          <a href="https://sdgs.scout.org/post/sdgs-and-wagggs" target="_blank" rel="noopener noreferrer">SDGs and WAGGGS webinar <span>SCOUTS FOR SDGS</span></a>
         </div>
       </div>
     </div>
@@ -435,12 +853,12 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
       <div class="panel">
         <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--muted2);margin-bottom:14px">PROOF ON INSTAGRAM</p>
         <div class="proof-list">
-          <a href="https://www.instagram.com/p/CKLnv8XrGm6/" target="_blank" rel="noopener">Walk For Plastic archive, post 1 <span>INSTAGRAM POST</span></a>
-          <a href="https://www.instagram.com/p/B7YhgHhDdhx/" target="_blank" rel="noopener">Walk For Plastic archive, post 2 <span>INSTAGRAM POST</span></a>
-          <a href="https://www.instagram.com/p/B_VGsgojZY2/" target="_blank" rel="noopener">Walk For Plastic archive, post 3 <span>INSTAGRAM POST</span></a>
-          <a href="https://www.instagram.com/p/CEMp_Efjjyy/" target="_blank" rel="noopener">Walk For Plastic archive, post 4 <span>INSTAGRAM POST</span></a>
-          <a href="https://www.instagram.com/reel/CQjTMKuFOXk/" target="_blank" rel="noopener">Walk For Plastic archive, reel <span>INSTAGRAM REEL</span></a>
-          <a href="https://www.instagram.com/p/CLJ4neqDotV/" target="_blank" rel="noopener">Walk For Plastic archive, post 5 <span>INSTAGRAM POST</span></a>
+          <a href="https://www.instagram.com/p/CKLnv8XrGm6/" target="_blank" rel="noopener noreferrer">Walk For Plastic archive, post 1 <span>INSTAGRAM POST</span></a>
+          <a href="https://www.instagram.com/p/B7YhgHhDdhx/" target="_blank" rel="noopener noreferrer">Walk For Plastic archive, post 2 <span>INSTAGRAM POST</span></a>
+          <a href="https://www.instagram.com/p/B_VGsgojZY2/" target="_blank" rel="noopener noreferrer">Walk For Plastic archive, post 3 <span>INSTAGRAM POST</span></a>
+          <a href="https://www.instagram.com/p/CEMp_Efjjyy/" target="_blank" rel="noopener noreferrer">Walk For Plastic archive, post 4 <span>INSTAGRAM POST</span></a>
+          <a href="https://www.instagram.com/reel/CQjTMKuFOXk/" target="_blank" rel="noopener noreferrer">Walk For Plastic archive, reel <span>INSTAGRAM REEL</span></a>
+          <a href="https://www.instagram.com/p/CLJ4neqDotV/" target="_blank" rel="noopener noreferrer">Walk For Plastic archive, post 5 <span>INSTAGRAM POST</span></a>
         </div>
       </div>
     </div>
@@ -466,7 +884,7 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
       <div class="panel">
         <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--muted2);margin-bottom:14px">PROOF AND RECORDS</p>
         <div class="proof-list">
-          <a href="https://drmgrdu.ac.in/engineering/cse/placement" target="_blank" rel="noopener">YuWaah affiliation record <span>DR. MGR UNIVERSITY</span></a>
+          <a href="https://drmgrdu.ac.in/engineering/cse/placement" target="_blank" rel="noopener noreferrer">YuWaah affiliation record <span>DR. MGR UNIVERSITY</span></a>
         </div>
       </div>
     </div>
@@ -479,7 +897,7 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
     <div class="eyebrow">PROJECTS</div>
     <h2 tabindex="-1" style="font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.03em">Built from <em>real problems</em></h2>
     <p class="sec-intro" style="margin-top:22px">Every project here started with a person and a problem, not a technology looking for attention. Open one for the story behind it.</p>
-    <div class="grid3">
+    <div class="grid3" data-spatial="Projects">
       <article class="card"><span class="badge">CAMPUS</span><span class="idx">P · 01</span><h3>University Dating App</h3><p>Matching beyond the profile photo. An AI matched dating app built at Anderson University for a campus community.</p><span class="metric">AI MATCHING · CAMPUS PRODUCT</span><a class="go" href="#/project/university-dating-app">Open the project</a></article>
       <article class="card"><span class="badge code">CODE</span><span class="idx">P · 02</span><h3>SponsorLens</h3><p>The sponsorship answer students should not need a hundred tabs to find. One focused search for H-1B sponsoring employers.</p><span class="metric">FOR INTERNATIONAL STUDENTS</span><a class="go" href="#/project/sponsorlens">Open the project</a></article>
       <article class="card"><span class="badge live">LIVE</span><span class="idx">P · 03</span><h3>Realtime Expense Tracker Pro</h3><p>See where the money went before the month disappears. Instant expense tracking without the friction.</p><span class="metric">REALTIME · PERSONAL FINANCE</span><a class="go" href="#/project/expense-tracker">Open the project</a></article>
@@ -527,7 +945,7 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
       <div class="panel">
         <p>Every international student knows the marathon: hundreds of company names, scattered records, and one question that matters. Which employers actually sponsor?</p>
         <p>SponsorLens turns that marathon into one focused search. Built from lived experience, it gives students their time back for applications that count. The full source is public on GitHub.</p>
-        <div class="cta-row"><a class="btn primary" href="https://github.com/abrarAi-Dev/sponsorlens" target="_blank" rel="noopener">View code on GitHub</a></div>
+        <div class="cta-row"><a class="btn primary" href="https://github.com/abrarAi-Dev/sponsorlens" target="_blank" rel="noopener noreferrer">View code on GitHub</a></div>
       </div>
       <div class="panel fact-list">
         <div class="fact"><small>TYPE</small><div>Search tool · Open source</div></div>
@@ -551,7 +969,7 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
       <div class="panel">
         <p>Most expense tools die at the same point: entry takes too long, so people stop. This one is built around instant capture and immediate feedback, so a habit becomes visible the moment it happens.</p>
         <p>Open the live demo, or read the source on GitHub.</p>
-        <div class="cta-row"><a class="btn primary" href="https://realtime-expense-tracker-pro.vercel.app" target="_blank" rel="noopener">Visit live demo</a><a class="btn" href="https://github.com/abrarAi-Dev/realtime-expense-tracker-pro" target="_blank" rel="noopener">View code on GitHub</a></div>
+        <div class="cta-row"><a class="btn primary" href="https://realtime-expense-tracker-pro.vercel.app" target="_blank" rel="noopener noreferrer">Visit live demo</a><a class="btn" href="https://github.com/abrarAi-Dev/realtime-expense-tracker-pro" target="_blank" rel="noopener noreferrer">View code on GitHub</a></div>
       </div>
       <div class="panel fact-list">
         <div class="fact"><small>TYPE</small><div>Web app · Personal finance</div></div>
@@ -575,7 +993,7 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
       <div class="panel">
         <p>Some tools should never rush their user. Trauma Tester is calm and private by design: soft pacing, plain language, no pressure, for people in the middle of difficult inner work.</p>
         <p>Live in two builds, on Vercel and Lovable, with the source public on GitHub.</p>
-        <div class="cta-row"><a class="btn primary" href="https://a-personal-touch-to-calm-yourself.vercel.app" target="_blank" rel="noopener">Visit live site</a><a class="btn" href="https://light-within-gentle-grounding.lovable.app" target="_blank" rel="noopener">Lovable version</a><a class="btn" href="https://github.com/abrarAi-Dev/trauma-tester" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="cta-row"><a class="btn primary" href="https://a-personal-touch-to-calm-yourself.vercel.app" target="_blank" rel="noopener noreferrer">Visit live site</a><a class="btn" href="https://light-within-gentle-grounding.lovable.app" target="_blank" rel="noopener noreferrer">Lovable version</a><a class="btn" href="https://github.com/abrarAi-Dev/trauma-tester" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </div>
       <div class="panel fact-list">
         <div class="fact"><small>TYPE</small><div>Web app · Wellbeing</div></div>
@@ -598,7 +1016,7 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
     <div class="detail-grid">
       <div class="panel">
         <p>Client work, done properly: clear services, honest presentation, and a straightforward path to book a free consultation. A small business site earns its keep when it answers fast and makes the next step obvious.</p>
-        <div class="cta-row"><a class="btn primary" href="https://genuine-interiors.vercel.app" target="_blank" rel="noopener">Visit live site</a><a class="btn" href="https://github.com/abrarAi-Dev/genuine-interiors" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="cta-row"><a class="btn primary" href="https://genuine-interiors.vercel.app" target="_blank" rel="noopener noreferrer">Visit live site</a><a class="btn" href="https://github.com/abrarAi-Dev/genuine-interiors" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </div>
       <div class="panel fact-list">
         <div class="fact"><small>TYPE</small><div>Client website · Chennai</div></div>
@@ -646,7 +1064,7 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
       <div class="panel">
         <p>Writing is my oldest tool. Pen with Abrar is where I think in public about attention, phones, and the small choices that shape a life lived partly through a screen.</p>
         <p>It is practice for the work itself. If I cannot explain an idea clearly here, I am not ready to explain it to a leader.</p>
-        <div class="cta-row"><a class="btn primary" href="https://penwithabrar.blogspot.com" target="_blank" rel="noopener">Read the blog</a></div>
+        <div class="cta-row"><a class="btn primary" href="https://penwithabrar.blogspot.com" target="_blank" rel="noopener noreferrer">Read the blog</a></div>
       </div>
       <div class="panel fact-list">
         <div class="fact"><small>TYPE</small><div>Blog · Writing</div></div>
@@ -711,9 +1129,9 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
       <div class="contact-grid">
         <a class="contact-item" href="mailto:abrarshariffmohammed@gmail.com"><small>EMAIL</small><strong>abrarshariffmohammed@gmail.com</strong></a>
         <a class="contact-item" href="tel:+17043138377"><small>CALL / TEXT</small><strong>+1 (704) 313-8377</strong></a>
-        <a class="contact-item" href="https://linkedin.com/in/abrarshariff" target="_blank" rel="noopener"><small>LINKEDIN</small><strong>linkedin.com/in/abrarshariff</strong></a>
-        <a class="contact-item" href="https://github.com/abrarAi-Dev" target="_blank" rel="noopener"><small>GITHUB</small><strong>github.com/abrarAi-Dev</strong></a>
-        <a class="contact-item" href="https://penwithabrar.blogspot.com" target="_blank" rel="noopener"><small>BLOG · PEN WITH ABRAR</small><strong>penwithabrar.blogspot.com</strong></a>
+        <a class="contact-item" href="https://linkedin.com/in/abrarshariff" target="_blank" rel="noopener noreferrer"><small>LINKEDIN</small><strong>linkedin.com/in/abrarshariff</strong></a>
+        <a class="contact-item" href="https://github.com/abrarAi-Dev" target="_blank" rel="noopener noreferrer"><small>GITHUB</small><strong>github.com/abrarAi-Dev</strong></a>
+        <a class="contact-item" href="https://penwithabrar.blogspot.com" target="_blank" rel="noopener noreferrer"><small>BLOG · PEN WITH ABRAR</small><strong>penwithabrar.blogspot.com</strong></a>
         <div class="contact-item"><small>BASED IN</small><strong>Columbia, SC · Charlotte, NC · open to relocate in the US</strong></div>
       </div>
       <div class="cta-row"><a class="btn primary" href="mailto:abrarshariffmohammed@gmail.com">Send an email</a><a class="btn" href="#/home">Back to home</a></div>
@@ -731,29 +1149,456 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
     </div>
     <nav class="footer-nav" aria-label="Footer navigation">
       <a href="#/home">Home</a><a href="#/about">About</a><a href="#/experience">Experience</a><a href="#/community">Community</a><a href="#/projects">Projects</a><a href="#/skills">Skills &amp; Services</a><a href="#/contact">Contact</a>
-      <a href="https://github.com/abrarAi-Dev/abrarAi-Dev.github.io" target="_blank" rel="noopener">Portfolio source on GitHub</a>
+      <a href="https://github.com/abrarAi-Dev/abrarAi-Dev.github.io" target="_blank" rel="noopener noreferrer">Portfolio source on GitHub</a>
     </nav>
   </div>
 </footer>
 
 <a class="fab" href="#/contact">Start a conversation</a>
 
+<button type="button" class="compass-companion" id="compassCompanion" aria-label="Back to the top of the home page">
+  <span class="compass-orb" aria-hidden="true">
+    <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="27" stroke="#2a2113" stroke-width="2.4" opacity=".55"/><polygon points="32,9 38,32 32,55 26,32" fill="#2a2113"/><polygon points="9,32 32,26 55,32 32,38" fill="#f7ead2" opacity=".9"/><circle cx="32" cy="32" r="4.5" fill="#c9a44e" stroke="#2a2113" stroke-width="1.6"/></svg>
+  </span>
+  <span class="compass-label" id="compassLabel">THE AI SCOUT</span>
+</button>
+<div class="ring-cursor" id="ringCursor" aria-hidden="true"></div>
+
 <script>
 (function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var topbar = document.getElementById('topbar');
   var menuBtn = document.getElementById('menuBtn');
   var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var currentRoute = 'home';
+  var firstShow = true;
 
+  /* ---------- spatial browsing ---------- */
+  var spatialDecks = [];
+  function buildSpatial(grid){
+    var cards = Array.prototype.slice.call(grid.children).filter(function(el){ return el.classList.contains('card'); });
+    if (!cards.length) return null;
+    var label = grid.getAttribute('data-spatial') || 'Items';
+    function el(tag, cls, text){
+      var node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text) node.textContent = text;
+      return node;
+    }
+    var shell = el('div','spatial');
+    var top = el('div','spatial-top');
+    top.appendChild(el('span','spatial-label','BROWSE IN DEPTH · TAP, SWIPE OR USE ARROW KEYS'));
+    top.appendChild(el('span','spatial-count'));
+    var viewport = el('div','spatial-viewport');
+    var detail = el('div','spatial-detail'); detail.setAttribute('aria-live','polite');
+    var detailBody = el('div');
+    detailBody.appendChild(el('span','detail-meta'));
+    detailBody.appendChild(el('h3'));
+    detailBody.appendChild(el('p'));
+    var detailLink = el('a','btn gold'); detailLink.href = '#';
+    detail.appendChild(detailBody); detail.appendChild(detailLink);
+    var controls = el('div','spatial-controls');
+    var prevButton = el('button','spatial-btn','\u2190');
+    prevButton.type = 'button'; prevButton.setAttribute('aria-label','Previous item');
+    var dotsBox = el('div','spatial-dots');
+    dotsBox.setAttribute('role','tablist'); dotsBox.setAttribute('aria-label', label);
+    var nextButton = el('button','spatial-btn','\u2192');
+    nextButton.type = 'button'; nextButton.setAttribute('aria-label','Next item');
+    controls.appendChild(prevButton); controls.appendChild(dotsBox); controls.appendChild(nextButton);
+    grid.parentNode.insertBefore(shell, grid);
+    shell.appendChild(top); shell.appendChild(viewport); viewport.appendChild(grid);
+    shell.appendChild(detail); shell.appendChild(controls);
+    grid.classList.add('spatial-track');
+    var count = top.querySelector('.spatial-count');
+    var dotsWrap = controls.querySelector('.spatial-dots');
+    var prevBtn = controls.querySelectorAll('.spatial-btn')[0];
+    var nextBtn = controls.querySelectorAll('.spatial-btn')[1];
+    var dMeta = detail.querySelector('.detail-meta');
+    var dTitle = detail.querySelector('h3');
+    var dText = detail.querySelector('p');
+    var dLink = detail.querySelector('a');
+    var index = 0;
+    var dots = cards.map(function(card, i){
+      var titleEl = card.querySelector('h3');
+      var dot = document.createElement('button');
+      dot.type = 'button'; dot.className = 'spatial-dot';
+      dot.setAttribute('aria-label', 'Focus ' + (titleEl ? titleEl.textContent.trim() : 'item ' + (i+1)));
+      dot.addEventListener('click', function(){ select(i, false); });
+      dotsWrap.appendChild(dot);
+      card.setAttribute('tabindex','0');
+      card.setAttribute('role','group');
+      card.setAttribute('aria-roledescription','spatial card');
+      card.addEventListener('click', function(e){
+        if (e.target.closest('a,button')) return;
+        select(i, false);
+      });
+      card.addEventListener('focusin', function(){ if (index !== i) select(i, false); });
+      card.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowRight'){ e.preventDefault(); select(Math.min(cards.length-1, i+1), true); }
+        else if (e.key === 'ArrowLeft'){ e.preventDefault(); select(Math.max(0, i-1), true); }
+        else if (e.key === 'Home'){ e.preventDefault(); select(0, true); }
+        else if (e.key === 'End'){ e.preventDefault(); select(cards.length-1, true); }
+      });
+      return dot;
+    });
+    function layout(){
+      var card = cards[index];
+      if (!card || !viewport.clientWidth) return;
+      var x = viewport.clientWidth/2 - (card.offsetLeft + card.offsetWidth/2);
+      grid.style.transform = 'translateX(' + x + 'px)';
+    }
+    function select(i, focusCard){
+      index = Math.max(0, Math.min(cards.length-1, i));
+      cards.forEach(function(card, j){
+        var dist = j - index;
+        card.classList.toggle('is-center', dist === 0);
+        card.classList.toggle('is-near', Math.abs(dist) === 1);
+        card.style.setProperty('--ry', (dist < 0 ? 13 : dist > 0 ? -13 : 0) + 'deg');
+        card.setAttribute('aria-current', dist === 0 ? 'true' : 'false');
+      });
+      dots.forEach(function(d, j){ d.classList.toggle('active', j === index); });
+      var card = cards[index];
+      var title = card.querySelector('h3');
+      var text = card.querySelector('p');
+      var metric = card.querySelector('.metric');
+      var idx = card.querySelector('.idx');
+      var go = card.querySelector('.go');
+      dMeta.textContent = ((idx ? idx.textContent.trim() + ' · ' : '') + (metric ? metric.textContent.trim() : '')).trim();
+      dTitle.textContent = title ? title.textContent.trim() : '';
+      dText.textContent = text ? text.textContent.trim() : '';
+      if (go){ dLink.href = go.getAttribute('href'); dLink.textContent = go.textContent.trim(); dLink.style.display=''; }
+      else { dLink.style.display='none'; }
+      count.textContent = (index+1) + ' / ' + cards.length;
+      layout();
+      if (focusCard) cards[index].focus({ preventScroll:true });
+    }
+    prevBtn.addEventListener('click', function(){ select(index-1, false); });
+    nextBtn.addEventListener('click', function(){ select(index+1, false); });
+    var startX = null;
+    viewport.addEventListener('pointerdown', function(e){ startX = e.clientX; });
+    viewport.addEventListener('pointerup', function(e){
+      if (startX === null) return;
+      var dx = e.clientX - startX; startX = null;
+      if (Math.abs(dx) > 44) select(index + (dx < 0 ? 1 : -1), false);
+    });
+    viewport.addEventListener('pointercancel', function(){ startX = null; });
+    select(0, false);
+    var deck = { layout: layout, select: function(){ select(index, false); } };
+    spatialDecks.push(deck);
+    return deck;
+  }
+  Array.prototype.slice.call(document.querySelectorAll('[data-spatial]')).forEach(buildSpatial);
+  var resizeTimer = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){ spatialDecks.forEach(function(d){ d.layout(); }); sizeCanvas(); }, 120);
+  });
+
+  /* ---------- depth reveals ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(
+    '.block,.stats,.about-grid,.bento,.svc,.t-item,.detail-grid,.contact-box,.grid2,.grid3:not(.spatial-track)'));
+  revealEls.forEach(function(el, i){ el.style.setProperty('--d', (Math.min(i % 3, 2) * 70) + 'ms'); });
+  if ('IntersectionObserver' in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('inview'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('inview'); });
+  }
+
+  /* ---------- scroll as camera ---------- */
+  var scrollTicking = false;
+  function applyScroll(){
+    scrollTicking = false;
+    document.body.classList.toggle('fab-show', window.scrollY > 520);
+    if (reduced) return;
+    var p = currentRoute === 'home' ? Math.min(1, Math.max(0, window.scrollY / 680)) : Math.min(1, window.scrollY / 1400);
+    document.documentElement.style.setProperty('--scrollP', p.toFixed(3));
+  }
+  window.addEventListener('scroll', function(){
+    if (!scrollTicking){ scrollTicking = true; requestAnimationFrame(applyScroll); }
+  }, { passive:true });
+
+  /* ---------- touchable hero surface ---------- */
+  var stage = document.getElementById('heroStage');
+  var tilt = document.getElementById('stageTilt');
+  var hint = document.getElementById('stageHint');
+  function toggleStage(){
+    var on = stage.classList.toggle('is-blueprint');
+    stage.setAttribute('aria-pressed', on ? 'true' : 'false');
+    hint.textContent = on ? 'TOUCH TO RETURN TO THE COMPASS' : 'TOUCH TO REVEAL THE BLUEPRINT';
+  }
+  if (stage){
+    stage.addEventListener('click', toggleStage);
+    stage.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleStage(); }
+    });
+    if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+      var tiltTick = false;
+      stage.addEventListener('pointermove', function(e){
+        if (tiltTick) return; tiltTick = true;
+        requestAnimationFrame(function(){
+          tiltTick = false;
+          var r = stage.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - .5;
+          var py = (e.clientY - r.top) / r.height - .5;
+          tilt.style.setProperty('--ry', (px * 11).toFixed(2) + 'deg');
+          tilt.style.setProperty('--rx', (-py * 9).toFixed(2) + 'deg');
+        });
+      });
+      stage.addEventListener('pointerleave', function(){
+        tilt.style.setProperty('--ry','0deg'); tilt.style.setProperty('--rx','0deg');
+      });
+    }
+  }
+
+  /* ---------- living orbit canvas ---------- */
+  var canvas = document.getElementById('orbitCanvas');
+  var ctx = canvas ? canvas.getContext('2d') : null;
+  var particles = [];
+  var canvasRunning = false, canvasVisible = true, rafId = null;
+  var colors = ['232,180,143','147,167,196','201,164,78','243,239,228'];
+  function sizeCanvas(){
+    if (!canvas || !stage) return;
+    var r = stage.getBoundingClientRect();
+    if (!r.width) return;
+    var dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(r.height * dpr);
+    if (!particles.length){
+      for (var i=0;i<64;i++){
+        particles.push({
+          a: Math.random()*Math.PI*2,
+          rad: .34 + Math.random()*.62,
+          speed: .0006 + Math.random()*.0016,
+          size: .8 + Math.random()*2.1,
+          tilt: .42 + Math.random()*.3,
+          phase: Math.random()*Math.PI*2,
+          c: colors[i % colors.length]
+        });
+      }
+    }
+    if (reduced) drawCanvas(0);
+  }
+  function drawCanvas(t){
+    if (!ctx || !canvas.width) return;
+    var w = canvas.width, h = canvas.height, cx = w/2, cy = h*.47;
+    ctx.clearRect(0,0,w,h);
+    var sorted = particles.slice().sort(function(a,b){ return Math.sin(a.a) - Math.sin(b.a); });
+    sorted.forEach(function(p){
+      var a = p.a + t * p.speed;
+      var rx = Math.min(w,h) * .46 * p.rad;
+      var x = cx + Math.cos(a) * rx;
+      var y = cy + Math.sin(a) * rx * p.tilt + Math.sin(t*.0007 + p.phase) * h*.008;
+      var depth = (Math.sin(a) + 1) / 2;
+      var alpha = .16 + depth * .72;
+      var r = p.size * (.55 + depth) * (w / 560);
+      var grad = ctx.createRadialGradient(x,y,0,x,y,r*4.2);
+      grad.addColorStop(0,'rgba(' + p.c + ',' + alpha + ')');
+      grad.addColorStop(1,'rgba(' + p.c + ',0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(x,y,r*4.2,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = 'rgba(' + p.c + ',' + Math.min(1,alpha+.15) + ')';
+      ctx.beginPath(); ctx.arc(x,y,Math.max(.7,r),0,Math.PI*2); ctx.fill();
+    });
+  }
+  function canvasLoop(t){
+    if (!canvasRunning) return;
+    drawCanvas(t || 0);
+    rafId = requestAnimationFrame(canvasLoop);
+  }
+  function updateCanvasState(){
+    var should = !reduced && currentRoute === 'home' && canvasVisible && !document.hidden;
+    if (should && !canvasRunning){ canvasRunning = true; sizeCanvas(); rafId = requestAnimationFrame(canvasLoop); }
+    else if (!should && canvasRunning){ canvasRunning = false; if (rafId) cancelAnimationFrame(rafId); }
+  }
+  if (stage && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ canvasVisible = en[0].isIntersecting; updateCanvasState(); }, { threshold:.05 }).observe(stage);
+  }
+  document.addEventListener('visibilitychange', updateCanvasState);
+
+  /* ---------- scroll-scrubbed capability story ---------- */
+  var capStory = document.getElementById('capStory');
+  var capChips = Array.prototype.slice.call(document.querySelectorAll('.cap-chip'));
+  var capPanels = Array.prototype.slice.call(document.querySelectorAll('.cap-panel'));
+  var capAccents = ['#e8b48f', '#93a7c4', '#c9a44e', '#7ee2a0'];
+  var capIndex = 0, capManualY = null;
+  var capTicksBox = document.getElementById('capTicks');
+  var capTicks = capChips.map(function(chip, i){
+    var tick = document.createElement('button');
+    tick.type = 'button'; tick.className = 'cap-tick' + (i === 0 ? ' active' : '');
+    tick.setAttribute('aria-label', 'Show capability ' + (i + 1) + ': ' + chip.textContent.trim());
+    tick.addEventListener('click', function(){ setCap(i, true); });
+    if (capTicksBox) capTicksBox.appendChild(tick);
+    chip.addEventListener('click', function(){ setCap(i, true); });
+    chip.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown'){ e.preventDefault(); var n = Math.min(3, i + 1); setCap(n, true); capChips[n].focus(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp'){ e.preventDefault(); var p = Math.max(0, i - 1); setCap(p, true); capChips[p].focus(); }
+    });
+    return tick;
+  });
+  function setCap(i, manual){
+    capIndex = Math.max(0, Math.min(capChips.length - 1, i));
+    if (manual) capManualY = window.scrollY;
+    capChips.forEach(function(c, j){
+      c.classList.toggle('active', j === capIndex);
+      c.setAttribute('aria-selected', j === capIndex ? 'true' : 'false');
+    });
+    capPanels.forEach(function(p, j){ p.classList.toggle('active', j === capIndex); });
+    capTicks.forEach(function(t, j){ t.classList.toggle('active', j === capIndex); });
+    var count = document.getElementById('capCount');
+    if (count) count.textContent = '0' + (capIndex + 1) + ' / 04';
+    document.documentElement.style.setProperty('--live-accent', capAccents[capIndex]);
+  }
+  function scrubCap(){
+    if (!capStory || reduced || currentRoute !== 'home') return;
+    var rect = capStory.getBoundingClientRect();
+    var travel = capStory.offsetHeight - window.innerHeight;
+    if (travel <= 0) return;
+    var p = Math.min(1, Math.max(0, -rect.top / travel));
+    var fill = document.getElementById('capRailFill');
+    if (fill) fill.style.width = (p * 100).toFixed(1) + '%';
+    if (capManualY !== null && Math.abs(window.scrollY - capManualY) < 60) return;
+    capManualY = null;
+    var i = Math.min(capChips.length - 1, Math.floor(p * capChips.length));
+    if (i !== capIndex && rect.top < window.innerHeight && rect.bottom > 0) setCap(i, false);
+  }
+
+  /* ---------- truthful count-up proof ---------- */
+  var proofBand = document.getElementById('proofBand');
+  function countUp(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (!target || reduced){ el.textContent = String(target || el.textContent); return; }
+    var start = null, dur = 1300;
+    function step(t){
+      if (!start) start = t;
+      var p = Math.min(1, (t - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  }
+  if (proofBand && 'IntersectionObserver' in window){
+    var proofDone = false;
+    new IntersectionObserver(function(en, obs){
+      if (en[0].isIntersecting && !proofDone){
+        proofDone = true; obs.disconnect();
+        Array.prototype.slice.call(proofBand.querySelectorAll('[data-count]')).forEach(countUp);
+      }
+    }, { threshold: .35 }).observe(proofBand);
+  }
+
+  /* ---------- process numerals fill with scroll ---------- */
+  var processNums = Array.prototype.slice.call(document.querySelectorAll('.process-num'));
+  function fillProcess(){
+    if (reduced || currentRoute !== 'home') return;
+    var vh = window.innerHeight;
+    processNums.forEach(function(num){
+      var r = num.getBoundingClientRect();
+      var p = (vh * .88 - r.top) / (vh * .45);
+      p = Math.min(1, Math.max(0, p));
+      num.style.setProperty('--fill', (p * 100).toFixed(1) + '%');
+    });
+  }
+
+  /* ---------- ways to work selectable tiles ---------- */
+  var wayData = [
+    { title: 'Systems that serve members', text: 'Membership and registration records kept clean, reporting leaders actually read, and office workflows documented so the gain survives staff changes. Families feel the difference first.' },
+    { title: 'AI with a human check', text: 'I find where AI genuinely helps, design the workflow around people, and test the output before it ships. Your team keeps the gain because the method is written down, not locked in one person\u2019s head.' },
+    { title: 'Grassroots, built properly', text: 'Service taught me what a small idea needs: structure, honest data and steady follow through. If it helps young people, I want to hear it and help it stand up.' }
+  ];
+  var wayTiles = Array.prototype.slice.call(document.querySelectorAll('.way-tile'));
+  function setWay(i){
+    wayTiles.forEach(function(t, j){
+      t.classList.toggle('selected', j === i);
+      t.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+    });
+    var title = document.getElementById('wayTitle');
+    var text = document.getElementById('wayText');
+    if (title) title.textContent = wayData[i].title;
+    if (text) text.textContent = wayData[i].text;
+  }
+  wayTiles.forEach(function(tile, i){
+    tile.addEventListener('click', function(){ setWay(i); });
+    tile.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight'){ e.preventDefault(); var n = Math.min(wayTiles.length - 1, i + 1); setWay(n); wayTiles[n].focus(); }
+      else if (e.key === 'ArrowLeft'){ e.preventDefault(); var p = Math.max(0, i - 1); setWay(p); wayTiles[p].focus(); }
+    });
+  });
+
+  /* ---------- persistent compass companion ---------- */
+  var companion = document.getElementById('compassCompanion');
+  var compassLabel = document.getElementById('compassLabel');
+  if (companion){
+    companion.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
+  function updateCompanion(){
+    if (!companion) return;
+    companion.classList.toggle('show', currentRoute === 'home' && window.scrollY > 640);
+  }
+  var compassSections = Array.prototype.slice.call(document.querySelectorAll('[data-compass]'));
+  if ('IntersectionObserver' in window){
+    var sectionIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting || currentRoute !== 'home') return;
+        if (compassLabel) compassLabel.textContent = en.target.getAttribute('data-compass');
+        var accent = en.target.getAttribute('data-accent');
+        if (accent && !en.target.querySelector('#capStory')) document.documentElement.style.setProperty('--live-accent', accent);
+      });
+    }, { rootMargin: '-38% 0px -52% 0px' });
+    compassSections.forEach(function(s){ sectionIO.observe(s); });
+  }
+
+  /* ---------- desktop ring cursor ---------- */
+  var ring = document.getElementById('ringCursor');
+  if (ring && !reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    var mx = -100, my = -100, rx = -100, ry = -100, ringOn = false;
+    document.addEventListener('pointermove', function(e){
+      mx = e.clientX; my = e.clientY;
+      if (!ringOn){ ringOn = true; rx = mx; ry = my; ring.classList.add('on'); }
+      var hot = e.target.closest && e.target.closest('a,button,[role="button"],.card');
+      ring.classList.toggle('hot', !!hot);
+    }, { passive: true });
+    document.addEventListener('pointerleave', function(){ ringOn = false; ring.classList.remove('on'); });
+    (function ringLoop(){
+      rx += (mx - rx) * .16; ry += (my - ry) * .16;
+      ring.style.transform = 'translate(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px) translate(-50%,-50%)';
+      requestAnimationFrame(ringLoop);
+    })();
+  }
+
+  var storyTicking = false;
+  window.addEventListener('scroll', function(){
+    if (!storyTicking){
+      storyTicking = true;
+      requestAnimationFrame(function(){
+        storyTicking = false;
+        scrubCap(); fillProcess(); updateCompanion();
+      });
+    }
+  }, { passive: true });
+  window.addEventListener('hashchange', function(){
+    requestAnimationFrame(function(){ updateCompanion(); scrubCap(); fillProcess(); });
+  });
+
+  /* ---------- router ---------- */
   function routeFromHash(){
     var h = location.hash.replace(/^#\/?/, '').replace(/\/$/, '');
     return h || 'home';
   }
-
   function show(route){
     var view = null;
     views.forEach(function(v){ if (v.getAttribute('data-route') === route) view = v; });
     if (!view) { view = views[0]; route = 'home'; }
+    currentRoute = route;
     views.forEach(function(v){ v.classList.toggle('active', v === view); });
     var top = route.split('/')[0];
     navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-nav') === top); });
@@ -761,15 +1606,24 @@ footer.site{position:relative;z-index:1;padding:64px 0 110px;color:var(--muted2)
     topbar.classList.remove('menu-open');
     menuBtn.setAttribute('aria-expanded', 'false');
     window.scrollTo(0, 0);
+    document.documentElement.style.setProperty('--scrollP','0');
+    if (!firstShow && !reduced){
+      document.body.classList.remove('sweep');
+      void document.body.offsetWidth;
+      document.body.classList.add('sweep');
+    }
+    firstShow = false;
+    requestAnimationFrame(function(){
+      spatialDecks.forEach(function(d){ d.layout(); });
+      sizeCanvas(); updateCanvasState(); applyScroll();
+    });
     var head = view.querySelector('h1, h2');
     if (head) head.focus({ preventScroll: true });
   }
-
   menuBtn.addEventListener('click', function(){
     var open = topbar.classList.toggle('menu-open');
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
-
   window.addEventListener('hashchange', function(){ show(routeFromHash()); });
   show(routeFromHash());
 })();
