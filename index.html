@@ -499,6 +499,253 @@ body.sweep::after{animation:sweep .85s var(--ease) both}
   .ring-cursor{display:none}
   .process-num{--fill:100%}
 }
+/* ===== Compass map: overview to cluster to detail to inside the work ===== */
+.map-block{margin-top:92px}
+.map-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.map-head h2{margin:0;font-size:clamp(26px,3.4vw,36px)}
+.map-head p{margin:0;color:var(--muted2);font-size:14px;max-width:400px}
+.journey-steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.jstep{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted2);
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;background:rgba(255,255,255,.02);transition:color .35s,border-color .35s,background .35s}
+.jstep b{font-weight:600;color:var(--muted2)}
+.jstep.done{color:var(--muted);border-color:var(--line2)}
+.jstep.done b{color:var(--green)}
+.jstep.active{color:#171204;background:var(--peach);border-color:var(--peach);font-weight:600}
+.jstep.active b{color:#171204}
+.compass-map{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.78fr);gap:18px;align-items:stretch}
+.map-stage{position:relative;height:620px;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.13);
+  background:
+    radial-gradient(ellipse 58% 46% at 50% 46%,rgba(232,180,143,.14),transparent 72%),
+    radial-gradient(ellipse 44% 36% at 86% 12%,rgba(147,167,196,.16),transparent 72%),
+    radial-gradient(ellipse 46% 38% at 12% 88%,rgba(126,226,160,.08),transparent 72%),
+    linear-gradient(rgba(147,167,196,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(147,167,196,.07) 1px,transparent 1px),
+    linear-gradient(165deg,#11151f,#0b0e14 58%,#0d1017);
+  background-size:auto,auto,auto,44px 44px,44px 44px,auto;
+  box-shadow:0 44px 110px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.08)}
+.map-world{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .95s var(--ease),filter .65s ease;will-change:transform}
+.compass-map.diving .map-world{filter:blur(3px) saturate(1.15)}
+.map-svg{position:absolute;inset:0;width:100%;height:100%}
+.map-svg .contour{fill:none;stroke:rgba(255,255,255,.09)}
+.map-svg .route{fill:none;stroke-width:1.6;stroke-dasharray:5 7;opacity:.75;animation:routeFlow 26s linear infinite}
+@keyframes routeFlow{to{stroke-dashoffset:-480}}
+.map-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:118px;aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;border:1px solid rgba(255,255,255,.3);padding:0;
+  background:radial-gradient(circle at 32% 26%,rgba(255,244,226,.96),rgba(232,180,143,.74) 38%,rgba(147,167,196,.56) 70%,rgba(35,45,66,.94));
+  box-shadow:0 34px 80px rgba(0,0,0,.52),0 0 84px rgba(232,180,143,.3),inset 0 2px 18px rgba(255,255,255,.55),inset 0 -20px 40px rgba(20,28,44,.5);
+  transition:transform .5s var(--ease),box-shadow .5s ease}
+.map-core:hover,.map-core:focus-visible{transform:translate(-50%,-50%) scale(1.05)}
+.map-core svg{width:62px;height:62px}
+.map-core-label{position:absolute;left:50%;top:calc(50% + 72px);transform:translateX(-50%);z-index:3;pointer-events:none;
+  font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.28em;color:var(--muted);white-space:nowrap;
+  background:rgba(9,12,18,.62);border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+.cluster-node{position:absolute;z-index:4;transform:translate(-50%,-50%);min-width:142px;max-width:176px;text-align:center;text-decoration:none;
+  padding:14px 16px;border-radius:20px;color:var(--text);background:rgba(12,16,24,.8);border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 24px 54px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(10px);
+  transition:opacity .55s ease,transform .65s var(--ease),border-color .35s,background .35s}
+.cluster-node small{display:block;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.22em;color:var(--node,#e8b48f);margin-bottom:5px}
+.cluster-node strong{display:block;font-size:17px;line-height:1.2;letter-spacing:-.01em}
+.cluster-node span{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.4}
+.cluster-node:hover,.cluster-node:focus-visible{border-color:var(--node,#e8b48f);transform:translate(-50%,-50%) scale(1.05);z-index:7}
+.compass-map[data-stage="cluster"] .cluster-node,.compass-map[data-stage="detail"] .cluster-node,.compass-map[data-stage="inside"] .cluster-node{opacity:.34;transform:translate(-50%,-50%) scale(.8)}
+.compass-map[data-stage="cluster"] .cluster-node,.compass-map[data-stage="detail"] .cluster-node,.compass-map[data-stage="inside"] .cluster-node{pointer-events:none}
+.compass-map[data-stage="cluster"] .cluster-node.selected,.compass-map[data-stage="detail"] .cluster-node.selected,.compass-map[data-stage="inside"] .cluster-node.selected{
+  opacity:.82;transform:translate(-50%,-50%) scale(.8);border-color:var(--node,#e8b48f);background:rgba(16,20,30,.78)}
+.place-pin.scenery{opacity:.42}
+.place-pin:disabled{cursor:default}
+.place-pin{position:absolute;z-index:5;transform:translate(-50%,-50%) scale(.72);display:inline-flex;align-items:center;gap:8px;
+  max-width:168px;padding:9px 12px;border-radius:999px;cursor:pointer;text-align:left;color:var(--text);font-family:"Outfit",sans-serif;
+  font-size:12.5px;font-weight:600;line-height:1.25;background:rgba(10,13,20,.88);border:1px solid rgba(255,255,255,.24);
+  box-shadow:0 18px 42px rgba(0,0,0,.46);opacity:0;pointer-events:none;visibility:hidden;
+  transition:opacity .5s ease,transform .65s var(--ease),border-color .3s,background .3s,color .3s,visibility 0s linear .5s}
+.place-pin i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--pin,#e8b48f);box-shadow:0 0 0 4px color-mix(in srgb,var(--pin,#e8b48f) 22%,transparent)}
+.place-pin.pin-r{transform:translate(-86%,-50%) scale(.72)}
+.place-pin.pin-l{transform:translate(-14%,-50%) scale(.72)}
+.place-pin.visible{opacity:1;pointer-events:auto;visibility:visible;transform:translate(-50%,-50%) scale(1);
+  transition:opacity .5s ease,transform .65s var(--ease),border-color .3s,background .3s,color .3s,visibility 0s}
+.place-pin.pin-r.visible{transform:translate(-86%,-50%) scale(1)}
+.place-pin.pin-l.visible{transform:translate(-14%,-50%) scale(1)}
+.place-pin:hover,.place-pin:focus-visible{border-color:var(--pin,#e8b48f);z-index:8}
+.place-pin.selected{background:var(--pin,#e8b48f);border-color:var(--pin,#e8b48f);color:#171204}
+.place-pin.selected i{background:#171204;box-shadow:0 0 0 4px rgba(23,18,4,.18)}
+.map-chrome{position:absolute;top:16px;left:16px;right:16px;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+.map-chrome .chrome-label{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.24em;color:var(--muted);
+  background:rgba(9,12,18,.66);border:1px solid var(--line);border-radius:999px;padding:8px 12px;backdrop-filter:blur(8px)}
+.map-back{pointer-events:auto;cursor:pointer;font-family:"Outfit",sans-serif;font-size:13px;font-weight:600;color:var(--text);
+  background:rgba(9,12,18,.78);border:1px solid var(--line2);border-radius:999px;padding:10px 15px;transition:border-color .25s,background .25s}
+.map-back:hover{border-color:rgba(232,180,143,.65);background:rgba(232,180,143,.12)}
+.map-back[hidden]{display:none}
+.map-preview{position:absolute;left:16px;bottom:16px;z-index:9;width:min(348px,calc(100% - 32px));padding:16px 18px;border-radius:18px;
+  background:rgba(7,9,15,.9);border:1px solid rgba(232,180,143,.42);box-shadow:0 28px 64px rgba(0,0,0,.55);backdrop-filter:blur(12px);
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .35s ease,transform .45s var(--ease)}
+.map-preview.show{opacity:1;transform:none}
+.map-preview small{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.2em;color:var(--peach);margin-bottom:6px}
+.map-preview h4{margin:0 0 5px;font-size:17px;line-height:1.25}
+.map-preview p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.map-rail{position:relative;overflow:hidden;border-radius:30px;padding:30px;display:flex;flex-direction:column;
+  background:linear-gradient(160deg,rgba(147,167,196,.1),rgba(255,255,255,.028) 48%,rgba(232,180,143,.07));
+  border:1px solid rgba(255,255,255,.13);box-shadow:0 40px 100px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07)}
+.map-rail::before{content:"";position:absolute;inset:auto -30% -42% auto;width:280px;height:280px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--rail,#e8b48f) 24%,transparent),transparent 68%)}
+.rail-kicker{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.24em;color:var(--rail,#e8b48f)}
+.map-rail h3{margin:14px 0 8px;font-size:clamp(27px,3vw,36px);line-height:1.08;letter-spacing:-.025em}
+.rail-role{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--muted);line-height:1.7}
+.map-rail .rail-text{color:var(--muted);font-size:15.5px;margin:16px 0 0}
+.rail-proof{margin-top:20px;padding:15px 17px;border-radius:16px;background:rgba(8,10,16,.52);border:1px solid var(--line)}
+.rail-proof small{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.2em;color:var(--muted2);margin-bottom:6px}
+.rail-proof strong{font-size:14.5px;font-weight:600;line-height:1.5}
+.rail-skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.rail-actions{margin-top:auto;padding-top:28px;display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+.rail-actions .btn{justify-content:center;text-align:center}
+.rail-secondary{cursor:pointer;font-family:"Outfit",sans-serif;font-size:14px;font-weight:600;color:var(--muted);background:transparent;
+  border:1px solid var(--line2);border-radius:999px;padding:13px 18px;transition:color .25s,border-color .25s}
+.rail-secondary:hover{color:var(--text);border-color:rgba(255,255,255,.4)}
+.rail-secondary[hidden]{display:none}
+@keyframes railSwap{from{opacity:0;transform:translateY(14px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.map-rail.swap .rail-swap{animation:railSwap .55s var(--ease) both}
+.map-index{margin-top:18px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.02);padding:6px 24px}
+.map-index summary{cursor:pointer;font-weight:600;font-size:15px;padding:16px 0;list-style-position:outside}
+.map-index summary span{color:var(--muted2);font-weight:500;font-size:13.5px}
+.map-index-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:6px 0 24px}
+.map-index h4{margin:0 0 10px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.2em;color:var(--peach);font-weight:600}
+.map-index ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.map-index a{display:inline-block;padding:6px 0;color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500}
+.map-index a:hover{color:var(--text);text-decoration:underline}
+
+/* journey bar on cluster and inside pages */
+.journey-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px;padding:15px 18px;
+  border:1px solid var(--line);border-radius:18px;background:rgba(9,12,18,.52);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.journey-bar .jb-label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.2em;color:var(--peach)}
+.journey-bar .jb-label strong{color:var(--text);letter-spacing:.04em;font-size:12px}
+.jsteps{display:flex;gap:6px;flex-wrap:wrap}
+.jsteps span{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.12em;color:var(--muted2);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+.jsteps span.done{color:var(--muted)}
+.jsteps span.active{color:#171204;background:var(--peach);border-color:var(--peach);font-weight:600}
+.journey-bar a{font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap;padding:8px 0}
+.journey-bar a:hover{text-decoration:underline}
+@keyframes diveIn{from{opacity:.25;transform:perspective(1100px) scale(1.045) translateY(-8px);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+.view.active .detail-head{animation:diveIn .85s var(--ease) both}
+
+/* spatial decks: preview tooltip, progress, skills, dive */
+.spatial-progress{height:3px;margin:18px 34px 0;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.spatial-progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#e8b48f,#c9a44e);transition:width .6s var(--ease)}
+.spatial-preview{position:absolute;left:34px;bottom:118px;z-index:6;width:min(340px,calc(100% - 68px));padding:15px 17px;border-radius:16px;
+  background:rgba(7,9,15,.92);border:1px solid rgba(232,180,143,.42);box-shadow:0 26px 58px rgba(0,0,0,.55);
+  opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .32s ease,transform .42s var(--ease)}
+.spatial-preview.show{opacity:1;transform:none}
+.spatial-preview small{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.2em;color:var(--peach);margin-bottom:5px}
+.spatial-preview strong{display:block;font-size:16px;line-height:1.3}
+.spatial-preview p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.spatial-detail .detail-skills{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.spatial-viewport{transition:transform .55s var(--ease),opacity .55s ease,filter .55s ease}
+.spatial.diving .spatial-viewport{transform:scale(1.07);opacity:.35;filter:blur(4px)}
+@media(max-width:980px){
+  .compass-map{grid-template-columns:1fr}
+  .map-stage{height:560px}
+  .map-index-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .map-block{margin-top:68px}
+  .map-stage{height:512px;border-radius:24px}
+  .map-rail{border-radius:24px;padding:24px}
+  .journey-steps{display:grid;grid-template-columns:1fr 1fr}
+  .jstep{justify-content:center;padding:9px 8px;font-size:9.5px}
+  .map-core{width:86px}.map-core svg{width:46px;height:46px}
+  .map-core-label{top:calc(50% + 54px);font-size:8.5px}
+  .cluster-node{min-width:104px;max-width:124px;padding:11px 10px;border-radius:16px}
+  .cluster-node strong{font-size:14.5px}
+  .cluster-node span{font-size:10.5px}
+  .place-pin{font-size:11px;padding:8px 10px;max-width:126px}
+  .map-preview{left:12px;bottom:12px;width:calc(100% - 24px)}
+  .map-index{padding:2px 18px}
+  .map-index-grid{grid-template-columns:1fr;gap:16px}
+  .spatial-progress{margin:16px 20px 0}
+  .spatial-preview{left:16px;bottom:150px;width:calc(100% - 32px)}
+}
+@media (prefers-reduced-motion: reduce){
+  .map-world,.cluster-node,.place-pin,.map-preview,.spatial-preview,.spatial-viewport{transition:none}
+  .map-svg .route{animation:none}
+  .view.active .detail-head{animation:none}
+  .map-rail.swap .rail-swap{animation:none}
+  .spatial.diving .spatial-viewport{transform:none;opacity:1;filter:none}
+  .compass-map.diving .map-world{filter:none}
+}
+/* ===== Reel pass: descent, ruler index, detail explorer, inspection mode ===== */
+.map-head h2{font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-.035em}
+.map-head p{font-size:15px}
+.map-instruction{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--peach);margin:0 0 14px}
+.jstep{font-size:11px}
+.map-chrome .chrome-label{font-size:11px}
+.rail-kicker{font-size:11px}
+.cluster-node small{font-size:10.5px}
+.map-preview small,.spatial-preview small{font-size:11px}
+.journey-bar .jb-label{font-size:11px}
+.map-stage{height:auto;min-height:620px;transition:background .8s ease}
+.map-stage::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.35;transition:opacity .8s ease;
+  background:radial-gradient(ellipse 72% 62% at 50% 42%,transparent 52%,rgba(4,7,14,.72) 100%),linear-gradient(180deg,rgba(147,167,196,.14),transparent 34%,rgba(4,7,14,.5))}
+.compass-map[data-stage="cluster"] .map-stage::after{opacity:.58}
+.compass-map[data-stage="detail"] .map-stage,.compass-map[data-stage="inside"] .map-stage{
+  background:
+    radial-gradient(ellipse 56% 44% at 50% 40%,rgba(92,120,178,.22),transparent 72%),
+    radial-gradient(ellipse 44% 36% at 86% 12%,rgba(232,180,143,.1),transparent 72%),
+    linear-gradient(rgba(147,167,196,.09) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(147,167,196,.09) 1px,transparent 1px),
+    linear-gradient(165deg,#0d1730,#081020 58%,#060b18);
+  background-size:auto,auto,44px 44px,44px 44px,auto}
+.compass-map[data-stage="detail"] .map-stage::after,.compass-map[data-stage="inside"] .map-stage::after{opacity:.82}
+.compass-map[data-stage="detail"] .map-rail,.compass-map[data-stage="inside"] .map-rail{
+  background:linear-gradient(165deg,rgba(92,120,178,.2),rgba(13,23,48,.72) 52%,rgba(232,180,143,.06));border-color:rgba(147,167,196,.42)}
+.map-ruler{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:2px;
+  padding:10px 8px;border-radius:999px;background:rgba(7,10,17,.72);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.map-ruler button{display:flex;align-items:center;gap:7px;min-height:34px;padding:5px 7px;border:none;border-radius:999px;cursor:pointer;
+  background:transparent;color:var(--muted2);font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.08em;transition:color .3s,background .3s}
+.map-ruler button::after{content:"";width:14px;height:1px;background:currentColor;opacity:.55;transition:width .35s var(--ease),opacity .3s}
+.map-ruler button:hover,.map-ruler button:focus-visible{color:var(--text)}
+.map-ruler button.active{color:#171204;background:var(--peach)}
+.map-ruler button.active::after{width:24px;opacity:1}
+.rail-index{position:absolute;top:14px;right:22px;z-index:0;font-size:clamp(76px,9vw,118px);font-weight:700;line-height:1;letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--rail,#e8b48f) 52%,transparent);opacity:.5;pointer-events:none;font-variant-numeric:tabular-nums}
+.map-rail .rail-swap{position:relative;z-index:1}
+.map-rail h3{font-size:clamp(32px,3.6vw,46px);max-width:88%}
+.flow-diagram{margin-top:22px;padding:16px 16px 12px;border-radius:16px;background:rgba(8,10,16,.46);border:1px solid var(--line)}
+.flow-diagram small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;color:var(--muted2);margin-bottom:12px}
+.flow-nodes{display:flex;align-items:flex-end;gap:10px}
+.flow-node{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.flow-bar{display:block;border-radius:8px 8px 3px 3px;min-height:26px;transition:height .65s var(--ease),background .5s ease;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--rail,#e8b48f) 88%,white),color-mix(in srgb,var(--rail,#e8b48f) 34%,transparent))}
+.flow-node:nth-child(2) .flow-bar{background:linear-gradient(180deg,#b9c8df,rgba(147,167,196,.34))}
+.flow-node:nth-child(3) .flow-bar{background:linear-gradient(180deg,#ecd28a,rgba(201,164,78,.34))}
+.flow-node:nth-child(4) .flow-bar{background:linear-gradient(180deg,#a9ecc0,rgba(126,226,160,.34))}
+.flow-node span:last-child{font-size:11px;font-weight:600;line-height:1.35;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.rail-secondary:disabled{opacity:.55;cursor:default}
+.map-back:disabled{opacity:.6;cursor:default}
+body.inspection .ambient{background:
+  radial-gradient(ellipse 62% 40% at 18% -4%,rgba(92,120,178,.26),transparent 68%),
+  radial-gradient(ellipse 55% 38% at 88% 6%,rgba(232,180,143,.09),transparent 70%),
+  linear-gradient(180deg,#0a1326 0%,#0d1832 52%,#070d1c 100%)}
+body.inspection .detail-grid .panel{background:linear-gradient(155deg,rgba(92,120,178,.16),rgba(13,23,48,.66) 52%,rgba(232,180,143,.05));border-color:rgba(147,167,196,.34)}
+body.inspection .journey-bar{background:rgba(10,19,38,.78);border-color:rgba(147,167,196,.42)}
+.fab{width:62px;height:62px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--peach);color:#171204;
+  border:1px solid rgba(255,255,255,.34);box-shadow:0 20px 48px rgba(0,0,0,.52),0 0 44px rgba(232,180,143,.28)}
+.fab svg{width:27px;height:27px}
+.fab .fab-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.js .fab{display:grid;animation:none}
+.js body.fab-show .fab{display:grid;animation:none}
+@media(max-width:980px){.map-stage{height:560px;min-height:0}}
+@media(max-width:640px){
+  .map-stage{height:512px}
+  .map-ruler{right:8px;padding:7px 5px}
+  .map-ruler button{min-height:30px;padding:4px 5px;font-size:10.5px;gap:5px}
+  .map-ruler button::after{width:9px}
+  .map-ruler button.active::after{width:16px}
+  .rail-index{font-size:82px;top:8px;right:14px}
+  .flow-nodes{gap:7px}
+  .flow-node span:last-child{font-size:10px}
+  .fab{width:56px;height:56px}
+}
+@media (prefers-reduced-motion: reduce){
+  .map-stage,.map-stage::after,.flow-bar{transition:none}
+}
 </style>
 </head>
 <body>
@@ -576,6 +823,102 @@ body.sweep::after{animation:sweep .85s var(--ease) both}
       <div class="stat"><b class="word">UNICEF</b><span>YOUTH REPRESENTATIVE TO THE BOARD</span></div>
       <div class="stat"><b class="word">Tableau</b><span>CERTIFIED ANALYST</span></div>
     </div>
+
+    <section class="map-block" data-compass="THE MAP" data-accent="#e8b48f" aria-label="Compass map of the portfolio">
+      <div class="map-head"><h2>One compass, <em>now a map</em></h2><p>Start wide. Pick a place, hover or focus for proof, then step inside the work.</p></div>
+      <div class="journey-steps" id="journeySteps" aria-label="Journey progress">
+        <span class="jstep active" data-jstep="1"><b>01</b> Overview</span>
+        <span class="jstep" data-jstep="2"><b>02</b> Cluster</span>
+        <span class="jstep" data-jstep="3"><b>03</b> Detail</span>
+        <span class="jstep" data-jstep="4"><b>04</b> Inside the work</span>
+      </div>
+      <p class="map-instruction" id="mapInstruction">Pick a place to dive closer.</p>
+      <div class="compass-map" id="compassMap" data-stage="overview" data-cluster="">
+        <div class="map-stage" id="mapStage">
+          <div class="map-world" id="mapWorld">
+            <svg class="map-svg" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+              <ellipse class="contour" cx="500" cy="310" rx="430" ry="250"></ellipse>
+              <ellipse class="contour" cx="500" cy="310" rx="330" ry="188"></ellipse>
+              <ellipse class="contour" cx="500" cy="310" rx="225" ry="126"></ellipse>
+              <ellipse class="contour" cx="500" cy="310" rx="128" ry="70"></ellipse>
+              <path class="route" d="M500 310 C 500 230, 500 170, 500 104" stroke="#e8b48f"></path>
+              <path class="route" d="M500 310 C 620 300, 720 282, 816 262" stroke="#93a7c4"></path>
+              <path class="route" d="M500 310 C 400 372, 300 418, 204 446" stroke="#7ee2a0"></path>
+              <path class="route" d="M500 310 C 610 386, 706 440, 796 484" stroke="#c9a44e"></path>
+            </svg>
+            <button type="button" class="map-core" id="mapCore" aria-label="Compass center. Back to the overview.">
+              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="27" stroke="#2a2113" stroke-width="2.4" opacity=".55"/><polygon points="32,9 38,32 32,55 26,32" fill="#2a2113"/><polygon points="9,32 32,26 55,32 32,38" fill="#f7ead2" opacity=".9"/><circle cx="32" cy="32" r="4.5" fill="#c9a44e" stroke="#2a2113" stroke-width="1.6"/></svg>
+            </button>
+            <span class="map-core-label">PEOPLE AT THE CENTER</span>
+            <a class="cluster-node" data-cluster-node="directions" href="#/skills" style="left:50%;top:16%;--node:#e8b48f"><small>NORTH</small><strong>Four directions</strong><span>People, truth, tools, voice</span></a>
+            <a class="cluster-node" data-cluster-node="projects" href="#/projects" style="left:82%;top:42%;--node:#93a7c4"><small>EAST</small><strong>Projects</strong><span>Seven builds, real problems</span></a>
+            <a class="cluster-node" data-cluster-node="community" href="#/community" style="left:20%;top:72%;--node:#7ee2a0"><small>SOUTHWEST</small><strong>Community</strong><span>Service before the title</span></a>
+            <a class="cluster-node" data-cluster-node="contact" href="#/contact" style="left:80%;top:78%;--node:#c9a44e"><small>SOUTHEAST</small><strong>Contact</strong><span>Bring me a mission</span></a>
+            <div id="mapPins"></div>
+          </div>
+          <div class="map-chrome">
+            <span class="chrome-label" id="mapChromeLabel">TOP-DOWN MAP · OVERVIEW</span>
+            <button type="button" class="map-back" id="mapBack" hidden>Back one step</button>
+          </div>
+          <nav class="map-ruler" id="mapRuler" aria-label="Map index"></nav>
+          <div class="map-preview" id="mapPreview" aria-hidden="true">
+            <small id="mapPreviewKicker">PREVIEW</small>
+            <h4 id="mapPreviewTitle"></h4>
+            <p id="mapPreviewText"></p>
+          </div>
+        </div>
+        <aside class="map-rail" id="mapRail" aria-live="polite" aria-label="Place details">
+          <span class="rail-index" id="railIndex" aria-hidden="true">00</span>
+          <div class="rail-swap">
+            <span class="rail-kicker" id="railKicker">STEP 01 · OVERVIEW</span>
+            <h3 id="railTitle">The whole territory</h3>
+            <div class="rail-role" id="railRole">ABRAR SHARIFF MOHAMMED · MEMBER EXPERIENCE AND AI SYSTEMS COORDINATOR</div>
+            <p class="rail-text" id="railText">Four places, one center. Directions show how I work, Projects show what I built, Community shows where it started, and Contact is where a conversation begins.</p>
+            <div class="rail-proof"><small>PROOF ON THE RECORD</small><strong id="railProof">181 youth from 25 states · UNICEF Youth Representative · Tableau Certified</strong></div>
+            <div class="rail-skills" id="railSkills"></div>
+            <div class="flow-diagram" aria-label="How this work moves">
+              <small>HOW IT MOVES</small>
+              <div class="flow-nodes" id="flowNodes"></div>
+            </div>
+          </div>
+          <div class="rail-actions">
+            <a class="btn gold" id="railCta" href="#/projects">Start with the work</a>
+            <button type="button" class="rail-secondary" id="railBack" hidden>Back to the overview</button>
+          </div>
+        </aside>
+      </div>
+      <details class="map-index" id="mapIndex">
+        <summary>Flat index <span>every place as a plain list, no map needed</span></summary>
+        <div class="map-index-grid">
+          <div><h4>FOUR DIRECTIONS</h4><ul>
+            <li><a href="#/experience">Member experience</a></li>
+            <li><a href="#/skills">Clean data</a></li>
+            <li><a href="#/skills">Practical AI</a></li>
+            <li><a href="#/about">Plain language</a></li>
+          </ul></div>
+          <div><h4>PROJECTS</h4><ul>
+            <li><a href="#/project/university-dating-app">University Dating App</a></li>
+            <li><a href="#/project/sponsorlens">SponsorLens</a></li>
+            <li><a href="#/project/expense-tracker">Realtime Expense Tracker Pro</a></li>
+            <li><a href="#/project/trauma-tester">Trauma Tester</a></li>
+            <li><a href="#/project/genuine-interiors">Genuine Interiors</a></li>
+            <li><a href="#/project/ureport">UReport Chatbot</a></li>
+            <li><a href="#/project/pen-with-abrar">Pen with Abrar</a></li>
+          </ul></div>
+          <div><h4>COMMUNITY</h4><ul>
+            <li><a href="#/community/bharat-scouts">Bharat Scouts and Guides</a></li>
+            <li><a href="#/community/walk-for-plastic">Walk For Plastic and Art Kingdom</a></li>
+            <li><a href="#/community/unicef-yuwaah">UNICEF and YuWaah</a></li>
+          </ul></div>
+          <div><h4>CONTACT</h4><ul>
+            <li><a href="#/contact">Contact page</a></li>
+            <li><a href="mailto:abrarshariffmohammed@gmail.com">Email Abrar</a></li>
+            <li><a href="https://linkedin.com/in/abrarshariff" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/abrarAi-Dev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul></div>
+        </div>
+      </details>
+    </section>
 
     <div class="block" data-compass="THE PROMISE" data-accent="#e8b48f">
       <div class="block-head"><h2>Proof, not promises</h2><a class="more" href="#/experience">See the full road</a></div>
@@ -1154,7 +1497,7 @@ body.sweep::after{animation:sweep .85s var(--ease) both}
   </div>
 </footer>
 
-<a class="fab" href="#/contact">Start a conversation</a>
+<a class="fab" href="#/contact" aria-label="Start a conversation" title="Start a conversation"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M4 7.5 12 13l8-5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fab-text">Start a conversation</span></a>
 
 <button type="button" class="compass-companion" id="compassCompanion" aria-label="Back to the top of the home page">
   <span class="compass-orb" aria-hidden="true">
@@ -1188,14 +1531,21 @@ body.sweep::after{animation:sweep .85s var(--ease) both}
     }
     var shell = el('div','spatial');
     var top = el('div','spatial-top');
-    top.appendChild(el('span','spatial-label','BROWSE IN DEPTH · TAP, SWIPE OR USE ARROW KEYS'));
+    top.appendChild(el('span','spatial-label','CLUSTER VIEW · HOVER FOR PROOF · TAP TO FOCUS · STEP INSIDE'));
     top.appendChild(el('span','spatial-count'));
     var viewport = el('div','spatial-viewport');
+    var progress = el('div','spatial-progress'); progress.setAttribute('aria-hidden','true');
+    var progressFill = el('div','spatial-progress-fill'); progress.appendChild(progressFill);
+    var preview = el('div','spatial-preview'); preview.setAttribute('aria-hidden','true');
+    preview.appendChild(el('small','preview-kicker','PREVIEW · PROOF FIRST'));
+    preview.appendChild(el('strong','preview-title'));
+    preview.appendChild(el('p','preview-text'));
     var detail = el('div','spatial-detail'); detail.setAttribute('aria-live','polite');
     var detailBody = el('div');
     detailBody.appendChild(el('span','detail-meta'));
     detailBody.appendChild(el('h3'));
     detailBody.appendChild(el('p'));
+    detailBody.appendChild(el('div','detail-skills'));
     var detailLink = el('a','btn gold'); detailLink.href = '#';
     detail.appendChild(detailBody); detail.appendChild(detailLink);
     var controls = el('div','spatial-controls');
@@ -1207,8 +1557,8 @@ body.sweep::after{animation:sweep .85s var(--ease) both}
     nextButton.type = 'button'; nextButton.setAttribute('aria-label','Next item');
     controls.appendChild(prevButton); controls.appendChild(dotsBox); controls.appendChild(nextButton);
     grid.parentNode.insertBefore(shell, grid);
-    shell.appendChild(top); shell.appendChild(viewport); viewport.appendChild(grid);
-    shell.appendChild(detail); shell.appendChild(controls);
+    shell.appendChild(top); shell.appendChild(progress); shell.appendChild(viewport); viewport.appendChild(grid);
+    shell.appendChild(preview); shell.appendChild(detail); shell.appendChild(controls);
     grid.classList.add('spatial-track');
     var count = top.querySelector('.spatial-count');
     var dotsWrap = controls.querySelector('.spatial-dots');
@@ -1218,6 +1568,37 @@ body.sweep::after{animation:sweep .85s var(--ease) both}
     var dTitle = detail.querySelector('h3');
     var dText = detail.querySelector('p');
     var dLink = detail.querySelector('a');
+    var dSkills = detail.querySelector('.detail-skills');
+    var previewTitle = preview.querySelector('.preview-title');
+    var previewText = preview.querySelector('.preview-text');
+    var skillMap = {
+      '#/project/university-dating-app': ['AI matching','Campus product','Human choice'],
+      '#/project/sponsorlens': ['Search tool','Open source','Code on GitHub'],
+      '#/project/expense-tracker': ['Realtime','Personal finance','Live demo'],
+      '#/project/trauma-tester': ['Privacy by design','Plain language','Live site'],
+      '#/project/genuine-interiors': ['Client site','Consultation booking','Chennai'],
+      '#/project/ureport': ['Chatbots','Youth voice','UNICEF India'],
+      '#/project/pen-with-abrar': ['Writing','Digital wellness','Live blog'],
+      '#/community/bharat-scouts': ['Youth leadership','SDG 2','SDG 17'],
+      '#/community/walk-for-plastic': ['Cleanup drives','Public health art','Chennai'],
+      '#/community/unicef-yuwaah': ['Youth Representative','UReport','Board voice']
+    };
+    function showPreview(card){
+      var t = card.querySelector('h3'), m = card.querySelector('.metric'), p = card.querySelector('p');
+      previewTitle.textContent = t ? t.textContent.trim() : '';
+      previewText.textContent = ((m ? m.textContent.trim() + '. ' : '') + (p ? p.textContent.trim() : '')).trim();
+      preview.classList.add('show');
+    }
+    function hidePreview(){ preview.classList.remove('show'); }
+    function diveTo(href, e){
+      if (reduced || !href || href.charAt(0) !== '#' || (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey))) return false;
+      if (e) e.preventDefault();
+      hidePreview();
+      shell.classList.add('diving');
+      setTimeout(function(){ location.hash = href; }, 430);
+      return true;
+    }
+    dLink.addEventListener('click', function(e){ diveTo(dLink.getAttribute('href'), e); });
     var index = 0;
     var dots = cards.map(function(card, i){
       var titleEl = card.querySelector('h3');
@@ -1233,7 +1614,12 @@ body.sweep::after{animation:sweep .85s var(--ease) both}
         if (e.target.closest('a,button')) return;
         select(i, false);
       });
-      card.addEventListener('focusin', function(){ if (index !== i) select(i, false); });
+      card.addEventListener('focusin', function(){ if (index !== i) select(i, false); showPreview(card); });
+      card.addEventListener('focusout', hidePreview);
+      card.addEventListener('mouseenter', function(){ showPreview(card); });
+      card.addEventListener('mouseleave', hidePreview);
+      var goLink = card.querySelector('.go');
+      if (goLink) goLink.addEventListener('click', function(e){ diveTo(goLink.getAttribute('href'), e); });
       card.addEventListener('keydown', function(e){
         if (e.key === 'ArrowRight'){ e.preventDefault(); select(Math.min(cards.length-1, i+1), true); }
         else if (e.key === 'ArrowLeft'){ e.preventDefault(); select(Math.max(0, i-1), true); }
@@ -1269,6 +1655,12 @@ body.sweep::after{animation:sweep .85s var(--ease) both}
       dText.textContent = text ? text.textContent.trim() : '';
       if (go){ dLink.href = go.getAttribute('href'); dLink.textContent = go.textContent.trim(); dLink.style.display=''; }
       else { dLink.style.display='none'; }
+      dSkills.innerHTML = '';
+      var skills = go ? (skillMap[go.getAttribute('href')] || []) : [];
+      skills.forEach(function(s){
+        var chip = document.createElement('span'); chip.className = 'tag'; chip.textContent = s; dSkills.appendChild(chip);
+      });
+      progressFill.style.width = ((index + 1) / cards.length * 100).toFixed(1) + '%';
       count.textContent = (index+1) + ' / ' + cards.length;
       layout();
       if (focusCard) cards[index].focus({ preventScroll:true });
@@ -1532,6 +1924,361 @@ body.sweep::after{animation:sweep .85s var(--ease) both}
     });
   });
 
+  /* ---------- compass map: overview, cluster, detail, inside ---------- */
+  var MAP_OVERVIEW = {
+    kicker: 'STEP 01 · OVERVIEW', title: 'The whole territory',
+    role: 'ABRAR SHARIFF MOHAMMED · MEMBER EXPERIENCE AND AI SYSTEMS COORDINATOR',
+    text: 'Four places, one center. Directions show how I work, Projects show what I built, Community shows where it started, and Contact is where a conversation begins.',
+    proof: '181 youth from 25 states · UNICEF Youth Representative · Tableau Certified',
+    skills: ['Member experience','Clean data','Practical AI','Plain language'],
+    cta: 'Start with the work', href: '#/projects', accent: '#e8b48f', focus: [50, 50], index: '00'
+  };
+  var MAP_CLUSTERS = {
+    directions: {
+      label: 'Four directions', kicker: 'STEP 02 · CLUSTER · NORTH', title: 'Four directions',
+      role: 'HOW THE WORK IS DONE · PEOPLE AT THE CENTER',
+      text: 'The compass stays in the middle and the work points outward. Pick a direction to see the proof and the skills behind it.',
+      proof: 'Indian Waters Council from Dec 2026 · Tableau Certified · Four working languages',
+      skills: ['Member experience','SQL','Prompt engineering','Plain language'],
+      cta: 'See skills and services', href: '#/skills', accent: '#e8b48f', focus: [50, 16],
+      places: [
+        { title: 'Member experience', short: 'Member experience', x: 30, y: 9, role: 'DIRECTION 01 · PEOPLE', text: 'Every system is judged by the family on the other side of it. Registration, renewal and reporting should feel simple, accurate and human.', proof: 'Indian Waters Council, Scouting America · From Dec 2026', skills: ['Member experience','Registration data','Reporting'], cta: 'Read the road so far', href: '#/experience' },
+        { title: 'Clean data', short: 'Clean data', x: 70, y: 9, role: 'DIRECTION 02 · TRUTH', text: 'Membership and registration records kept clean and trustworthy, so every report starts from the truth and leaders can act on it.', proof: 'Tableau Certified Analyst · SQL · Excel', skills: ['SQL','Tableau','Dashboards'], cta: 'See skills and services', href: '#/skills' },
+        { title: 'Practical AI', short: 'Practical AI', x: 30, y: 31, role: 'DIRECTION 03 · TOOLS', text: 'Prompt design, agentic workflows and evaluation, used only where they truly help, with a human check before anyone relies on the result.', proof: 'Prompt engineering · AI evaluation · Human review', skills: ['Prompt engineering','Agentic AI','AI evaluation'], cta: 'See skills and services', href: '#/skills' },
+        { title: 'Plain language', short: 'Plain language', x: 70, y: 31, role: 'DIRECTION 04 · VOICE', text: 'Requirements, reports and hard ideas explained simply. If a leader cannot repeat it back, the work is not finished yet.', proof: 'English · Hindi · Malayalam · Telugu', skills: ['Business analysis','Requirements','Stakeholders'], cta: 'Meet the person', href: '#/about' }
+      ]
+    },
+    projects: {
+      label: 'Projects', kicker: 'STEP 02 · CLUSTER · EAST', title: 'Projects',
+      role: 'SEVEN BUILDS · EACH ONE STARTED WITH A PERSON',
+      text: 'A campus matcher, a sponsorship search, a calm wellbeing tool, a client site and more. Hover a pin for proof, tap it for detail, then step inside.',
+      proof: 'Live sites on Vercel and Lovable · Source on GitHub · UNICEF program work',
+      skills: ['AI matching','Chatbots','Web apps','Writing'],
+      cta: 'Open all seven projects', href: '#/projects', accent: '#93a7c4', focus: [82, 42],
+      places: [
+        { title: 'University Dating App', short: 'Dating App', x: 63, y: 20, role: 'PROJECT P 01 · CAMPUS', text: 'Matching beyond the profile photo, using interests and compatibility signals inside a campus community at Anderson University.', proof: 'Anderson University campus product · No public demo', skills: ['AI matching','Campus product','Human choice'], cta: 'Step inside Dating App', href: '#/project/university-dating-app' },
+        { title: 'SponsorLens', short: 'SponsorLens', x: 82, y: 15, role: 'PROJECT P 02 · CODE ON GITHUB', text: 'The sponsorship answer students should not need a hundred tabs to find. One focused search for H-1B sponsoring employers.', proof: 'For international students · Full source public on GitHub', skills: ['Search tool','Open source','Code on GitHub'], cta: 'Step inside SponsorLens', href: '#/project/sponsorlens' },
+        { title: 'Realtime Expense Tracker Pro', short: 'Expense Tracker', x: 87, y: 32, role: 'PROJECT P 03 · LIVE', text: 'See where the money went before the month disappears. Instant capture and immediate feedback, without the friction.', proof: 'Live demo on Vercel · Code on GitHub', skills: ['Realtime','Personal finance','Live demo'], cta: 'Step inside Expense Tracker', href: '#/project/expense-tracker' },
+        { title: 'Trauma Tester', short: 'Trauma Tester', x: 87, y: 55, role: 'PROJECT P 04 · LIVE', text: 'A quieter way to check in with yourself. Calm, private by design, built with care for people doing difficult inner work.', proof: 'Live on Vercel and Lovable · Code on GitHub', skills: ['Privacy by design','Plain language','Live site'], cta: 'Step inside Trauma Tester', href: '#/project/trauma-tester' },
+        { title: 'Genuine Interiors', short: 'Genuine Interiors', x: 81, y: 68, role: 'PROJECT P 05 · LIVE CLIENT SITE', text: 'A Chennai business made easy to trust online, with clear services and a simple way to book a free consultation.', proof: 'Client site, Chennai · Live on Vercel', skills: ['Client site','Consultation booking','Chennai'], cta: 'Step inside Genuine Interiors', href: '#/project/genuine-interiors' },
+        { title: 'UReport Chatbot', short: 'UReport', x: 63, y: 62, role: 'PROJECT P 06 · UNICEF INDIA', text: 'A phone became a voice for young India. Polls, opinions and useful information through a channel already in their pocket.', proof: 'UNICEF India program work · Youth at national scale', skills: ['Chatbots','Youth voice','UNICEF India'], cta: 'Step inside UReport', href: '#/project/ureport' },
+        { title: 'Pen with Abrar', short: 'Pen with Abrar', x: 71, y: 42, role: 'PROJECT P 07 · LIVE BLOG', text: 'Notes on staying human in a screen-first life. Honest writing about phones, focus and attention.', proof: 'Live blog on Blogspot · Digital wellness', skills: ['Writing','Digital wellness','Live blog'], cta: 'Step inside Pen with Abrar', href: '#/project/pen-with-abrar' }
+      ]
+    },
+    community: {
+      label: 'Community', kicker: 'STEP 02 · CLUSTER · SOUTHWEST', title: 'Community and service',
+      role: 'SERVICE BEFORE THE TITLE · PROOF BESIDE EVERY CLAIM',
+      text: 'Scouting camps, Chennai cleanup drives and a UNICEF boardroom. These places formed how I lead, long before any job title.',
+      proof: '181 participants from 25 states · Chairman, National Youth Forum 2019',
+      skills: ['Youth leadership','SDG work','Public health art'],
+      cta: 'Open all community chapters', href: '#/community', accent: '#7ee2a0', focus: [20, 72],
+      places: [
+        { title: 'Bharat Scouts and Guides', short: 'Bharat Scouts', x: 17, y: 50, role: 'COMMUNITY C 01 · INDIA', text: 'Chairman of the National Youth Forum 2019 in Odisha, SDG webinar hosting in June 2021, and a district level Chennai focus on SDG 2 and SDG 17.', proof: '181 participants · 25 states · Odisha, 2019', skills: ['Youth leadership','SDG 2','SDG 17'], cta: 'Step inside Bharat Scouts', href: '#/community/bharat-scouts' },
+        { title: 'Walk For Plastic and Art Kingdom', short: 'Walk For Plastic', x: 34, y: 54, role: 'COMMUNITY C 02 · CHENNAI', text: 'Cleanup drives across Chennai as Butterfly Abrar, the organising behind them, and art carrying Covid vaccine awareness.', proof: 'Spotlight The Butterfly feature · ICF walk · Corona Edition', skills: ['Cleanup drives','Public health art','Chennai'], cta: 'Step inside Walk For Plastic', href: '#/community/walk-for-plastic' },
+        { title: 'UNICEF and YuWaah', short: 'UNICEF YuWaah', x: 20, y: 90, role: 'COMMUNITY C 03 · YOUTH VOICE', text: 'Staff member and Youth Representative to the Board, UReport chatbot developer, with a YuWaah affiliation through Dr. MGR University.', proof: 'UNICEF India, 2019 to 2020 · Youth Representative to the Board', skills: ['Youth Representative','UReport','Board voice'], cta: 'Step inside UNICEF YuWaah', href: '#/community/unicef-yuwaah' }
+      ]
+    },
+    contact: {
+      label: 'Contact', kicker: 'STEP 02 · CLUSTER · SOUTHEAST', title: 'Contact',
+      role: 'BRING ME A MISSION · EMAIL OR A CALL REACHES ME FASTEST',
+      text: 'A mission, a messy workflow, or an idea worth building. Pick a way in. No forms here, just direct lines.',
+      proof: 'Columbia, SC and Charlotte, NC · Open to relocate in the US',
+      skills: ['Scouting','AI systems','Data','Community'],
+      cta: 'Open the contact page', href: '#/contact', accent: '#c9a44e', focus: [80, 78],
+      places: [
+        { title: 'Email', short: 'Email', x: 62, y: 66, role: 'CONTACT · FASTEST', text: 'For Scouting, AI, data and community conversations, email reaches me fastest and keeps the thread in one place.', proof: 'abrarshariffmohammed@gmail.com', skills: ['Email','Missions','Collaborations'], cta: 'Send an email', href: 'mailto:abrarshariffmohammed@gmail.com' },
+        { title: 'LinkedIn', short: 'LinkedIn', x: 87, y: 66, role: 'CONTACT · PROFESSIONAL', text: 'The public record of the work: roles, posts and the people building alongside. Connect there and say where you found the map.', proof: 'linkedin.com/in/abrarshariff', skills: ['Professional network','Posts','Featured work'], cta: 'Open LinkedIn', href: 'https://linkedin.com/in/abrarshariff', external: true },
+        { title: 'GitHub', short: 'GitHub', x: 80, y: 92, role: 'CONTACT · CODE AND PROOF', text: 'Source for SponsorLens and the other public builds, plus this portfolio itself. Read the code, then judge the claims.', proof: 'github.com/abrarAi-Dev', skills: ['Open source','Portfolio source','Project code'], cta: 'Open GitHub', href: 'https://github.com/abrarAi-Dev', external: true }
+      ]
+    }
+  };
+  var MAP_FLOW = {
+    'Member experience': { steps: ['Listen to families','Clean the record','Simple renewal','Check the result'], weights: [42,64,82,58] },
+    'Clean data': { steps: ['Messy records','SQL cleanup','Tableau view','Honest report'], weights: [78,58,66,88] },
+    'Practical AI': { steps: ['Find the use','Design the prompt','Human check','Measure the gain'], weights: [48,72,90,62] },
+    'Plain language': { steps: ['Hear the need','Say it simply','Repeat it back','Write it down'], weights: [56,84,68,50] },
+    'University Dating App': { steps: ['Campus context','Interest signals','Smart matches','Human choice'], weights: [52,76,88,60] },
+    'SponsorLens': { steps: ['Student question','Employer records','Focused search','Time back'], weights: [84,62,90,54] },
+    'Realtime Expense Tracker Pro': { steps: ['Instant capture','Live feedback','Habit visible','Month in control'], weights: [46,70,84,92] },
+    'Trauma Tester': { steps: ['Quiet check-in','Soft pacing','Private reflection','Light within'], weights: [40,56,72,88] },
+    'Genuine Interiors': { steps: ['Clear services','Honest presentation','Book consultation','Trust earned'], weights: [58,66,82,74] },
+    'UReport Chatbot': { steps: ['Phone in pocket','Polls and opinions','Youth voice heard','Board table'], weights: [50,68,90,78] },
+    'Pen with Abrar': { steps: ['Notice attention','Write honestly','Publish notes','Explain clearly'], weights: [62,80,54,72] },
+    'Bharat Scouts and Guides': { steps: ['Young leaders','National forum','Debate and decide','Lead through work'], weights: [54,88,74,92] },
+    'Walk For Plastic and Art Kingdom': { steps: ['Chennai streets','Cleanup drives','Public art','Visible change'], weights: [66,82,58,76] },
+    'UNICEF and YuWaah': { steps: ['Youth concerns','UReport tool','Board voice','Direction set'], weights: [60,78,92,70] },
+    'Email': { steps: ['Your mission','Direct thread','Clear reply','Conversation starts'], weights: [72,56,68,86] },
+    'LinkedIn': { steps: ['Public record','Connect','Say hello','Build alongside'], weights: [64,50,58,82] },
+    'GitHub': { steps: ['Read the code','Check the claims','Open source','Judge the proof'], weights: [76,88,62,70] }
+  };
+  var compassMap = document.getElementById('compassMap');
+  var mapWorld = document.getElementById('mapWorld');
+  var mapPinsBox = document.getElementById('mapPins');
+  var mapPreview = document.getElementById('mapPreview');
+  var mapStageName = 'overview', mapClusterKey = '', mapPlace = null, mapDiveTimer = null;
+  function mapCamera(fx, fy, scale){
+    if (!mapWorld) return;
+    if (reduced || scale <= 1){ mapWorld.style.transform = ''; return; }
+    var s = scale, pull = .62, clamp = 32;
+    if (window.innerWidth < 700){ s = 1 + (scale - 1) * .32; pull = .3; clamp = 14; }
+    var tx = Math.max(-clamp, Math.min(clamp, (50 - fx) * s * pull));
+    var ty = Math.max(-clamp, Math.min(clamp, (50 - fy) * s * pull));
+    mapWorld.style.transform = 'translate(' + tx.toFixed(1) + '%,' + ty.toFixed(1) + '%) scale(' + s.toFixed(2) + ')';
+  }
+  function setJourneyStep(step){
+    Array.prototype.slice.call(document.querySelectorAll('#journeySteps .jstep')).forEach(function(el){
+      var n = parseInt(el.getAttribute('data-jstep'), 10);
+      el.classList.toggle('active', n === step);
+      el.classList.toggle('done', n < step);
+      if (n === step) el.setAttribute('aria-current','step'); else el.removeAttribute('aria-current');
+    });
+  }
+  function updateRail(data, backLabel){
+    var rail = document.getElementById('mapRail');
+    if (!rail) return;
+    rail.style.setProperty('--rail', data.accent || '#e8b48f');
+    document.getElementById('railKicker').textContent = data.kicker;
+    document.getElementById('railTitle').textContent = data.title;
+    document.getElementById('railRole').textContent = data.role;
+    document.getElementById('railText').textContent = data.text;
+    document.getElementById('railProof').textContent = data.proof;
+    var skillsBox = document.getElementById('railSkills');
+    skillsBox.innerHTML = '';
+    (data.skills || []).forEach(function(s){
+      var chip = document.createElement('span'); chip.className = 'tag'; chip.textContent = s; skillsBox.appendChild(chip);
+    });
+    var cta = document.getElementById('railCta');
+    cta.textContent = data.cta; cta.href = data.href;
+    if (data.external){ cta.target = '_blank'; cta.rel = 'noopener noreferrer'; }
+    else { cta.removeAttribute('target'); cta.removeAttribute('rel'); }
+    var back = document.getElementById('railBack');
+    back.hidden = false;
+    if (backLabel){ back.textContent = backLabel; back.disabled = false; }
+    else { back.textContent = 'You are at the overview'; back.disabled = true; }
+    document.getElementById('railIndex').textContent = data.index || '00';
+    var flow = MAP_FLOW[data.title] || { steps: ['Listen','Shape','Build','Improve'], weights: [48,66,84,62] };
+    var flowBox = document.getElementById('flowNodes');
+    flowBox.innerHTML = '';
+    flow.steps.forEach(function(step, i){
+      var node = document.createElement('div'); node.className = 'flow-node';
+      var bar = document.createElement('span'); bar.className = 'flow-bar';
+      bar.style.height = flow.weights[i] + 'px';
+      var label = document.createElement('span'); label.textContent = step;
+      node.appendChild(bar); node.appendChild(label); flowBox.appendChild(node);
+    });
+    rail.classList.remove('swap'); void rail.offsetWidth; rail.classList.add('swap');
+  }
+  function showMapPreview(kicker, title, text){
+    if (!mapPreview) return;
+    document.getElementById('mapPreviewKicker').textContent = kicker;
+    document.getElementById('mapPreviewTitle').textContent = title;
+    document.getElementById('mapPreviewText').textContent = text;
+    mapPreview.classList.add('show');
+  }
+  function hideMapPreview(){ if (mapPreview) mapPreview.classList.remove('show'); }
+  function buildRuler(){
+    var ruler = document.getElementById('mapRuler');
+    if (!ruler) return;
+    var hadFocus = ruler.contains(document.activeElement);
+    ruler.innerHTML = '';
+    var items = [];
+    if (mapStageName === 'overview'){
+      Object.keys(MAP_CLUSTERS).forEach(function(key, i){
+        items.push({ n: i + 1, label: MAP_CLUSTERS[key].label, active: false, go: function(){ goCluster(key); } });
+      });
+    } else {
+      MAP_CLUSTERS[mapClusterKey].places.forEach(function(place, i){
+        items.push({ n: i + 1, label: place.title, active: !!mapPlace && mapPlace.title === place.title,
+          go: function(){ goDetail(mapClusterKey, place); } });
+      });
+    }
+    items.forEach(function(item){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = (item.n < 10 ? '0' : '') + item.n;
+      btn.title = item.label;
+      btn.setAttribute('aria-label', 'Jump to ' + item.label);
+      if (item.active){ btn.className = 'active'; btn.setAttribute('aria-current','true'); }
+      btn.addEventListener('click', item.go);
+      ruler.appendChild(btn);
+    });
+    if (hadFocus){
+      var target = ruler.querySelector('button.active') || ruler.querySelector('button');
+      if (target) target.focus({ preventScroll: true });
+    }
+  }
+  function syncMapChrome(){
+    if (!compassMap) return;
+    compassMap.setAttribute('data-stage', mapStageName);
+    compassMap.setAttribute('data-cluster', mapClusterKey);
+    var label = document.getElementById('mapChromeLabel');
+    var back = document.getElementById('mapBack');
+    var cluster = MAP_CLUSTERS[mapClusterKey];
+    var instruction = document.getElementById('mapInstruction');
+    back.hidden = false;
+    if (mapStageName === 'overview'){
+      label.textContent = 'ATMOSPHERE · OVERVIEW'; back.textContent = 'Overview'; back.disabled = true;
+      if (instruction) instruction.textContent = 'Pick a place to dive closer.';
+    } else if (mapStageName === 'cluster'){
+      label.textContent = 'DESCENT · ' + cluster.label.toUpperCase(); back.textContent = 'Back one step'; back.disabled = false;
+      if (instruction) instruction.textContent = 'Hover for proof. Tap a pin, or use the ruler, for detail.';
+    } else if (mapStageName === 'detail'){
+      label.textContent = 'INSPECTION · ' + (mapPlace ? mapPlace.title.toUpperCase() : ''); back.textContent = 'Back one step'; back.disabled = false;
+      if (instruction) instruction.textContent = 'Step inside, jump with the ruler, or go back one step.';
+    } else {
+      label.textContent = 'STEPPING INSIDE · ' + (mapPlace ? mapPlace.title.toUpperCase() : (cluster ? cluster.label.toUpperCase() : ''));
+      back.textContent = 'Stepping inside'; back.disabled = true;
+      if (instruction) instruction.textContent = 'Stepping inside the work.';
+    }
+    buildRuler();
+    Array.prototype.slice.call(compassMap.querySelectorAll('[data-cluster-node]')).forEach(function(node){
+      node.classList.toggle('selected', node.getAttribute('data-cluster-node') === mapClusterKey);
+      var nodeOperable = mapStageName === 'overview';
+      node.tabIndex = nodeOperable ? 0 : -1;
+      node.setAttribute('aria-hidden', nodeOperable ? 'false' : 'true');
+    });
+    Array.prototype.slice.call(mapPinsBox.querySelectorAll('.place-pin')).forEach(function(pin){
+      var visible = mapStageName !== 'overview' && pin.getAttribute('data-pin-cluster') === mapClusterKey;
+      var isSelected = !!mapPlace && pin.getAttribute('data-pin-title') === mapPlace.title;
+      var operable = visible && (mapStageName === 'cluster' || isSelected);
+      pin.classList.toggle('visible', visible);
+      pin.classList.toggle('scenery', visible && !operable);
+      pin.disabled = !operable;
+      pin.setAttribute('aria-hidden', operable ? 'false' : 'true');
+      pin.tabIndex = operable ? 0 : -1;
+      pin.classList.toggle('selected', isSelected);
+    });
+  }
+  function goOverview(){
+    mapStageName = 'overview'; mapClusterKey = ''; mapPlace = null;
+    if (compassMap) compassMap.classList.remove('diving');
+    mapCamera(50, 50, 1); setJourneyStep(1); updateRail(MAP_OVERVIEW, ''); syncMapChrome(); hideMapPreview();
+  }
+  function goCluster(key){
+    var cluster = MAP_CLUSTERS[key];
+    if (!cluster) return;
+    mapStageName = 'cluster'; mapClusterKey = key; mapPlace = null;
+    if (compassMap) compassMap.classList.remove('diving');
+    mapCamera(cluster.focus[0], cluster.focus[1], 1.38);
+    setJourneyStep(2);
+    var clusterData = {}; Object.keys(cluster).forEach(function(k){ clusterData[k] = cluster[k]; });
+    var clusterNo = Object.keys(MAP_CLUSTERS).indexOf(key) + 1;
+    clusterData.index = (clusterNo < 10 ? '0' : '') + clusterNo;
+    updateRail(clusterData, 'Back to the overview'); syncMapChrome(); hideMapPreview();
+    document.documentElement.style.setProperty('--live-accent', cluster.accent);
+  }
+  function goDetail(key, place){
+    var cluster = MAP_CLUSTERS[key];
+    mapStageName = 'detail'; mapClusterKey = key; mapPlace = place;
+    mapCamera(place.x, place.y, 1.78);
+    setJourneyStep(3);
+    updateRail({
+      kicker: 'STEP 03 · DETAIL · ' + cluster.label.toUpperCase(), title: place.title, role: place.role,
+      text: place.text, proof: place.proof, skills: place.skills, cta: place.cta, href: place.href,
+      external: place.external, accent: cluster.accent,
+      index: (function(){ var n = cluster.places.indexOf(place) + 1; return (n < 10 ? '0' : '') + n; })()
+    }, 'Back to ' + cluster.label);
+    syncMapChrome(); hideMapPreview();
+  }
+  function mapBackOne(){
+    if (mapStageName === 'detail') goCluster(mapClusterKey);
+    else if (mapStageName === 'cluster') goOverview();
+  }
+  function resetCompassMap(){
+    if (mapDiveTimer){ clearTimeout(mapDiveTimer); mapDiveTimer = null; }
+    if (compassMap && mapStageName !== 'overview') goOverview();
+    Array.prototype.slice.call(document.querySelectorAll('.spatial.diving')).forEach(function(s){ s.classList.remove('diving'); });
+  }
+  if (compassMap && mapPinsBox){
+    Object.keys(MAP_CLUSTERS).forEach(function(key){
+      var cluster = MAP_CLUSTERS[key];
+      cluster.places.forEach(function(place){
+        var pin = document.createElement('button');
+        pin.type = 'button';
+        pin.className = 'place-pin' + (place.x > 84 ? ' pin-r' : place.x < 16 ? ' pin-l' : '');
+        pin.style.left = place.x + '%'; pin.style.top = place.y + '%';
+        pin.style.setProperty('--pin', cluster.accent);
+        pin.setAttribute('data-pin-cluster', key);
+        pin.setAttribute('data-pin-title', place.title);
+        pin.setAttribute('aria-label', place.title + '. ' + place.proof + '. Activate for detail.');
+        var dot = document.createElement('i'); dot.setAttribute('aria-hidden','true');
+        pin.appendChild(dot);
+        pin.appendChild(document.createTextNode(place.short));
+        pin.addEventListener('mouseenter', function(){ showMapPreview('PREVIEW · ' + place.role, place.title, place.proof); });
+        pin.addEventListener('mouseleave', hideMapPreview);
+        pin.addEventListener('focus', function(){ showMapPreview('PREVIEW · ' + place.role, place.title, place.proof); });
+        pin.addEventListener('blur', hideMapPreview);
+        pin.addEventListener('click', function(){ goDetail(key, place); });
+        mapPinsBox.appendChild(pin);
+      });
+    });
+    Array.prototype.slice.call(compassMap.querySelectorAll('[data-cluster-node]')).forEach(function(node){
+      var key = node.getAttribute('data-cluster-node');
+      var cluster = MAP_CLUSTERS[key];
+      node.addEventListener('mouseenter', function(){ showMapPreview('PREVIEW · CLUSTER', cluster.title, cluster.proof); });
+      node.addEventListener('mouseleave', hideMapPreview);
+      node.addEventListener('focus', function(){ showMapPreview('PREVIEW · CLUSTER', cluster.title, cluster.proof); });
+      node.addEventListener('blur', hideMapPreview);
+      node.addEventListener('click', function(e){ e.preventDefault(); goCluster(key); });
+    });
+    document.getElementById('mapCore').addEventListener('click', goOverview);
+    document.getElementById('mapBack').addEventListener('click', mapBackOne);
+    document.getElementById('railBack').addEventListener('click', mapBackOne);
+    document.getElementById('railCta').addEventListener('click', function(e){
+      var href = this.getAttribute('href');
+      if (reduced || !href || href.charAt(0) !== '#' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      mapStageName = 'inside'; setJourneyStep(4); syncMapChrome();
+      compassMap.classList.add('diving');
+      var target = mapPlace || MAP_CLUSTERS[mapClusterKey] || MAP_OVERVIEW;
+      var fx = mapPlace ? mapPlace.x : (target.focus ? target.focus[0] : 50);
+      var fy = mapPlace ? mapPlace.y : (target.focus ? target.focus[1] : 50);
+      mapCamera(fx, fy, 2.35);
+      showMapPreview('STEP 04 · INSIDE THE WORK', target.title, 'Stepping inside. The proof and the story are on the other side of this dive.');
+      mapDiveTimer = setTimeout(function(){ location.hash = href; }, 560);
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && currentRoute === 'home' && mapStageName !== 'overview') mapBackOne();
+    });
+    var mapIndex = document.getElementById('mapIndex');
+    if (mapIndex && (reduced || window.innerWidth < 700)) mapIndex.open = true;
+    updateRail(MAP_OVERVIEW, '');
+    setJourneyStep(1);
+    syncMapChrome();
+  }
+
+  /* ---------- journey bar on cluster and inside pages ---------- */
+  views.forEach(function(view){
+    var route = view.getAttribute('data-route');
+    if (route === 'home') return;
+    var inside = route.indexOf('project/') === 0 || route.indexOf('community/') === 0;
+    var bar = document.createElement('div');
+    bar.className = 'journey-bar';
+    var label = document.createElement('span');
+    label.className = 'jb-label';
+    label.textContent = (inside ? 'INSIDE THE WORK · ' : 'CLUSTER · ');
+    var strong = document.createElement('strong');
+    strong.textContent = view.getAttribute('data-title');
+    label.appendChild(strong);
+    bar.appendChild(label);
+    var steps = document.createElement('span');
+    steps.className = 'jsteps'; steps.setAttribute('aria-label','Journey progress');
+    ['01 Overview','02 Cluster','03 Detail','04 Inside'].forEach(function(text, i){
+      var s = document.createElement('span');
+      s.textContent = text;
+      var activeStep = inside ? 4 : 2;
+      if (i + 1 === activeStep){ s.className = 'active'; s.setAttribute('aria-current','step'); }
+      else if (i + 1 < activeStep) s.className = 'done';
+      steps.appendChild(s);
+    });
+    bar.appendChild(steps);
+    var back = document.createElement('a');
+    back.href = '#/home'; back.textContent = 'Back to the map';
+    bar.appendChild(back);
+    var wrap = view.querySelector('.wrap');
+    if (wrap) wrap.insertBefore(bar, wrap.firstChild);
+  });
+
   /* ---------- persistent compass companion ---------- */
   var companion = document.getElementById('compassCompanion');
   var compassLabel = document.getElementById('compassLabel');
@@ -1599,12 +2346,14 @@ body.sweep::after{animation:sweep .85s var(--ease) both}
     views.forEach(function(v){ if (v.getAttribute('data-route') === route) view = v; });
     if (!view) { view = views[0]; route = 'home'; }
     currentRoute = route;
+    document.body.classList.toggle('inspection', route.indexOf('project/') === 0 || route.indexOf('community/') === 0);
     views.forEach(function(v){ v.classList.toggle('active', v === view); });
     var top = route.split('/')[0];
     navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-nav') === top); });
     document.title = view.getAttribute('data-title') + ' · Abrar Shariff, The AI Scout';
     topbar.classList.remove('menu-open');
     menuBtn.setAttribute('aria-expanded', 'false');
+    if (typeof resetCompassMap === 'function') resetCompassMap();
     window.scrollTo(0, 0);
     document.documentElement.style.setProperty('--scrollP','0');
     if (!firstShow && !reduced){
