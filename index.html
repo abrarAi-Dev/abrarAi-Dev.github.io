@@ -45,7 +45,7 @@ h3{line-height:1.25}
 .eyebrow::before{content:"";width:34px;height:2px;background:var(--gold);border-radius:2px;flex:none}
 .lede{max-width:680px;font-size:clamp(17px,2vw,19.5px);color:var(--muted);margin:24px 0 0}
 .lede strong{color:var(--ink);font-weight:700}
-.sec-intro{color:var(--muted);max-width:680px;font-size:17px;margin:0 0 34px}
+.sec-intro{color:var(--muted);max-width:680px;font-size:16.5px;margin:0 0 30px}
 
 /* topographic contour texture, decorative only */
 .contours{position:relative;isolation:isolate}
@@ -98,12 +98,19 @@ main{position:relative}
 .back-link:hover{text-decoration:underline}
 
 /* hero: trailhead sign */
-.hero{padding:34px 0 10px}
+.hero{padding:52px 0 18px}
+@media(max-width:640px){.hero{padding:34px 0 8px}.status-pill{font-size:10px;letter-spacing:.09em;padding:8px 14px 8px 11px;border-radius:18px}}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
 @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:38px}}
 .hero-name{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.22em;color:var(--bark);text-transform:uppercase;margin:0 0 18px;display:flex;align-items:center;gap:12px}
 .hero-name::before{content:"";width:34px;height:2px;background:var(--gold);flex:none}
-.hero h1{font-size:clamp(52px,8vw,88px)}
+.hero h1{font-family:"Public Sans",system-ui,sans-serif;font-size:clamp(54px,7.6vw,86px);font-weight:800;line-height:.98;letter-spacing:-.035em;color:var(--forest-deep)}
+.hero h1 em{display:block;font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.02em;color:#96691d;margin-top:6px}
+.status-pill{display:inline-flex;align-items:center;gap:9px;padding:8px 15px 8px 12px;border:1.5px solid #b9c8ae;background:rgba(255,253,244,.82);border-radius:999px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--forest);margin:0 0 26px;max-width:100%;flex-wrap:nowrap;line-height:1.5}
+.status-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--gold-bright);box-shadow:0 0 0 4px var(--gold-soft);flex:none}
+.hero-micro{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;font-size:13px;font-weight:600;color:var(--muted)}
+.hero-micro span{display:inline-flex;align-items:center;gap:7px}
+.hero-micro span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
 .hero-role{margin-top:22px;font-size:16.5px;font-weight:700;color:var(--forest)}
 .hero-role span{display:block;font-weight:500;color:var(--muted);font-size:15px;margin-top:2px}
 .signpost-card{background:linear-gradient(170deg,#fdf8e9 0%,var(--parchment) 88%);border:1px solid var(--line);border-radius:24px;padding:28px 30px 24px;box-shadow:0 30px 60px rgba(107,74,47,.18);overflow:hidden}
@@ -153,7 +160,7 @@ main{position:relative}
 .proof-badge span{display:block;margin-top:5px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;color:var(--muted2);text-transform:uppercase;line-height:1.6}
 
 /* trail stops */
-.block{margin-top:84px}
+.block{margin-top:76px}
 @media(max-width:640px){.block{margin-top:64px}}
 .stop-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:30px}
 .waypoint{flex:none;width:56px;height:56px;border-radius:50%;background:var(--paper2);border:2px solid var(--forest);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;color:var(--forest);position:relative;box-shadow:0 6px 16px rgba(18,49,36,.14)}
@@ -218,6 +225,40 @@ main{position:relative}
 .process-step h3{margin:8px 0 6px;font-size:23px;font-weight:700}
 .process-step p{margin:0;color:var(--muted);font-size:16px;max-width:640px}
 @media(max-width:640px){.process-list{margin-left:21px;padding-left:34px}.process-step .step-dot{left:-56px;width:44px;height:44px;font-size:13px}}
+
+
+/* workflow trail panel: connected nodes, one branch, lantern light */
+.workflow-panel{position:relative;overflow:hidden;border-radius:26px;padding:clamp(28px,4.5vw,44px);background:linear-gradient(155deg,var(--navy) 0%,var(--navy-deep) 78%);color:var(--paper2);border:1px solid var(--navy-deep);box-shadow:0 28px 56px rgba(15,30,49,.28)}
+.workflow-panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(251,247,234,.16) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 88%);mask-image:linear-gradient(180deg,#000,transparent 88%)}
+.workflow-panel::after{content:"";position:absolute;inset:-40% -20% auto auto;width:62%;height:90%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(240,180,84,.30),rgba(240,180,84,.08) 52%,transparent 72%);transform:translateX(18%);transition:transform 1.4s var(--ease)}
+.workflow-panel.drawn::after{transform:translateX(0)}
+.workflow-head{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:30px}
+.workflow-head p{margin:0;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-bright)}
+.workflow-chips{display:flex;flex-wrap:wrap;gap:8px}
+.workflow-chips span{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid rgba(217,164,65,.55);color:var(--gold-soft);background:rgba(217,164,65,.10)}
+.workflow-nodes{position:relative;z-index:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.workflow-nodes::before{content:"";position:absolute;z-index:1;pointer-events:none;left:9%;right:9%;top:27px;height:2px;background:linear-gradient(90deg,var(--gold-bright),rgba(217,164,65,.45));transform:scaleX(0);transform-origin:left;transition:transform 1.3s var(--ease) .15s}
+.workflow-panel.drawn .workflow-nodes::before{transform:scaleX(1)}
+.workflow-node{position:relative;background:rgba(251,247,234,.055);border:1px solid rgba(251,247,234,.20);border-radius:16px;padding:20px 16px 18px;transition:transform .25s var(--ease),border-color .25s,background .25s}
+.workflow-node:hover,.workflow-node:focus-within{transform:translateY(-3px);border-color:rgba(217,164,65,.7);background:rgba(251,247,234,.09)}
+.workflow-node .node-dot{display:block;width:15px;height:15px;border-radius:50%;background:var(--navy-deep);border:3px solid var(--gold-bright);margin:0 0 16px;position:relative;z-index:2}
+.workflow-node .node-n{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--gold-bright);display:block;margin-bottom:7px}
+.workflow-node h3{margin:0 0 7px;font-size:17.5px;color:var(--paper2);line-height:1.3}
+.workflow-node p{margin:0;font-size:13.5px;line-height:1.55;color:#c9d4e4}
+.workflow-branch{position:relative;z-index:1;margin:16px 0 0 calc(60% + 8px);display:flex;align-items:center;gap:14px;border:1.5px dashed rgba(217,164,65,.65);border-radius:16px;padding:16px 20px;background:rgba(217,164,65,.08)}
+.workflow-branch::before{content:"";position:absolute;left:34px;top:-17px;height:16px;border-left:2px dashed rgba(217,164,65,.65)}
+.workflow-branch strong{font-family:"Lora",Georgia,serif;font-size:17px;color:var(--paper2);white-space:nowrap}
+.workflow-branch span{font-size:14px;color:#e6d9b8}
+@media(max-width:1020px){
+  .workflow-nodes{grid-template-columns:1fr;gap:12px;padding-left:34px}
+  .workflow-nodes::before{left:7px;right:auto;top:22px;bottom:22px;width:2px;height:auto;background:linear-gradient(180deg,var(--gold-bright),rgba(217,164,65,.45));transform:scaleY(0);transform-origin:top}
+  .workflow-panel.drawn .workflow-nodes::before{transform:scaleY(1)}
+  .workflow-node{padding:18px 20px}
+  .workflow-node .node-dot{position:absolute;left:-34px;top:20px;margin:0}
+  .workflow-branch{margin-left:34px;flex-wrap:wrap}
+  .workflow-branch strong{white-space:normal}
+}
+@media(max-width:480px){.workflow-panel{padding:26px 20px}.workflow-branch{padding:15px 16px}}
 
 /* patrol roles */
 .ways-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -338,7 +379,9 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   .view.active{animation:none}
-  .card:hover,.way-tile.selected,.btn:hover{transform:none}
+  .card:hover,.way-tile.selected,.btn:hover,.workflow-node:hover{transform:none}
+  .workflow-nodes::before{transform:none !important}
+  .workflow-panel::after{transform:none}
 }
 </style>
 </head>
@@ -366,15 +409,15 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="hero-name">Abrar Shariff Mohammed · The AI Scout</p>
+          <p class="status-pill"><span class="dot" aria-hidden="true"></span><span>Abrar Shariff Mohammed · The AI Scout, Columbia SC</span></p>
           <h1 tabindex="-1">Service first. <em>Systems that serve.</em></h1>
-          <p class="lede"><strong>Service taught me people. Data taught me patterns. AI helps me connect both.</strong> My work sits where member experience, clean data and practical AI meet, with a person checking what matters before it reaches a family.</p>
+          <p class="lede"><strong>Service taught me people. Data taught me patterns. AI helps me connect both.</strong> Member experience, clean data and practical AI, checked by a person before it reaches a family.</p>
           <p class="hero-role">Member Experience and AI Systems Coordinator<span>Indian Waters Council, Scouting America · Columbia, SC · beginning December 2026</span></p>
           <div class="cta-row">
             <a class="btn primary" href="#/projects">See the work</a>
-            <a class="btn" href="#/about">Explore the story</a>
             <a class="btn gold" href="#/contact">Start a conversation</a>
           </div>
+          <p class="hero-micro"><span>Human checked</span><span>Plain language</span><span>No fake magic</span></p>
         </div>
         <div class="signpost-card contours" aria-label="Trailhead signpost: four directions">
           <div class="signpost-top">
@@ -511,9 +554,16 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
           <p class="stop-kicker">Stop 02 · Trail builds</p>
           <h2>Built from real problems</h2>
         </div>
-        <a class="more" href="#/projects">See all seven →</a>
+        <a class="more" href="#/projects">See all eight →</a>
       </div>
-      <div class="grid3">
+      <div class="grid2">
+        <article class="card">
+          <div class="card-top"><div class="medallion forest" aria-hidden="true">P8</div><span class="tag live">New · Live</span></div>
+          <h3>AB Jarvis</h3>
+          <p>My personal assistant, built in public. Morning lines, tasks, reminders and a spoken brief, local first and privacy first.</p>
+          <span class="metric">Phase 1 · Live and open source</span>
+          <a class="go" href="#/project/ab-jarvis">Open the project →</a>
+        </article>
         <article class="card">
           <div class="card-top"><div class="medallion" aria-hidden="true">P4</div><span class="tag live">Live</span></div>
           <h3>Trauma Tester</h3>
@@ -594,12 +644,20 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
           <h2>How the work moves</h2>
         </div>
       </div>
-      <p class="sec-intro">Four steps, in order, every time. Like any good trail: look, plan, walk, leave it better.</p>
-      <div class="process-list">
-        <div class="process-step"><span class="step-dot" aria-hidden="true">01</span><h3>Listen</h3><p>Start with the people who feel the problem. Their words set the brief, not the tool catalogue.</p></div>
-        <div class="process-step"><span class="step-dot" aria-hidden="true">02</span><h3>Shape</h3><p>Clean the data, map the workflow, and agree what good looks like in plain language before building anything.</p></div>
-        <div class="process-step"><span class="step-dot" aria-hidden="true">03</span><h3>Build</h3><p>Small first. A working slice people can touch, with AI only where it earns its place and a person checking the result.</p></div>
-        <div class="process-step"><span class="step-dot" aria-hidden="true">04</span><h3>Improve</h3><p>Write down what worked, fix what did not, and leave the next person starting further ahead than I did.</p></div>
+      <p class="sec-intro">Five steps, in order, every time. One branch, and a person makes the call on it.</p>
+      <div class="workflow-panel" id="workflowPanel">
+        <div class="workflow-head">
+          <p>The workflow trail</p>
+          <div class="workflow-chips"><span>Human checked</span><span>Proof before promises</span></div>
+        </div>
+        <ol class="workflow-nodes">
+          <li class="workflow-node"><span class="node-dot" aria-hidden="true"></span><span class="node-n">Step 01</span><h3>Listen to the person</h3><p>Their words set the brief, not the tool catalogue.</p></li>
+          <li class="workflow-node"><span class="node-dot" aria-hidden="true"></span><span class="node-n">Step 02</span><h3>Clean the data</h3><p>Honest numbers first, so nothing downstream is built on sand.</p></li>
+          <li class="workflow-node"><span class="node-dot" aria-hidden="true"></span><span class="node-n">Step 03</span><h3>Practical AI draft</h3><p>AI only where it truly helps, small enough to check.</p></li>
+          <li class="workflow-node"><span class="node-dot" aria-hidden="true"></span><span class="node-n">Step 04</span><h3>Human check</h3><p>A person reviews the result before anyone relies on it.</p></li>
+          <li class="workflow-node"><span class="node-dot" aria-hidden="true"></span><span class="node-n">Step 05</span><h3>Plain language answer</h3><p>Clear enough to repeat back. Then it is finished.</p></li>
+        </ol>
+        <div class="workflow-branch"><strong>Sensitive or unclear?</strong><span>A person decides. The trail stops there until they do.</span></div>
       </div>
     </div>
 
@@ -908,6 +966,13 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
     </div>
     <div class="grid3" style="margin-top:48px">
       <article class="card reveal">
+        <div class="card-top"><div class="medallion forest" aria-hidden="true">P8</div><span class="tag live">New · Live</span></div>
+        <h3>AB Jarvis</h3>
+        <p>My personal assistant, built in public. Morning lines, tasks, reminders, notes and a spoken morning brief, local first and privacy first.</p>
+        <span class="metric">Phase 1 · Live and open source</span>
+        <a class="go" href="#/project/ab-jarvis">Open the project →</a>
+      </article>
+      <article class="card reveal">
         <div class="card-top"><div class="medallion" aria-hidden="true">P1</div><span class="tag">Campus</span></div>
         <h3>University Dating App</h3>
         <p>Matching beyond the profile photo. An AI matched dating app built at Anderson University for a campus community.</p>
@@ -1135,6 +1200,35 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
   </div>
 </section>
 
+<section class="view" data-route="project/ab-jarvis" data-title="AB Jarvis">
+  <div class="wrap">
+    <a class="back-link" href="#/projects">← Back to Projects</a>
+    <div class="detail-head contours">
+      <p class="eyebrow">Project · Build P8 · Newest trail build · Live</p>
+      <h1 tabindex="-1">AB Jarvis</h1>
+      <p class="lede">A personal assistant I am building in public, local first and privacy first.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="panel reveal">
+        <p>Phase 1 is live: morning lines, tasks, reminders, notes, health reminders and content ideas in one calm place, with a spoken morning brief and typed or voice commands where the browser allows it. Home, commute and office modes shape what it shows, and privacy permissions decide what it may touch.</p>
+        <p>What it does not do yet matters just as much. Calendar, email, files and smart home are not connected. Sync is built, with device sign in as the next step, so nothing here claims a connection that is not switched on.</p>
+        <div class="link-row">
+          <a class="link-btn primary" href="https://abrarai-dev.github.io/ab-jarvis/" target="_blank" rel="noopener noreferrer">Visit live Jarvis ↗</a>
+          <a class="link-btn" href="https://github.com/abrarAi-Dev/ab-jarvis" target="_blank" rel="noopener noreferrer">View code on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="panel fact-list reveal">
+        <div class="fact"><small>Type</small><div>Personal assistant · Phase 1, local first</div></div>
+        <div class="fact"><small>Working now</small><div>Morning lines · Tasks · Reminders · Notes · Health reminders · Content ideas · Spoken morning brief</div></div>
+        <div class="fact"><small>Modes</small><div>Home · Commute · Office, with privacy permissions</div></div>
+        <div class="fact"><small>Not connected yet</small><div>Calendar · Email · Files · Smart home</div></div>
+        <div class="fact"><small>Next step</small><div>Sync is built. Device sign in switches it on.</div></div>
+        <div class="fact"><small>Access</small><div>Live page and code on GitHub</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= SKILLS ================= -->
 <section class="view" data-route="skills" data-title="Skills and Services">
   <div class="wrap">
@@ -1341,6 +1435,24 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
       if (ways[idx]){ waysTitle.textContent = ways[idx].title; waysText.textContent = ways[idx].text; }
     });
   });
+
+  /* workflow trail connector draws when the panel arrives */
+  var workflowPanel = document.getElementById("workflowPanel");
+  if (workflowPanel){
+    if (reduced || !("IntersectionObserver" in window)){
+      workflowPanel.classList.add("drawn");
+    } else {
+      var workflowObserver = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting){
+            workflowPanel.classList.add("drawn");
+            workflowObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+      workflowObserver.observe(workflowPanel);
+    }
+  }
 
   show(routeFromHash());
 })();
