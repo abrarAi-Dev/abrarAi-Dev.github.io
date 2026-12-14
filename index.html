@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="only light">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="description" content="Service taught me people. Data taught me patterns. AI helps me connect both. Abrar Shariff Mohammed, The AI Scout, Member Experience and AI Systems Coordinator at Indian Waters Council, Scouting America.">
@@ -501,6 +501,137 @@ h1,h2{overflow-wrap:break-word}
   .reveal{opacity:1 !important;transform:none !important}
   .exhibit-grid .card,.exhibit-grid .card:hover{transform:none}
 }
+
+/* 540px repair layer. Root cause: the palette was declared light only in a
+   meta tag, with no color-scheme in CSS, and key panels used translucent or
+   gradient backgrounds with muted inherited text. Forced dark theme engines
+   inverted the cream field guide palette into taupe gray and paled the text.
+   This layer forces the intended palette: only light, solid panel
+   backgrounds, explicit high contrast text, no texture or glow behind words. */
+:root{color-scheme:only light}
+html{background:#f7f0dc}
+body{background:#f7f0dc;color:#22302a}
+.topbar{background:#fbf7ea;backdrop-filter:none}
+h1,h2,h3{color:#0f2a1e}
+h1 em,h2 em{color:#7c5410}
+.eyebrow{color:#5d3f24}
+.lede{color:#2c3e34}
+.lede strong{color:#16241c}
+.sec-intro{color:#35473c}
+.card p,.panel p,.way-tile p,.svc-row p,.process-step p,.t-card p,.ecard p,.bcard p,.trail-stop span{color:#3d4e43}
+.panel p strong{color:#16241c}
+.metric,.proof-badge span,.t-loc{color:#55645a}
+.chip,.tagchip,.travel span{color:#35473c;background:#fbf7ea}
+.tag{color:#5d3f24;background:#fbf7ea}
+.tag.code{color:#6b4a10;background:#f3e3ba}
+.btn.gold:hover{background:#c9973a;color:#0f1e31}
+.medallion{background:#f3e3ba;background-image:none}
+.medallion.navy{background:#16283f;background-image:none}
+.medallion.forest{background:#1e4634;background-image:none}
+
+/* hero: solid cream, strong text at every width */
+.hero{background:#f7f0dc}
+.hero::before{opacity:.32}
+.hero h1{color:#0f2a1e}
+.hero h1 em{color:#7c5410}
+.hero .lede{color:#2c3e34}
+.status-pill{background:#fffdf4;color:#143626;border-color:#8fa583}
+.hero-role{color:#143626}
+.hero-role span{color:#2c3e34;font-weight:600}
+.hero-micro{color:#2c3e34;font-weight:700}
+
+/* signpost: solid card, solid boards, lantern glow contained and clear */
+.signpost-card{background:#fdf8e9;background-image:none}
+.signpost-card::before{display:none}
+.signpost-top{gap:18px}
+.signpost-top>div:first-child{padding-right:6px}
+.signpost-top .sign-kicker{color:#5d3f24}
+.signpost-top h2{color:#0f2a1e}
+.signpost-top p{color:#2c3e34}
+.lantern-wrap{width:44px;margin-left:4px}
+.lantern-wrap::before{width:52px;height:52px;top:2px;background:radial-gradient(circle,rgba(240,180,84,.28),rgba(240,180,84,.08) 55%,transparent 72%)}
+.board{background:#54381f;background-image:none;color:#fff8e6}
+.board strong{color:#fff8e6}
+.board span{color:#f6d98c}
+.post{background:#4a3018;background-image:none}
+.post::before{background:#54381f;background-image:none}
+.sign-row span:first-child{color:#5d3f24}
+.sign-row span:last-child{color:#0f2a1e}
+.sign-foot{color:#143626}
+
+/* workflow: solid navy panel, small glow behind solid content cards */
+.workflow-panel{background:#0f1e31;background-image:none;color:#fbf7ea}
+.workflow-panel::before{opacity:.12;z-index:0}
+.workflow-panel::after{inset:auto;right:-60px;top:-70px;width:180px;height:150px;z-index:0;background:radial-gradient(circle,rgba(240,180,84,.12),rgba(240,180,84,.03) 52%,transparent 70%);transform:none}
+.workflow-panel.drawn::after{transform:none}
+.workflow-head,.workflow-nodes,.workflow-branch{position:relative;z-index:2}
+.workflow-head p{color:#f0c86a}
+.workflow-chips span{background:#16283f;color:#f3e3ba;border-color:#d9a441}
+.workflow-node{background:#16283f;border-color:#33506e}
+.workflow-node:hover,.workflow-node:focus-within{background:#1b3049;border-color:#d9a441}
+.workflow-node .node-n{color:#f0c86a}
+.workflow-node h3{color:#fbf7ea}
+.workflow-node p{color:#dbe4ef}
+.workflow-branch{background:#16283f}
+.workflow-branch strong{color:#fbf7ea}
+.workflow-branch span{color:#f0e2ba}
+
+/* page and detail heading panels: solid, padded, never flush to the edge */
+.page-head,.detail-head{background:#fdf8e9;background-image:none;border:1px solid #ddd0ab;border-radius:24px;padding:clamp(26px,5vw,40px);max-width:none;box-shadow:0 14px 34px rgba(107,74,47,.10)}
+.page-head::before,.detail-head::before{display:none}
+.page-head h1,.detail-head h1{color:#0f2a1e}
+.page-head h1 em,.detail-head h1 em{color:#7c5410}
+.page-head .lede,.detail-head .lede{color:#2c3e34}
+.view[data-route^="project/"] .detail-head{background:#10261c;background-image:none}
+.view[data-route^="project/"] .detail-head h1{color:#fbf7ea}
+.view[data-route^="project/"] .detail-head h1 em{color:#f0c86a}
+.view[data-route^="project/"] .detail-head .lede{color:#dbe4ef}
+.view[data-route^="project/"] .detail-head .eyebrow{color:#f0c86a}
+.editorial-strip{background:#0f1e31;background-image:none}
+.editorial-stats b{color:#f0c86a}
+.editorial-stats span{color:#dbe4ef}
+@media(min-width:901px){.exhibit-grid{background:#fdf8e9;background-image:none}}
+
+/* campfire and contact: solid navy, solid tiles, email breaks before domain */
+.campfire{background:#0f1e31;background-image:none;color:#fbf7ea}
+.campfire::before{width:min(480px,90%);height:240px;top:-90px;background:radial-gradient(ellipse at center,rgba(198,93,46,.18),rgba(240,180,84,.06) 48%,transparent 72%)}
+.campfire h1,.campfire h2{color:#fbf7ea}
+.campfire h1 em,.campfire h2 em{color:#f0c86a}
+.campfire .kicker{color:#f0c86a}
+.campfire .corner-label{color:#f3e3ba}
+.campfire p{color:#dbe4ef}
+.campfire p strong{color:#fbf7ea}
+.contact-item{background:#16283f;border-color:#33506e;color:#fbf7ea}
+a.contact-item:hover{background:#1b3049;border-color:#d9a441}
+.contact-item small{color:#f0c86a}
+.contact-item strong{color:#fbf7ea}
+.email-line{overflow-wrap:normal;word-break:normal}
+.email-domain{white-space:nowrap}
+.contact-grid>*{min-width:0}
+.contact-item{min-width:0}
+.contact-item .email-line{font-size:clamp(13.5px,3.9vw,16.5px)}
+.fact small{color:#5d3f24}
+.fact a{color:#143626}
+.ways-detail{background:#16283f}
+.ways-detail h3{color:#fbf7ea}
+.ways-detail p{color:#dbe4ef}
+.proof-cell{background:#16283f}
+.proof-cell span{color:#dbe4ef}
+footer.site{background:#0f1e31;color:#c9d4e4}
+
+/* the 481px to 760px band, stated explicitly so nothing is inferred */
+@media(min-width:481px) and (max-width:760px){
+  .wrap{width:calc(100% - 36px)}
+  .page-head,.detail-head{padding:28px 24px}
+  .campfire{padding-left:24px;padding-right:24px}
+  .signpost-card{padding:26px 24px 22px}
+  .workflow-panel{padding:28px 24px}
+  .hero .lede,.hero-role span,.hero-micro,.signpost-top p{color:#2c3e34}
+}
+@media(max-width:480px){
+  .page-head,.detail-head{padding:26px 22px}
+  .campfire{padding-left:22px;padding-right:22px}
+}
 </style>
 </head>
 <body>
@@ -856,7 +987,7 @@ h1,h2{overflow-wrap:break-word}
         <div class="fact"><small>Current role</small><div>Member Experience and AI Systems Coordinator · Indian Waters Council, Scouting America · from December 2026</div></div>
         <div class="fact"><small>Location</small><div>Columbia, SC for the new role · Charlotte, NC base · open to relocate in the US</div></div>
         <div class="fact"><small>Education</small><div>MS Business Analytics, Anderson University · Expected May 2027</div></div>
-        <div class="fact"><small>Email</small><div><a href="mailto:abrarshariffmohammed@gmail.com">abrarshariffmohammed<wbr>@gmail.com</a></div></div>
+        <div class="fact"><small>Email</small><div><a class="email-line" href="mailto:abrarshariffmohammed@gmail.com"><span>abrarshariffmohammed</span><span class="email-domain">@gmail.com</span></a></div></div>
         <div class="fact"><small>Phone</small><div><a href="tel:+17043138377">+1 (704) 313-8377</a></div></div>
         <div class="fact"><small>Languages</small><div>English, Hindi, Malayalam, Telugu, plus basics of German, Spanish, Kannada, Bengali</div></div>
       </div>
@@ -1458,7 +1589,7 @@ h1,h2{overflow-wrap:break-word}
       <h1 tabindex="-1" style="color:var(--paper2)">Bring me <em>a mission.</em></h1>
       <p>A mission, a messy workflow, or an idea worth building. I am <strong>Abrar Shariff Mohammed</strong>, Member Experience and AI Systems Coordinator at Indian Waters Council, Scouting America, from December 2026. For Scouting, AI, data and community conversations, email or a call reaches me fastest.</p>
       <div class="contact-grid">
-        <a class="contact-item" href="mailto:abrarshariffmohammed@gmail.com"><small>Email</small><strong>abrarshariffmohammed<wbr>@gmail.com</strong></a>
+        <a class="contact-item" href="mailto:abrarshariffmohammed@gmail.com"><small>Email</small><strong class="email-line"><span>abrarshariffmohammed</span><span class="email-domain">@gmail.com</span></strong></a>
         <a class="contact-item" href="tel:+17043138377"><small>Call / Text</small><strong>+1 (704) 313-8377</strong></a>
         <a class="contact-item" href="https://linkedin.com/in/abrarshariff" target="_blank" rel="noopener noreferrer"><small>LinkedIn</small><strong>linkedin.com/in/abrarshariff</strong></a>
         <a class="contact-item" href="https://github.com/abrarAi-Dev" target="_blank" rel="noopener noreferrer"><small>GitHub</small><strong>github.com/abrarAi-Dev</strong></a>
