@@ -160,7 +160,7 @@ main{position:relative}
 .proof-badge span{display:block;margin-top:5px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;color:var(--muted2);text-transform:uppercase;line-height:1.6}
 
 /* trail stops */
-.block{margin-top:76px}
+.block{margin-top:76px;scroll-margin-top:96px}
 @media(max-width:640px){.block{margin-top:64px}}
 .stop-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:30px}
 .waypoint{flex:none;width:56px;height:56px;border-radius:50%;background:var(--paper2);border:2px solid var(--forest);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;color:var(--forest);position:relative;box-shadow:0 6px 16px rgba(18,49,36,.14)}
@@ -375,6 +375,122 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
 
 /* sections are visible by default; motion stays in hover and route fades only */
 
+/* Sean pattern translation: exhibition wall, editorial detail, centered campfire.
+   Ember stays an accent inside forest, navy, cream and gold. No warped text. */
+
+/* readability fixes: headings, hero, signpost, workflow light, email */
+h1,h2{overflow-wrap:break-word}
+.lede{color:#3d4e43}
+.sec-intro{color:#46584c}
+.page-head{padding-left:2px;padding-right:2px;max-width:820px}
+.view.active{animation:none}
+.hero-role span{color:#3d4e43;font-weight:600}
+.hero .lede{color:#35473c}
+.signpost-top>div:first-child{min-width:0;flex:1}
+.signpost-top h2{overflow-wrap:break-word}
+.lantern-wrap{width:48px}
+.lantern-wrap::before{width:66px;height:66px;top:6px;background:radial-gradient(circle,rgba(240,180,84,.34),rgba(240,180,84,.10) 55%,transparent 72%)}
+.board{background:linear-gradient(180deg,#7a552f,#5f3f21);color:#fff8e6}
+.board span{color:#f6d98c}
+.workflow-panel::before{opacity:.20}
+.workflow-panel::after{inset:auto;right:-80px;top:-100px;width:300px;height:260px;background:radial-gradient(circle,rgba(240,180,84,.15),rgba(240,180,84,.04) 52%,transparent 70%);transform:none}
+.workflow-panel.drawn::after{transform:none}
+.workflow-chips span{background:rgba(15,30,49,.78);color:#f3e3ba}
+.workflow-node{background:rgba(15,30,49,.58)}
+.workflow-node p{color:#d7e0ec}
+.workflow-branch{background:rgba(15,30,49,.62)}
+.workflow-branch span{color:#f0e2ba}
+.contact-item strong{word-break:normal;overflow-wrap:break-word;font-size:clamp(15px,4.4vw,16.5px);line-height:1.45}
+.fact a{word-break:normal;overflow-wrap:break-word}
+@media(max-width:640px){
+  .hero h1{font-size:clamp(42px,12vw,86px)}
+  .page-head h1,.detail-head h1{font-size:clamp(36px,10.5vw,60px)}
+  .page-head,.detail-head{padding-left:2px;padding-right:2px}
+  .lantern-wrap{width:42px}
+  .lantern{width:32px;height:45px}
+  .signpost-top{gap:10px}
+}
+
+/* gentle camera push on reveal; content is readable even before it triggers */
+@media (prefers-reduced-motion: no-preference){
+  .js .reveal{opacity:.94;transform:translateY(10px) scale(.996);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+}
+
+/* exhibition wall: staged depth on desktop, flat stack on mobile */
+@media(min-width:901px){
+  .exhibit-grid{padding:28px;align-items:stretch;background:linear-gradient(170deg,#fdf8e9,var(--parchment));border:1px solid var(--line);border-radius:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 40px rgba(107,74,47,.10)}
+  .exhibit-builds{grid-template-columns:1fr 1.18fr 1fr}
+  .exhibit-builds .exhibit-focal{grid-column:2;grid-row:1}
+  .exhibit-builds .card:not(.exhibit-focal){grid-row:2}
+  .exhibit-projects .exhibit-focal{grid-column:2;grid-row:1}
+  .exhibit-grid .card{transform:translateY(7px) scale(.988);border-color:var(--line-soft);box-shadow:0 8px 20px rgba(107,74,47,.08),inset 0 1px 0 rgba(255,255,255,.65);transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s,opacity .7s var(--ease)}
+  .exhibit-grid .card.exhibit-focal{position:relative;z-index:1;transform:translateY(-7px) scale(1.018);border-color:rgba(198,93,46,.55);box-shadow:0 26px 48px rgba(18,49,36,.18),0 0 0 1px rgba(217,164,65,.35),inset 0 3px 0 var(--ember)}
+  .exhibit-grid .card.exhibit-focal h3{font-size:24px}
+  .exhibit-grid .card:hover,.exhibit-grid .card:focus-within{transform:translateY(-4px) scale(1.012);border-color:rgba(198,93,46,.65);box-shadow:0 22px 42px rgba(18,49,36,.16),inset 0 3px 0 rgba(198,93,46,.75)}
+  .exhibit-grid .card:hover .go,.exhibit-grid .card:focus-within .go{color:#9a451f;text-decoration:underline;text-underline-offset:4px}
+}
+@media(max-width:900px){
+  .exhibit-grid .card{transform:none}
+}
+
+/* editorial project detail: one large rounded card, hairlines, pill controls */
+.view[data-route^="project/"] .detail-head{background:linear-gradient(150deg,#173d2c 0%,var(--navy-deep) 82%);border:1px solid rgba(217,164,65,.35);border-radius:26px;padding:clamp(28px,5vw,48px);max-width:none;box-shadow:0 28px 56px rgba(15,30,49,.26);overflow:hidden}
+.view[data-route^="project/"] .detail-head .eyebrow{color:var(--gold-bright)}
+.view[data-route^="project/"] .detail-head .eyebrow::before{background:var(--ember)}
+.view[data-route^="project/"] .detail-head h1{font-family:"Public Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;color:var(--paper2)}
+.view[data-route^="project/"] .detail-head h1 em{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600;color:var(--gold-bright)}
+.view[data-route^="project/"] .detail-head .lede{color:#dbe4ef}
+.view[data-route^="project/"] .detail-grid .panel{border-radius:22px}
+.view[data-route^="project/"] .fact{border-bottom:1px solid var(--line-soft)}
+.editorial-strip{margin-top:20px;border-radius:24px;padding:clamp(26px,4vw,40px);background:linear-gradient(155deg,var(--navy) 0%,var(--navy-deep) 80%);color:var(--paper2);border:1px solid rgba(217,164,65,.35);box-shadow:0 24px 48px rgba(15,30,49,.24)}
+.editorial-stats{display:grid;grid-template-columns:repeat(3,1fr)}
+.editorial-stats>div{padding:4px 26px}
+.editorial-stats>div:first-child{padding-left:0}
+.editorial-stats>div+div{border-left:1px solid rgba(251,247,234,.22)}
+.editorial-stats b{display:block;font-family:"Lora",Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.15;color:var(--gold-bright)}
+.editorial-stats span{display:block;margin-top:8px;font-size:14.5px;line-height:1.55;color:#d7e0ec}
+.trail-diagram{position:relative;list-style:none;margin:38px 0 6px;padding:0;display:flex;justify-content:space-between;gap:16px}
+.trail-diagram::before{content:"";position:absolute;left:6%;right:6%;top:7px;height:2px;background:linear-gradient(90deg,var(--ember),var(--gold-bright));opacity:.75}
+.trail-diagram li{position:relative;flex:1;text-align:center;font-size:13.5px;font-weight:700;color:#eef2e4;line-height:1.4}
+.trail-diagram .node{display:block;width:16px;height:16px;margin:0 auto 12px;border-radius:50%;background:var(--navy-deep);border:3px solid var(--ember);position:relative;z-index:1}
+.editorial-pills{margin-top:30px}
+.editorial-strip .link-btn{border-color:rgba(251,247,234,.55);color:var(--paper2)}
+.editorial-strip .link-btn:hover{background:rgba(251,247,234,.12)}
+.editorial-strip .link-btn.primary{background:var(--gold-bright);border-color:var(--gold-bright);color:var(--navy-deep)}
+.editorial-strip .link-btn.primary:hover{background:var(--gold);color:#fff}
+@media(max-width:700px){
+  .editorial-stats{grid-template-columns:1fr}
+  .editorial-stats>div{padding:16px 0}
+  .editorial-stats>div:first-child{padding-top:0}
+  .editorial-stats>div+div{border-left:none;border-top:1px solid rgba(251,247,234,.22)}
+  .trail-diagram{flex-direction:column;gap:14px;margin-top:28px}
+  .trail-diagram::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:linear-gradient(180deg,var(--ember),var(--gold-bright))}
+  .trail-diagram li{display:flex;align-items:center;gap:14px;text-align:left}
+  .trail-diagram .node{margin:0;flex:none}
+}
+
+/* centered identity moment: generous space, corner labels, ember glow behind text */
+.campfire{position:relative;isolation:isolate;text-align:center;padding-top:clamp(52px,7vw,72px)}
+.campfire::before{content:"";position:absolute;z-index:0;left:50%;top:-70px;width:min(620px,92%);height:340px;transform:translateX(-50%);pointer-events:none;background:radial-gradient(ellipse at center,rgba(198,93,46,.30),rgba(240,180,84,.10) 48%,transparent 72%)}
+.campfire>*{position:relative;z-index:1}
+.campfire .corner-label{position:absolute;z-index:2;top:20px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#e8d9ae}
+.campfire .corner-label.left{left:24px}
+.campfire .corner-label.right{right:24px}
+.campfire .flame{display:block;margin:0 auto 20px}
+.campfire .kicker{justify-content:center}
+.campfire .kicker::after{content:"";width:34px;height:2px;background:var(--ember);flex:none}
+.campfire h1,.campfire h2{font-family:"Public Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;max-width:760px;margin-left:auto;margin-right:auto}
+.campfire h1 em,.campfire h2 em{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600}
+.campfire p{margin-left:auto;margin-right:auto;color:#d7e0ec}
+.campfire .cta-row{justify-content:center}
+.campfire .contact-grid{text-align:left}
+@media(max-width:640px){
+  .campfire .corner-label{top:16px;font-size:10.5px;letter-spacing:.1em}
+  .campfire .corner-label.left{left:18px}
+  .campfire .corner-label.right{right:18px}
+}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -382,6 +498,8 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
   .card:hover,.way-tile.selected,.btn:hover,.workflow-node:hover{transform:none}
   .workflow-nodes::before{transform:none !important}
   .workflow-panel::after{transform:none}
+  .reveal{opacity:1 !important;transform:none !important}
+  .exhibit-grid .card,.exhibit-grid .card:hover{transform:none}
 }
 </style>
 </head>
@@ -556,9 +674,9 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
         </div>
         <a class="more" href="#/projects">See all eight →</a>
       </div>
-      <div class="grid2">
-        <article class="card">
-          <div class="card-top"><div class="medallion forest" aria-hidden="true">P8</div><span class="tag live">New · Live</span></div>
+      <div class="grid2 exhibit-grid exhibit-builds">
+        <article class="card exhibit-focal">
+          <div class="card-top"><div class="medallion forest" aria-hidden="true">P8</div><span class="tag live">Newest build · Live</span></div>
           <h3>AB Jarvis</h3>
           <p>My personal assistant, built in public. Morning lines, tasks, reminders and a spoken brief, local first and privacy first.</p>
           <span class="metric">Phase 1 · Live and open source</span>
@@ -695,6 +813,7 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
 
     <div class="block reveal" id="campfire">
       <div class="campfire contours contours-dark">
+        <span class="corner-label left">Columbia, SC</span><span class="corner-label right">Human checked</span>
         <svg class="flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 3.8-1.2 5.9-2.9 7.9C7.6 11.6 6 13.3 6 15.8A6 6 0 0 0 18 15.8c0-1.9-.9-3.4-2-4.9-.4 1-1.1 1.8-2 2.3.3-3.6-.5-7.7-2-11.2Z"/></svg>
         <span class="kicker">Stop 05 · Campfire</span>
         <h2>Tools change. <em>Standards do not.</em></h2>
@@ -737,7 +856,7 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
         <div class="fact"><small>Current role</small><div>Member Experience and AI Systems Coordinator · Indian Waters Council, Scouting America · from December 2026</div></div>
         <div class="fact"><small>Location</small><div>Columbia, SC for the new role · Charlotte, NC base · open to relocate in the US</div></div>
         <div class="fact"><small>Education</small><div>MS Business Analytics, Anderson University · Expected May 2027</div></div>
-        <div class="fact"><small>Email</small><div><a href="mailto:abrarshariffmohammed@gmail.com">abrarshariffmohammed@gmail.com</a></div></div>
+        <div class="fact"><small>Email</small><div><a href="mailto:abrarshariffmohammed@gmail.com">abrarshariffmohammed<wbr>@gmail.com</a></div></div>
         <div class="fact"><small>Phone</small><div><a href="tel:+17043138377">+1 (704) 313-8377</a></div></div>
         <div class="fact"><small>Languages</small><div>English, Hindi, Malayalam, Telugu, plus basics of German, Spanish, Kannada, Bengali</div></div>
       </div>
@@ -964,9 +1083,9 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
       <h1 tabindex="-1">Built from <em>real problems</em></h1>
       <p class="lede">Every project here started with a person and a problem, not a technology looking for attention. Open one for the story behind it.</p>
     </div>
-    <div class="grid3" style="margin-top:48px">
-      <article class="card reveal">
-        <div class="card-top"><div class="medallion forest" aria-hidden="true">P8</div><span class="tag live">New · Live</span></div>
+    <div class="grid3 exhibit-grid exhibit-projects" style="margin-top:48px">
+      <article class="card reveal exhibit-focal">
+        <div class="card-top"><div class="medallion forest" aria-hidden="true">P8</div><span class="tag live">Newest build · Live</span></div>
         <h3>AB Jarvis</h3>
         <p>My personal assistant, built in public. Morning lines, tasks, reminders, notes and a spoken morning brief, local first and privacy first.</p>
         <span class="metric">Phase 1 · Live and open source</span>
@@ -1052,7 +1171,7 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
     <a class="back-link" href="#/projects">← Back to Projects</a>
     <div class="detail-head contours">
       <p class="eyebrow">Project · Build P2 · Code on GitHub</p>
-      <h1 tabindex="-1">Sponsor Lens</h1>
+      <h1 tabindex="-1">SponsorLens, <em>one focused search.</em></h1>
       <p class="lede">The sponsorship answer students should not need a hundred tabs to find.</p>
     </div>
     <div class="detail-grid">
@@ -1067,6 +1186,22 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
         <div class="fact"><small>Type</small><div>Search tool · Open source</div></div>
         <div class="fact"><small>For</small><div>International students job hunting in the US</div></div>
         <div class="fact"><small>Access</small><div>Code on GitHub</div></div>
+      </div>
+    </div>
+    <div class="editorial-strip reveal" aria-label="SponsorLens at a glance">
+      <div class="editorial-stats">
+        <div><b>One search</b><span>Which employers actually sponsor, without the hundred tab marathon.</span></div>
+        <div><b>For students</b><span>Built from lived experience, for international students job hunting in the US.</span></div>
+        <div><b>GitHub only</b><span>The full source is public. There is no live demo to claim.</span></div>
+      </div>
+      <ol class="trail-diagram" aria-label="From scattered records to applications that count">
+        <li><span class="node" aria-hidden="true"></span>Hundreds of tabs</li>
+        <li><span class="node" aria-hidden="true"></span>One focused search</li>
+        <li><span class="node" aria-hidden="true"></span>Applications that count</li>
+      </ol>
+      <div class="link-row editorial-pills">
+        <a class="link-btn primary" href="https://github.com/abrarAi-Dev/sponsorlens" target="_blank" rel="noopener noreferrer">View code on GitHub ↗</a>
+        <a class="link-btn" href="#/projects">Back to Projects</a>
       </div>
     </div>
   </div>
@@ -1205,7 +1340,7 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
     <a class="back-link" href="#/projects">← Back to Projects</a>
     <div class="detail-head contours">
       <p class="eyebrow">Project · Build P8 · Newest trail build · Live</p>
-      <h1 tabindex="-1">AB Jarvis</h1>
+      <h1 tabindex="-1">AB Jarvis, <em>built in public.</em></h1>
       <p class="lede">A personal assistant I am building in public, local first and privacy first.</p>
     </div>
     <div class="detail-grid">
@@ -1224,6 +1359,24 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
         <div class="fact"><small>Not connected yet</small><div>Calendar · Email · Files · Smart home</div></div>
         <div class="fact"><small>Next step</small><div>Sync is built. Device sign in switches it on.</div></div>
         <div class="fact"><small>Access</small><div>Live page and code on GitHub</div></div>
+      </div>
+    </div>
+    <div class="editorial-strip reveal" aria-label="AB Jarvis at a glance">
+      <div class="editorial-stats">
+        <div><b>Phase 1</b><span>Live and open source, with a spoken morning brief.</span></div>
+        <div><b>Local first</b><span>Privacy first. Permissions decide what it may touch.</span></div>
+        <div><b>Not yet</b><span>Calendar, email, files and smart home are not connected.</span></div>
+      </div>
+      <ol class="trail-diagram" aria-label="How Jarvis helps through the day">
+        <li><span class="node" aria-hidden="true"></span>Morning lines</li>
+        <li><span class="node" aria-hidden="true"></span>Tasks and reminders</li>
+        <li><span class="node" aria-hidden="true"></span>Spoken brief</li>
+        <li><span class="node" aria-hidden="true"></span>Human check</li>
+      </ol>
+      <div class="link-row editorial-pills">
+        <a class="link-btn primary" href="https://abrarai-dev.github.io/ab-jarvis/" target="_blank" rel="noopener noreferrer">Visit live Jarvis ↗</a>
+        <a class="link-btn" href="https://github.com/abrarAi-Dev/ab-jarvis" target="_blank" rel="noopener noreferrer">View code on GitHub ↗</a>
+        <a class="link-btn" href="#/projects">Back to Projects</a>
       </div>
     </div>
   </div>
@@ -1299,12 +1452,13 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
 <section class="view" data-route="contact" data-title="Contact">
   <div class="wrap">
     <div class="campfire contours contours-dark" style="margin-top:14px">
+      <span class="corner-label left">Columbia, SC</span><span class="corner-label right">Human checked</span>
       <svg class="flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 3.8-1.2 5.9-2.9 7.9C7.6 11.6 6 13.3 6 15.8A6 6 0 0 0 18 15.8c0-1.9-.9-3.4-2-4.9-.4 1-1.1 1.8-2 2.3.3-3.6-.5-7.7-2-11.2Z"/></svg>
       <span class="kicker">Contact · Campfire invitation</span>
       <h1 tabindex="-1" style="color:var(--paper2)">Bring me <em>a mission.</em></h1>
       <p>A mission, a messy workflow, or an idea worth building. I am <strong>Abrar Shariff Mohammed</strong>, Member Experience and AI Systems Coordinator at Indian Waters Council, Scouting America, from December 2026. For Scouting, AI, data and community conversations, email or a call reaches me fastest.</p>
       <div class="contact-grid">
-        <a class="contact-item" href="mailto:abrarshariffmohammed@gmail.com"><small>Email</small><strong>abrarshariffmohammed@gmail.com</strong></a>
+        <a class="contact-item" href="mailto:abrarshariffmohammed@gmail.com"><small>Email</small><strong>abrarshariffmohammed<wbr>@gmail.com</strong></a>
         <a class="contact-item" href="tel:+17043138377"><small>Call / Text</small><strong>+1 (704) 313-8377</strong></a>
         <a class="contact-item" href="https://linkedin.com/in/abrarshariff" target="_blank" rel="noopener noreferrer"><small>LinkedIn</small><strong>linkedin.com/in/abrarshariff</strong></a>
         <a class="contact-item" href="https://github.com/abrarAi-Dev" target="_blank" rel="noopener noreferrer"><small>GitHub</small><strong>github.com/abrarAi-Dev</strong></a>
@@ -1391,7 +1545,23 @@ footer.site{background:var(--navy-deep);color:#aebdd2;padding:52px 0 calc(44px +
 
   window.addEventListener("hashchange", function(){
     if (window.location.hash === "#main") return;
-    show(routeFromHash());
+    /* gentle camera push as sections arrive; reduced motion shows all at once */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if (reduced || !("IntersectionObserver" in window)){
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add("in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    revealEls.forEach(function(el){ revealObserver.observe(el); });
+  }
+
+  show(routeFromHash());
   });
 
   function closeMenu(){
