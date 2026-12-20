@@ -632,6 +632,33 @@ footer.site{background:#0f1e31;color:#c9d4e4}
   .page-head,.detail-head{padding:26px 22px}
   .campfire{padding-left:22px;padding-right:22px}
 }
+
+/* Perch concept presentation: original, scoped */
+.perch-hero{margin-top:20px;border-radius:26px;overflow:hidden;background:#0f1e31;color:#fbf7ea;border:1px solid rgba(217,164,65,.4);box-shadow:0 28px 56px rgba(15,30,49,.28)}
+.perch-stage{padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;background:radial-gradient(circle at 82% 18%,rgba(240,180,84,.22),transparent 34%),linear-gradient(150deg,#10261c,#0f1e31 72%)}
+.perch-stage h2{color:#fbf7ea;font-family:"Public Sans",sans-serif;font-weight:800;letter-spacing:-.03em}
+.perch-stage h2 em{color:#f0c86a}
+.perch-stage p{color:#dbe4ef;font-size:16.5px}
+.perch-kicker{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#f0c86a}
+.perch-art{background:rgba(251,247,234,.06);border:1px solid rgba(251,247,234,.18);border-radius:22px;padding:22px}
+.perch-art svg{width:100%;height:auto;display:block}
+.perch-caption{margin:14px 2px 0;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#c9d4e4;text-align:center}
+.perch-principles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(251,247,234,.18)}
+.perch-principles article{padding:26px 28px;background:#16283f}
+.perch-principles article+article{border-left:1px solid rgba(251,247,234,.18)}
+.perch-principles b{font-family:"Lora",serif;font-size:22px;color:#f0c86a;display:block;margin-bottom:8px}
+.perch-principles p{margin:0;color:#dbe4ef;font-size:14.5px}
+.perch-moments{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.perch-moment{background:#fffdf4;border:1px solid #ddd0ab;border-radius:18px;padding:24px;box-shadow:0 10px 26px rgba(107,74,47,.07)}
+.perch-moment span{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6b4a2f}
+.perch-moment h3{margin:10px 0 8px;font-size:20px}
+.perch-moment p{margin:0;color:#3d4e43;font-size:14.5px}
+.perch-scope{margin-top:20px;border-radius:22px;padding:clamp(26px,4vw,40px);background:#fdf8e9;border:1px solid #d9a441}
+.perch-scope h2{margin-bottom:10px}
+.perch-scope p{color:#35473c;max-width:760px}
+@media(max-width:900px){.perch-stage{grid-template-columns:1fr}.perch-principles{grid-template-columns:1fr}.perch-principles article+article{border-left:none;border-top:1px solid rgba(251,247,234,.18)}.perch-moments{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.perch-moments{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -1225,7 +1252,7 @@ footer.site{background:#0f1e31;color:#c9d4e4}
       <article class="card reveal">
         <div class="card-top"><div class="medallion navy" aria-hidden="true">P9</div><span class="tag">Concept · Meta creative scope</span></div>
         <h3>Perch: Meta Glasses Open Dock Blueprint</h3>
-        <p>A creative product approach for Meta glasses: an open dock blueprint that treats the place glasses rest as part of the everyday experience.</p>
+        <p>A reworked concept presentation: an open dock that turns putting Meta glasses down into a calm daily ritual.</p>
         <span class="metric">Concept blueprint · Product thinking</span>
         <a class="go" href="#/project/perch-meta-glasses-open-dock">Open the project →</a>
       </article>
@@ -1525,24 +1552,63 @@ footer.site{background:#0f1e31;color:#c9d4e4}
     <a class="back-link" href="#/projects">← Back to Projects</a>
     <div class="detail-head contours">
       <p class="eyebrow">Project · Build P9 · Concept · Meta creative scope</p>
-      <h1 tabindex="-1">Perch, <em>an open dock for Meta glasses.</em></h1>
-      <p class="lede">A creative product approach to the quiet moment between wearing smart glasses and putting them down.</p>
+      <h1 tabindex="-1">Perch, <em>where glasses come home.</em></h1>
+      <p class="lede">A reworked concept presentation for an open dock for Meta glasses, designed around the small daily ritual of putting them down and picking them up again.</p>
     </div>
-    <div class="detail-grid">
-      <div class="panel reveal">
-        <p>Perch is a blueprint for an open dock for Meta glasses. The idea is simple: the resting place should feel as considered as the glasses themselves, open, visible and ready for the next moment, instead of hidden away like an afterthought.</p>
-        <p>This is a concept approach to Meta creative scope, a way of thinking about how a small physical object can support a daily habit. It is presented as a blueprint to explore, not as a finished product or an official Meta project.</p>
-        <div class="link-row">
-          <a class="link-btn primary" href="https://muse.ai/s/perch-meta-glasses-open-dock-blueprint-xjc77xfe03lxsxx/l_5-d04z5-OfdSr7Q1K7S5YXgg5p2f6lPL6tQGUsVPU" target="_blank" rel="noopener noreferrer">Open the blueprint ↗</a>
-          <a class="link-btn" href="#/projects">Back to Projects</a>
+
+    <div class="perch-hero reveal">
+      <div class="perch-stage">
+        <div>
+          <p class="perch-kicker">The concept story</p>
+          <h2>Not storage. <em>A landing place.</em></h2>
+          <p>Smart glasses live on the face, then suddenly need a home. A case hides them. A table loses them. Perch imagines a third answer: an open dock that keeps glasses visible, protected in posture, and ready for the next walk, call or capture.</p>
+          <p>The design question is creative before it is technical. How should a personal AI object rest in a room, so the room feels calm and the habit feels effortless?</p>
+          <div class="link-row">
+            <a class="link-btn primary" href="https://muse.ai/s/perch-meta-glasses-open-dock-blueprint-xjc77xfe03lxsxx/l_5-d04z5-OfdSr7Q1K7S5YXgg5p2f6lPL6tQGUsVPU" target="_blank" rel="noopener noreferrer">Open the source blueprint ↗</a>
+            <a class="link-btn" href="#/projects">Back to Projects</a>
+          </div>
         </div>
+        <figure class="perch-art" aria-label="Original illustration of glasses resting on an open dock">
+          <svg viewBox="0 0 520 360" role="img" aria-labelledby="perchSvgTitle perchSvgDesc">
+            <title id="perchSvgTitle">Perch open dock illustration</title>
+            <desc id="perchSvgDesc">Stylised glasses resting above a curved open dock with a warm light halo.</desc>
+            <defs>
+              <linearGradient id="perchGold" x1="0" x2="1"><stop offset="0" stop-color="#d9a441"/><stop offset="1" stop-color="#c65d2e"/></linearGradient>
+              <linearGradient id="perchGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbe4ef" stop-opacity=".92"/><stop offset="1" stop-color="#7fa6c9" stop-opacity=".55"/></linearGradient>
+            </defs>
+            <circle cx="260" cy="142" r="118" fill="none" stroke="#d9a441" stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 9"/>
+            <circle cx="260" cy="142" r="82" fill="#f0c86a" fill-opacity=".10"/>
+            <path d="M92 132 C92 104 118 88 156 88 L204 88 C232 88 244 104 252 124 C256 134 264 134 268 124 C276 104 288 88 316 88 L364 88 C402 88 428 104 428 132 L420 176 C414 208 390 224 356 224 L330 224 C300 224 282 208 274 182 L270 168 C267 158 253 158 250 168 L246 182 C238 208 220 224 190 224 L164 224 C130 224 106 208 100 176 Z" fill="url(#perchGlass)" stroke="#fbf7ea" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M100 112 L44 92 M420 112 L476 92" stroke="#fbf7ea" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="156" cy="112" r="7" fill="#f0c86a"/><circle cx="364" cy="112" r="7" fill="#f0c86a"/>
+            <path d="M118 272 C178 306 342 306 402 272 C386 322 338 344 260 344 C182 344 134 322 118 272 Z" fill="url(#perchGold)"/>
+            <path d="M178 282 C220 300 300 300 342 282" fill="none" stroke="#fff8e6" stroke-width="6" stroke-linecap="round" stroke-opacity=".8"/>
+            <path d="M260 238 L260 282" stroke="#f0c86a" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
+          </svg>
+          <figcaption class="perch-caption">Original concept illustration · Open, visible, ready</figcaption>
+        </figure>
       </div>
-      <div class="panel fact-list reveal">
-        <div class="fact"><small>Type</small><div>Concept blueprint · Product thinking</div></div>
-        <div class="fact"><small>Focus</small><div>Open dock for Meta glasses</div></div>
-        <div class="fact"><small>Approach</small><div>Meta creative scope, everyday habit first</div></div>
-        <div class="fact"><small>Status</small><div>Blueprint to explore, not a finished product</div></div>
-        <div class="fact"><small>Access</small><div>Blueprint link above</div></div>
+      <div class="perch-principles">
+        <article><b>Open by default</b><p>No lid to open, no pocket to search. The glasses are present in the room, like keys on a hook.</p></article>
+        <article><b>Gentle posture</b><p>The dock should receive the frame in one natural motion and hold it in a calm, repeatable position.</p></article>
+        <article><b>Ready at a glance</b><p>Presence is the interface. One look should answer: are they here, and am I ready to go?</p></article>
+      </div>
+    </div>
+
+    <div class="perch-moments reveal" aria-label="Perch use moments">
+      <article class="perch-moment"><span>Moment 01</span><h3>Coming home</h3><p>Glasses land in the same place every time. The day closes with a small, satisfying ritual.</p></article>
+      <article class="perch-moment"><span>Moment 02</span><h3>Desk focus</h3><p>Off the face, still in view. A quiet signal that attention is here, not on the feed.</p></article>
+      <article class="perch-moment"><span>Moment 03</span><h3>Leaving fast</h3><p>No case hunt at the door. Pick up, wear, walk out. The dock removes one tiny friction.</p></article>
+      <article class="perch-moment"><span>Moment 04</span><h3>Night reset</h3><p>A resting place by the bed turns charging and care into part of winding down, not a chore.</p></article>
+    </div>
+
+    <div class="perch-scope reveal">
+      <p class="eyebrow">Meta creative scope</p>
+      <h2>An approach, <em>not a claim.</em></h2>
+      <p>Perch is my creative approach to the world around Meta glasses: the objects, rituals and room moments that make wearable AI feel human. It is a concept blueprint to explore and discuss, not a finished product, not an official Meta project, and it makes no technical specification claims. The source blueprint is linked above for the full exploration.</p>
+      <div class="link-row">
+        <a class="link-btn primary" href="https://muse.ai/s/perch-meta-glasses-open-dock-blueprint-xjc77xfe03lxsxx/l_5-d04z5-OfdSr7Q1K7S5YXgg5p2f6lPL6tQGUsVPU" target="_blank" rel="noopener noreferrer">Read the blueprint ↗</a>
+        <a class="link-btn" href="#/contact">Talk about the concept</a>
       </div>
     </div>
   </div>
