@@ -729,6 +729,47 @@ button.board[aria-pressed="true"] span{color:#f0c86a}
 @media(max-width:900px){.orch-steps{grid-template-columns:1fr 1fr}.orch-proof{grid-template-columns:1fr}}
 @media(max-width:520px){.orch-steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero .lede,.hero .cta-row,.hero .signpost-card{animation:none}.orch-step,.orch-proof{transition:none}.scroll-progress{display:none}}
+
+/* Dec 24 v2: obvious cinematic upgrade, visible above the fold */
+.topbar{background:rgba(13,38,27,.96);border-bottom:2px solid #d9a441}
+.topbar .pillnav a{color:#e8dec4}
+.topbar .pillnav a:hover{background:rgba(251,247,234,.14);color:#fff}
+.topbar .pillnav a.active{background:#d9a441;color:#102a20}
+.topbar .menu-btn{background:#102a20;border-color:#d9a441;color:#fbf7ea}
+@media(max-width:1020px){.topbar .pillnav{background:#102a20;border-color:#d9a441}.topbar .pillnav a{color:#fbf7ea}}
+.view[data-route="home"]{padding-top:0}
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(217,164,65,.34),transparent 62%),radial-gradient(700px 420px at -10% 110%,rgba(198,93,46,.24),transparent 60%),linear-gradient(160deg,#0d261b 0%,#143626 58%,#1d4632 100%);padding:64px 0 44px;border-bottom:4px solid #d9a441}
+.hero::before{opacity:.5}
+.hero h1{color:#fbf7ea;font-size:clamp(58px,8vw,94px)}
+.hero h1 em{color:#f0c86a}
+.hero .lede{color:#e6edda;font-size:clamp(18px,2.1vw,21px)}
+.hero .lede strong{color:#fff}
+.hero-role{color:#f0c86a;font-size:18px}
+.hero-role span{color:#e6edda}
+.status-pill{background:rgba(251,247,234,.1);border-color:rgba(240,200,106,.65);color:#fbf7ea}
+.hero-micro{color:#e6edda}
+.hero .btn.primary{background:#d9a441;border-color:#d9a441;color:#102a20}
+.hero .btn.primary:hover{background:#f0c86a}
+.hero .btn.gold{background:transparent;border-color:rgba(251,247,234,.7);color:#fbf7ea}
+.hero .btn.gold:hover{background:rgba(251,247,234,.14);color:#fff}
+.honor-box{margin-top:20px;padding:16px 18px;border-left:5px solid #ce1126;background:rgba(251,247,234,.1);border-radius:12px;max-width:640px;color:#fbf7ea}
+.honor-box strong{color:#f0c86a;letter-spacing:.04em}
+.honor-box p{margin:8px 0 0}
+.signpost-card{box-shadow:0 36px 72px rgba(0,0,0,.42);border:2px solid #d9a441}
+.orch-ribbon{display:block;margin-top:26px;max-width:640px;text-decoration:none;background:rgba(13,38,27,.55);border:1.5px solid rgba(240,200,106,.75);border-radius:18px;padding:16px 18px;color:#fbf7ea;transition:transform .25s ease,background .25s ease}
+.orch-ribbon:hover{transform:translateY(-2px);background:rgba(13,38,27,.8)}
+.orch-ribbon:focus-visible{outline:3px solid #f0c86a;outline-offset:3px}
+.orch-ribbon .or-kicker{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#f0c86a}
+.orch-ribbon .or-title{display:block;font-family:"Lora",serif;font-size:23px;font-weight:700;line-height:1.25;margin:6px 0 10px}
+.orch-ribbon .or-steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:700}
+.orch-ribbon .or-steps span{background:rgba(251,247,234,.12);border:1px solid rgba(251,247,234,.3);border-radius:999px;padding:5px 10px}
+.orch-ribbon .or-steps i{font-style:normal;color:#f0c86a}
+.orch-ribbon .or-go{display:block;margin-top:12px;font-weight:800;color:#f0c86a}
+.scroll-progress{height:5px}
+.orchestrator{border:2px solid #d9a441;box-shadow:0 28px 56px rgba(16,42,32,.3);scroll-margin-top:96px}
+.orchestrator h2{font-size:clamp(34px,5vw,54px)}
+@media(max-width:640px){.hero{padding:40px 0 30px}.hero h1{font-size:clamp(46px,13vw,64px)}.orch-ribbon .or-title{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.orch-ribbon{transition:none}.orch-ribbon:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -759,15 +800,21 @@ button.board[aria-pressed="true"] span{color:#f0c86a}
           <h1 tabindex="-1">Service first. <em>Systems that serve.</em></h1>
           <p class="lede"><strong>Service taught me people. Data taught me patterns. AI helps me connect both.</strong> Member experience, clean data and practical AI, checked by a person before it reaches a family.</p>
           <p class="hero-role">Scouting... Profession With Purpose<span>Member Experience and AI Systems Coordinator · Indian Waters Council, Scouting America · Columbia, SC</span></p>
-          <div style="margin-top:18px;padding:16px 18px;border-left:5px solid #ce1126;background:rgba(0,63,135,.08);border-radius:12px;max-width:640px">
-            <strong style="color:#003f87;letter-spacing:.04em">ON MY HONOR · TIMELESS VALUES</strong>
-            <p style="margin:8px 0 0">This is not just a job title to me. Scouting is a profession with purpose: help young people grow, help families feel served, and build systems worthy of the trust people place in us.</p>
+          <div class="honor-box">
+            <strong>ON MY HONOR · TIMELESS VALUES</strong>
+            <p>This is not just a job title to me. Scouting is a profession with purpose: help young people grow, help families feel served, and build systems worthy of the trust people place in us.</p>
           </div>
           <div class="cta-row">
             <a class="btn primary" href="#/projects">See the work</a>
             <a class="btn gold" href="#/contact">Start a conversation</a>
           </div>
           <p class="hero-micro"><span>Human checked</span><span>Plain language</span><span>No fake magic</span></p>
+          <a class="orch-ribbon" href="#orchestrator" data-scroll="orchestrator" aria-label="See how I orchestrate AI">
+            <span class="or-kicker">New · AI orchestrator</span>
+            <span class="or-title">Not just prompting. Building the workflow.</span>
+            <span class="or-steps"><span>Setup</span><i>→</i><span>Creation</span><i>→</i><span>Automation</span><i>→</i><span>Launching</span><i>→</i><span>Human check</span></span>
+            <span class="or-go">Tap to see the workflow ↓</span>
+          </a>
         </div>
         <div class="signpost-card contours" aria-label="Trailhead signpost: four directions">
           <div class="signpost-top">
@@ -842,7 +889,7 @@ button.board[aria-pressed="true"] span{color:#f0c86a}
         <a href="#/community"><b>Drone youth circle</b><span>Certified pilot, learning in public</span></a>
       </nav>
 
-    <section class="orchestrator reveal" aria-label="How I orchestrate AI">
+    <section class="orchestrator reveal" id="orchestrator" aria-label="How I orchestrate AI">
       <span class="orch-kicker">AI orchestrator, human checked</span>
       <h2>Not just prompting. <em>Building the workflow.</em></h2>
       <p>Setup, creation, automation and launching, with a person checking every result before it reaches people. Local and free tools first, privacy before convenience.</p>
