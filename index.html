@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="description" content="Service taught me people. Data taught me patterns. AI helps me connect both. Abrar Shariff Mohammed, The AI Scout, Member Experience and AI Systems Coordinator at Indian Waters Council, Scouting America.">
+<meta name="description" content="Scouting... Profession With Purpose. Abrar Shariff Mohammed, Member Experience and AI Systems Coordinator at Indian Waters Council, Scouting America. Service taught me people. Data taught me patterns. AI helps me connect both.">
 <link rel="icon" href="data:,">
 <title>Abrar Shariff | The AI Scout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -659,6 +659,76 @@ footer.site{background:#0f1e31;color:#c9d4e4}
 @media(max-width:900px){.perch-stage{grid-template-columns:1fr}.perch-principles{grid-template-columns:1fr}.perch-principles article+article{border-left:none;border-top:1px solid rgba(251,247,234,.18)}.perch-moments{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.perch-moments{grid-template-columns:1fr}}
 
+
+/* Dec 22 update: proof first, tighter rhythm, fewer gradients */
+.hero{padding:40px 0 12px}.hero-grid{gap:40px}.block{margin-top:56px}
+.signpost-card{background:#fdf8e9;box-shadow:0 16px 32px rgba(107,74,47,.12)}
+.workflow-panel,.campfire,.editorial-strip{background:#14283f}
+.proof-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.proof-strip a{background:#fffdf4;border:1px solid #ddd0ab;border-radius:16px;padding:16px;text-decoration:none;color:#143626}
+.proof-strip b{display:block;font-family:"Lora",serif;font-size:20px}.proof-strip span{font-size:13px;color:#3d4e43}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tool-card{background:#fffdf4;border:1px solid #ddd0ab;border-radius:18px;padding:24px}
+.tool-card h3{margin:0 0 8px}.tool-card p{margin:0;color:#3d4e43}
+@media(max-width:900px){.proof-strip{grid-template-columns:1fr 1fr}.tool-grid{grid-template-columns:1fr}}
+
+/* interactive signpost: clickable boards, proof card below */
+.sign-hint{margin:10px 0 0;font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7a5514}
+button.board{font:inherit;border:none;cursor:pointer;min-height:58px;-webkit-tap-highlight-color:transparent;transition:transform .25s ease,filter .25s ease}
+button.board:hover{filter:brightness(1.12)}
+button.board.right:hover{transform:translateX(5px)}
+button.board.left:hover{transform:translateX(-5px)}
+button.board:active{filter:brightness(1.2)}
+button.board:focus-visible{outline:none;filter:brightness(1.22) drop-shadow(0 0 0 #d9a441) drop-shadow(0 6px 10px rgba(185,130,46,.55))}
+button.board:focus-visible strong{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#f0c86a}
+button.board[aria-pressed="true"]{background:repeating-linear-gradient(93deg,rgba(255,235,200,.06) 0 14px,transparent 14px 30px),linear-gradient(180deg,#2c5c44,#1d4632 55%,#143626)}
+button.board[aria-pressed="true"].right{transform:translateX(8px)}
+button.board[aria-pressed="true"].left{transform:translateX(-8px)}
+button.board[aria-pressed="true"] span{color:#f0c86a}
+.sign-proof{margin-top:18px;background:#fffdf4;border:1px solid #ddd0ab;border-left:5px solid #b9822e;border-radius:16px;padding:18px 20px 16px;transition:opacity .18s ease,transform .18s ease}
+.sign-proof.swap{opacity:0;transform:translateY(6px)}
+.sign-proof .sp-kicker{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#7a5514}
+.sign-proof h3{margin:6px 0 6px;font-size:20px;color:#0f2a1e}
+.sign-proof p{margin:0;color:#2c3e34;font-size:14.5px;line-height:1.55}
+.sign-proof .sp-line{margin-top:12px;padding-top:10px;border-top:1px dashed #ddd0ab;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#5d3f24}
+.sign-proof .sp-more{margin-top:8px;background:none;border:none;padding:8px 0 2px;font:inherit;font-weight:700;font-size:14px;color:#1d4632;cursor:pointer}
+.sign-proof .sp-more:hover{text-decoration:underline;text-underline-offset:4px}
+.sign-proof .sp-more:focus-visible{outline:2px solid #b9822e;outline-offset:3px;border-radius:4px}
+@media(max-width:480px){button.board{min-height:62px}.sign-proof{padding:16px 16px 14px}.sign-proof h3{font-size:18px}}
+@media(prefers-reduced-motion:reduce){button.board,.sign-proof{transition:none}button.board:hover,button.board[aria-pressed="true"]{transform:none}.sign-proof.swap{opacity:1;transform:none}}
+
+/* professional effects: free Canvas and CSS only, subtle, reduced motion safe */
+.hero-grid{perspective:1200px}
+.signpost-card{position:relative;transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;background-image:radial-gradient(440px circle at var(--mx,50%) var(--my,28%),rgba(217,164,65,.13),rgba(217,164,65,0) 62%)}
+.signpost-card.tilting{transition:transform .12s ease-out,box-shadow .35s ease;box-shadow:0 22px 44px rgba(107,74,47,.16)}
+.proof-strip a,.tool-card{transition:transform .25s ease,border-color .25s ease;background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(217,164,65,.10),rgba(217,164,65,0) 65%)}
+@media(hover:hover) and (pointer:fine){.proof-strip a:hover,.tool-card:hover{transform:translateY(-3px);border-color:#c9a45c}}
+.ember-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.6}
+@media(prefers-reduced-motion:reduce){.signpost-card,.proof-strip a,.tool-card{transition:none;background-image:none}.ember-canvas{display:none}}
+
+/* Dec 24 reel patterns: cinematic premium motion and AI orchestration, original code, free CSS and JS */
+.scroll-progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;background:linear-gradient(90deg,#c65d2e,#d9a441,#1d4632);z-index:80;pointer-events:none}
+.hero h1,.hero .lede,.hero .cta-row,.hero .signpost-card{animation:cinematicIn .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .lede{animation-delay:.12s}.hero .cta-row{animation-delay:.22s}.hero .signpost-card{animation-delay:.18s}
+@keyframes cinematicIn{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.orchestrator{margin-top:28px;background:#102a20;color:#fbf7ea;border-radius:24px;padding:clamp(26px,4vw,42px);overflow:hidden;position:relative}
+.orchestrator::before{content:"";position:absolute;inset:-40% -10% auto;height:280px;background:radial-gradient(ellipse at center,rgba(217,164,65,.22),transparent 68%);pointer-events:none}
+.orchestrator>*{position:relative}
+.orch-kicker{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#f0c86a}
+.orchestrator h2{color:#fbf7ea;margin:10px 0 8px}.orchestrator h2 em{color:#f0c86a}
+.orchestrator>p{color:#dbe4ef;max-width:720px;margin:0}
+.orch-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:24px}
+.orch-step{font:inherit;text-align:left;background:rgba(251,247,234,.06);border:1px solid rgba(251,247,234,.18);border-radius:16px;padding:16px;color:#fbf7ea;cursor:pointer;transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.orch-step small{display:block;font-family:"IBM Plex Mono",monospace;color:#f0c86a;letter-spacing:.14em;margin-bottom:8px}
+.orch-step strong{display:block;font-family:"Lora",serif;font-size:19px}
+.orch-step[aria-pressed="true"]{background:#fbf7ea;color:#102a20;border-color:#d9a441;transform:translateY(-4px)}
+.orch-step:focus-visible{outline:3px solid #f0c86a;outline-offset:3px}
+.orch-proof{margin-top:16px;border-top:1px solid rgba(251,247,234,.2);padding-top:18px;display:grid;grid-template-columns:220px 1fr;gap:20px;transition:opacity .2s ease,transform .2s ease}
+.orch-proof.swap{opacity:0;transform:translateY(6px)}
+.orch-proof h3{margin:0;color:#f0c86a;font-size:24px}.orch-proof p{margin:0;color:#eef2f7;line-height:1.6}
+@media(max-width:900px){.orch-steps{grid-template-columns:1fr 1fr}.orch-proof{grid-template-columns:1fr}}
+@media(max-width:520px){.orch-steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hero h1,.hero .lede,.hero .cta-row,.hero .signpost-card{animation:none}.orch-step,.orch-proof{transition:none}.scroll-progress{display:none}}
 </style>
 </head>
 <body>
@@ -688,7 +758,11 @@ footer.site{background:#0f1e31;color:#c9d4e4}
           <p class="status-pill"><span class="dot" aria-hidden="true"></span><span>Abrar Shariff Mohammed · The AI Scout, Columbia SC</span></p>
           <h1 tabindex="-1">Service first. <em>Systems that serve.</em></h1>
           <p class="lede"><strong>Service taught me people. Data taught me patterns. AI helps me connect both.</strong> Member experience, clean data and practical AI, checked by a person before it reaches a family.</p>
-          <p class="hero-role">Member Experience and AI Systems Coordinator<span>Indian Waters Council, Scouting America · Columbia, SC · beginning December 2026</span></p>
+          <p class="hero-role">Scouting... Profession With Purpose<span>Member Experience and AI Systems Coordinator · Indian Waters Council, Scouting America · Columbia, SC</span></p>
+          <div style="margin-top:18px;padding:16px 18px;border-left:5px solid #ce1126;background:rgba(0,63,135,.08);border-radius:12px;max-width:640px">
+            <strong style="color:#003f87;letter-spacing:.04em">ON MY HONOR · TIMELESS VALUES</strong>
+            <p style="margin:8px 0 0">This is not just a job title to me. Scouting is a profession with purpose: help young people grow, help families feel served, and build systems worthy of the trust people place in us.</p>
+          </div>
           <div class="cta-row">
             <a class="btn primary" href="#/projects">See the work</a>
             <a class="btn gold" href="#/contact">Start a conversation</a>
@@ -701,6 +775,7 @@ footer.site{background:#0f1e31;color:#c9d4e4}
               <span class="sign-kicker">Field guide · Trailhead</span>
               <h2>Four directions, one trail</h2>
               <p>Proof behind the promise, drawn to scale. Service first, then the system that serves.</p>
+              <p class="sign-hint">Tap a sign to see the proof</p>
             </div>
             <div class="lantern-wrap" aria-hidden="true">
               <svg class="lantern" viewBox="0 0 40 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3v5"/><path d="M13 8h14l3 6H10l3-6Z" fill="currentColor" stroke="none"/><path d="M12 14h16l-1.6 30H13.6L12 14Z" fill="rgba(240,180,84,.34)"/><path d="M20 22c1.8 2.6 2.7 4.4 2.7 6.4a2.9 2.9 0 0 1-5.4 0C17.3 26.4 18.2 24.6 20 22Z" fill="#e08a2e" stroke="none"/><path d="M11 44h18l2.5 6h-23L11 44Z" fill="currentColor" stroke="none"/></svg>
@@ -708,13 +783,20 @@ footer.site{background:#0f1e31;color:#c9d4e4}
           </div>
           <div class="post-wrap">
             <div class="post" aria-hidden="true"></div>
-            <div class="boards">
-              <div class="board right"><strong>Member Experience</strong><span>North · People first</span></div>
-              <div class="board left"><strong>Clean Data</strong><span>East · Honest numbers</span></div>
-              <div class="board right"><strong>Practical AI</strong><span>South · Checked by a person</span></div>
-              <div class="board left"><strong>Plain Language</strong><span>West · Every time</span></div>
+            <div class="boards" role="group" aria-label="Choose a direction">
+              <button class="board right" type="button" data-direction="member" aria-pressed="true" aria-controls="signProof"><strong>Member Experience</strong><span>North · People first</span></button>
+              <button class="board left" type="button" data-direction="data" aria-pressed="false" aria-controls="signProof"><strong>Clean Data</strong><span>East · Honest numbers</span></button>
+              <button class="board right" type="button" data-direction="ai" aria-pressed="false" aria-controls="signProof"><strong>Practical AI</strong><span>South · Checked by a person</span></button>
+              <button class="board left" type="button" data-direction="language" aria-pressed="false" aria-controls="signProof"><strong>Plain Language</strong><span>West · Every time</span></button>
             </div>
             <div class="post-base" aria-hidden="true"></div>
+          </div>
+          <div class="sign-proof" id="signProof" aria-live="polite">
+            <span class="sp-kicker" id="spKicker">North · People first</span>
+            <h3 id="spTitle">Member experience, felt first</h3>
+            <p id="spText">Every system I touch is judged by the family on the other side of it. Registration, renewal and reporting should feel simple, accurate and human.</p>
+            <div class="sp-line" id="spLine">Indian Waters Council · From Dec 2026</div>
+            <button class="sp-more" type="button" data-scroll="directions">See all four directions</button>
           </div>
           <div class="sign-rows">
             <div class="sign-row"><span>Forum</span><span>181 youth · 25 states</span></div>
@@ -753,6 +835,29 @@ footer.site{background:#0f1e31;color:#c9d4e4}
   </div>
 
   <div class="wrap">
+      <nav class="proof-strip" aria-label="Newest proof">
+        <a href="#/project/dualcam"><b>P10 DualCam</b><span>One take, portrait and landscape</span></a>
+        <a href="#/project/perch-meta-glasses-open-dock"><b>P9 Perch</b><span>Not storage. A landing place.</span></a>
+        <a href="#/projects"><b>Council AI systems</b><span>Member experience, clean data, human check</span></a>
+        <a href="#/community"><b>Drone youth circle</b><span>Certified pilot, learning in public</span></a>
+      </nav>
+
+    <section class="orchestrator reveal" aria-label="How I orchestrate AI">
+      <span class="orch-kicker">AI orchestrator, human checked</span>
+      <h2>Not just prompting. <em>Building the workflow.</em></h2>
+      <p>Setup, creation, automation and launching, with a person checking every result before it reaches people. Local and free tools first, privacy before convenience.</p>
+      <div class="orch-steps" role="group" aria-label="Choose an orchestration step">
+        <button class="orch-step" type="button" data-orch="setup" aria-pressed="true"><small>01</small><strong>Setup</strong></button>
+        <button class="orch-step" type="button" data-orch="creation" aria-pressed="false"><small>02</small><strong>Creation</strong></button>
+        <button class="orch-step" type="button" data-orch="automation" aria-pressed="false"><small>03</small><strong>Automation</strong></button>
+        <button class="orch-step" type="button" data-orch="launching" aria-pressed="false"><small>04</small><strong>Launching</strong></button>
+        <button class="orch-step" type="button" data-orch="check" aria-pressed="false"><small>05</small><strong>Human check</strong></button>
+      </div>
+      <div class="orch-proof" id="orchProof" aria-live="polite">
+        <h3 id="orchTitle">Setup with purpose</h3>
+        <p id="orchText">Choose the right model and tool for the task, keep private data private, and prefer local or free routes when they are good enough.</p>
+      </div>
+    </section>
     <div class="block reveal">
       <div class="stop-head">
         <div class="waypoint" aria-hidden="true">Map</div>
@@ -834,11 +939,18 @@ footer.site{background:#0f1e31;color:#c9d4e4}
       </div>
       <div class="grid2 exhibit-grid exhibit-builds">
         <article class="card exhibit-focal">
-          <div class="card-top"><div class="medallion forest" aria-hidden="true">P8</div><span class="tag live">Newest build · Live</span></div>
-          <h3>AB Jarvis</h3>
-          <p>My personal assistant, built in public. Morning lines, tasks, reminders and a spoken brief, local first and privacy first.</p>
-          <span class="metric">Phase 1 · Live and open source</span>
-          <a class="go" href="#/project/ab-jarvis">Open the project →</a>
+          <div class="card-top"><div class="medallion forest" aria-hidden="true">P10</div><span class="tag live">Newest build</span></div>
+          <h3>DualCam</h3>
+          <p>One take, two directions. Front and rear cameras together, portrait and landscape files from the same moment, no watermark.</p>
+          <span class="metric">Native iOS prototype · Built, device test next</span>
+          <a class="go" href="#/project/dualcam">Open the project →</a>
+        </article>
+        <article class="card">
+          <div class="card-top"><div class="medallion navy" aria-hidden="true">P9</div><span class="tag">Concept</span></div>
+          <h3>Perch</h3>
+          <p>Not storage. A landing place. An open dock idea for Meta glasses, shown as original line motif, no copied blueprint images.</p>
+          <span class="metric">Concept approach · Not an official Meta project</span>
+          <a class="go" href="#/project/perch-meta-glasses-open-dock">Open the project →</a>
         </article>
         <article class="card">
           <div class="card-top"><div class="medallion" aria-hidden="true">P4</div><span class="tag live">Live</span></div>
@@ -864,6 +976,23 @@ footer.site{background:#0f1e31;color:#c9d4e4}
       </div>
     </div>
 
+
+    <div class="block reveal" id="tools">
+      <div class="stop-head"><div class="waypoint" aria-hidden="true">AI</div><div><p class="stop-kicker">Free tools, chosen carefully</p><h2>Open tools in my workflow</h2></div></div>
+      <p class="sec-intro">From recent research, three free tools fit real work first. Self hosted tools only when a project truly needs them.</p>
+      <div class="tool-grid">
+        <article class="tool-card"><h3>AppFlowy</h3><p>Notes and planning with local AI options. A calm home for project thinking on Mac and Windows.</p></article>
+        <article class="tool-card"><h3>OpenWhisper</h3><p>Dictation into almost any app, online or offline. Voice first capture for busy office days.</p></article>
+        <article class="tool-card"><h3>Cap</h3><p>Screen recording and sharing without a heavy subscription. Useful for training and clear handoffs.</p></article>
+      </div>
+    </div>
+    <div class="block reveal" id="council-drone">
+      <div class="stop-head"><div class="waypoint" aria-hidden="true">Now</div><div><p class="stop-kicker">Council work and community</p><h2>Systems, service, sky</h2></div></div>
+      <div class="grid2">
+        <article class="card"><h3>Profession With Purpose: Council AI systems</h3><p>Member experience first: cleaner records, clearer reports, practical AI with a human check. No confidential council, member or donor details are shown here.</p><div class="proof-line">Indian Waters Council · Scouting America</div></article>
+        <article class="card"><h3>Drone youth circle</h3><p>Certified drone pilot building toward youth drone learning and volunteer emergency support, personal community work, learning safely and in public.</p><div class="proof-line">Part 107 grounding · Youth first</div></article>
+      </div>
+    </div>
     <div class="block reveal" id="camps">
       <div class="stop-head">
         <div class="waypoint" aria-hidden="true">03</div>
@@ -1011,7 +1140,7 @@ footer.site{background:#0f1e31;color:#c9d4e4}
         </div>
       </div>
       <div class="panel fact-list reveal" aria-label="Quick facts">
-        <div class="fact"><small>Current role</small><div>Member Experience and AI Systems Coordinator · Indian Waters Council, Scouting America · from December 2026</div></div>
+        <div class="fact"><small>Profession With Purpose</small><div>Member Experience and AI Systems Coordinator · Indian Waters Council, Scouting America · from December 2026</div></div>
         <div class="fact"><small>Location</small><div>Columbia, SC for the new role · Charlotte, NC base · open to relocate in the US</div></div>
         <div class="fact"><small>Education</small><div>MS Business Analytics, Anderson University · Expected May 2027</div></div>
         <div class="fact"><small>Email</small><div><a class="email-line" href="mailto:abrarshariffmohammed@gmail.com"><span>abrarshariffmohammed</span><span class="email-domain">@gmail.com</span></a></div></div>
@@ -1052,7 +1181,7 @@ footer.site{background:#0f1e31;color:#c9d4e4}
         <article class="t-card">
           <div class="t-meta"><span class="t-date now">Dec 2026 · Beginning</span><span class="t-loc">Columbia, SC</span></div>
           <h3>Indian Waters Council, Scouting America</h3>
-          <h4>Member Experience and AI Systems Coordinator</h4>
+          <h4>Member Experience and AI Systems Coordinator · Profession With Purpose</h4>
           <p>Beginning in December 2026. Member experience, AI systems, membership and registration data, reporting, dashboards and better council workflows. No results claimed before they exist. The work starts now, and I will document it as it happens.</p>
         </article>
       </div>
@@ -1245,7 +1374,7 @@ footer.site{background:#0f1e31;color:#c9d4e4}
       <article class="card reveal exhibit-focal">
         <div class="card-top"><div class="medallion forest" aria-hidden="true">P8</div><span class="tag live">Newest build · Live</span></div>
         <h3>AB Jarvis</h3>
-        <p>My personal assistant, built in public. Morning lines, tasks, reminders, notes and a spoken morning brief, local first and privacy first.</p>
+        <p>Jarvis is the brain and system, built in public. Alina is the gentle voice companion who speaks with me. Morning lines, tasks, reminders and notes, local first and privacy first.</p>
         <span class="metric">Phase 1 · Live and open source</span>
         <a class="go" href="#/project/ab-jarvis">Open the project →</a>
       </article>
@@ -1513,10 +1642,11 @@ footer.site{background:#0f1e31;color:#c9d4e4}
     <div class="detail-head contours">
       <p class="eyebrow">Project · Build P8 · Newest trail build · Live</p>
       <h1 tabindex="-1">AB Jarvis, <em>built in public.</em></h1>
-      <p class="lede">A personal assistant I am building in public, local first and privacy first.</p>
+      <p class="lede">Jarvis is the brain and system. Alina is the gentle voice companion. Built in public, local first and privacy first.</p>
     </div>
     <div class="detail-grid">
       <div class="panel reveal">
+        <p>Naming, settled Dec 22, 2026: Jarvis stays the brain and system on the main PC and across devices. Alina is the gentle voice companion, the warm voice and presence I talk with. One system, two names with clear roles, so the brain stays strong and the voice stays human.</p>
         <p>Phase 1 is live: morning lines, tasks, reminders, notes, health reminders and content ideas in one calm place, with a spoken morning brief and typed or voice commands where the browser allows it. Home, commute and office modes shape what it shows, and privacy permissions decide what it may touch.</p>
         <p>What it does not do yet matters just as much. Calendar, email, files and smart home are not connected. Sync is built, with device sign in as the next step, so nothing here claims a connection that is not switched on.</p>
         <div class="link-row">
@@ -1525,6 +1655,7 @@ footer.site{background:#0f1e31;color:#c9d4e4}
         </div>
       </div>
       <div class="panel fact-list reveal">
+        <div class="fact"><small>Names</small><div>Jarvis: brain and system · Alina: gentle voice companion</div></div>
         <div class="fact"><small>Type</small><div>Personal assistant · Phase 1, local first</div></div>
         <div class="fact"><small>Working now</small><div>Morning lines · Tasks · Reminders · Notes · Health reminders · Content ideas · Spoken morning brief</div></div>
         <div class="fact"><small>Modes</small><div>Home · Commute · Office, with privacy permissions</div></div>
@@ -1718,7 +1849,7 @@ footer.site{background:#0f1e31;color:#c9d4e4}
       <svg class="flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 3.8-1.2 5.9-2.9 7.9C7.6 11.6 6 13.3 6 15.8A6 6 0 0 0 18 15.8c0-1.9-.9-3.4-2-4.9-.4 1-1.1 1.8-2 2.3.3-3.6-.5-7.7-2-11.2Z"/></svg>
       <span class="kicker">Contact · Campfire invitation</span>
       <h1 tabindex="-1" style="color:var(--paper2)">Bring me <em>a mission.</em></h1>
-      <p>A mission, a messy workflow, or an idea worth building. I am <strong>Abrar Shariff Mohammed</strong>, Member Experience and AI Systems Coordinator at Indian Waters Council, Scouting America, from December 2026. For Scouting, AI, data and community conversations, email or a call reaches me fastest.</p>
+      <p>A mission, a messy workflow, or an idea worth building. I am <strong>Abrar Shariff Mohammed</strong>. Scouting... Profession With Purpose. Member Experience and AI Systems Coordinator at Indian Waters Council, Scouting America, from December 2026. For Scouting, AI, data and community conversations, email or a call reaches me fastest.</p>
       <div class="contact-grid">
         <a class="contact-item" href="mailto:abrarshariffmohammed@gmail.com"><small>Email</small><strong class="email-line"><span>abrarshariffmohammed</span><span class="email-domain">@gmail.com</span></strong></a>
         <a class="contact-item" href="tel:+17043138377"><small>Call / Text</small><strong>+1 (704) 313-8377</strong></a>
@@ -1739,7 +1870,7 @@ footer.site{background:#0f1e31;color:#c9d4e4}
 <footer class="site">
   <div class="wrap">
     <div class="footer-row">
-      <div><strong>Abrar Shariff Mohammed</strong><br>The AI Scout · Member Experience and AI Systems Coordinator, Indian Waters Council</div>
+      <div><strong>Abrar Shariff Mohammed</strong><br>Scouting... Profession With Purpose · Member Experience and AI Systems Coordinator, Indian Waters Council</div>
       <div>© 2026 Abrar Shariff Mohammed</div>
     </div>
     <nav class="footer-nav" aria-label="Footer">
@@ -1823,6 +1954,28 @@ footer.site{background:#0f1e31;color:#c9d4e4}
     revealEls.forEach(function(el){ revealObserver.observe(el); });
   }
 
+
+  /* Dec 24: scroll progress and AI orchestrator steps */
+  var progress=document.createElement("div");progress.className="scroll-progress";progress.setAttribute("aria-hidden","true");document.body.appendChild(progress);
+  function paintProgress(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;progress.style.width=(max>0?(h.scrollTop/max*100):0)+"%";}
+  paintProgress();window.addEventListener("scroll",paintProgress,{passive:true});window.addEventListener("resize",paintProgress);
+  var orchData={
+    setup:{title:"Setup with purpose",text:"Choose the right model and tool for the task, keep private data private, and prefer local or free routes when they are good enough."},
+    creation:{title:"Creation with proof",text:"Draft, design and build from real facts. The output must show its work, not hide behind polished words."},
+    automation:{title:"Automation that serves",text:"Connect repeatable steps so people spend less time copying, chasing and fixing, and more time serving."},
+    launching:{title:"Launching carefully",text:"Test on a real device, check links and files, then share only when the result is ready for people."},
+    check:{title:"Human check, always",text:"A person verifies names, numbers, privacy and tone before anything important is sent or published."}
+  };
+  var orchProof=document.getElementById("orchProof"),orchTitle=document.getElementById("orchTitle"),orchText=document.getElementById("orchText");
+  Array.prototype.forEach.call(document.querySelectorAll(".orch-step"),function(btn){
+    btn.addEventListener("click",function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".orch-step"),function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+      var d=orchData[btn.getAttribute("data-orch")];if(!d||!orchProof)return;
+      orchProof.classList.add("swap");
+      window.setTimeout(function(){orchTitle.textContent=d.title;orchText.textContent=d.text;orchProof.classList.remove("swap");},reduced?0:160);
+    });
+  });
+
   show(routeFromHash());
   });
 
@@ -1884,6 +2037,116 @@ footer.site{background:#0f1e31;color:#c9d4e4}
       }, { threshold: 0.25 });
       workflowObserver.observe(workflowPanel);
     }
+  }
+
+
+  /* interactive signpost boards */
+  var directions = {
+    member: { kicker: "North · People first", title: "Member experience, felt first", text: "Every system I touch is judged by the family on the other side of it. Registration, renewal and reporting should feel simple, accurate and human.", line: "Indian Waters Council · From Dec 2026" },
+    data: { kicker: "East · Honest numbers", title: "Clean data, honest numbers", text: "Membership and registration records kept clean and trustworthy, so every report starts from the truth. SQL and Tableau turn that truth into dashboards leaders can act on.", line: "Tableau Certified · SQL · Excel" },
+    ai: { kicker: "South · Checked by a person", title: "Practical AI, checked by a person", text: "Prompt design, agentic workflows and evaluation, used only where they truly help. A human check is part of the design, never an afterthought.", line: "Prompt Engineering · AI Evaluation" },
+    language: { kicker: "West · Every time", title: "Plain language, every time", text: "Requirements, reports and hard ideas explained simply, in several languages. If a leader cannot repeat it back, the work is not finished yet.", line: "English · Hindi · Malayalam · Telugu" }
+  };
+  var boards = Array.prototype.slice.call(document.querySelectorAll("button.board[data-direction]"));
+  var signProof = document.getElementById("signProof");
+  function selectBoard(board, focusIt){
+    var item = directions[board.getAttribute("data-direction")];
+    if (!item || !signProof) return;
+    boards.forEach(function(b){ b.setAttribute("aria-pressed", b === board ? "true" : "false"); });
+    if (focusIt) board.focus();
+    function fill(){
+      document.getElementById("spKicker").textContent = item.kicker;
+      document.getElementById("spTitle").textContent = item.title;
+      document.getElementById("spText").textContent = item.text;
+      document.getElementById("spLine").textContent = item.line;
+      signProof.classList.remove("swap");
+    }
+    if (reduced){ fill(); }
+    else { signProof.classList.add("swap"); window.setTimeout(fill, 180); }
+  }
+  boards.forEach(function(board, idx){
+    board.addEventListener("click", function(){ selectBoard(board, false); });
+    board.addEventListener("keydown", function(e){
+      var next = null;
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") next = boards[(idx + 1) % boards.length];
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = boards[(idx - 1 + boards.length) % boards.length];
+      if (e.key === "Home") next = boards[0];
+      if (e.key === "End") next = boards[boards.length - 1];
+      if (next){ e.preventDefault(); selectBoard(next, true); }
+    });
+  });
+
+
+  /* professional effects: liquid light, gentle tilt, campfire embers. Free Canvas and CSS, no library needed. */
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!reduced && finePointer){
+    var signCard = document.querySelector(".signpost-card");
+    if (signCard){
+      signCard.addEventListener("pointermove", function(e){
+        var r = signCard.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        signCard.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        signCard.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        signCard.classList.add("tilting");
+        signCard.style.transform = "rotateX(" + ((0.5 - y) * 4.4).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 5.2).toFixed(2) + "deg)";
+      });
+      signCard.addEventListener("pointerleave", function(){
+        signCard.classList.remove("tilting");
+        signCard.style.transform = "";
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".proof-strip a, .tool-card"), function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
+      });
+    });
+  }
+  if (!reduced){
+    Array.prototype.forEach.call(document.querySelectorAll(".campfire"), function(panel){
+      var canvas = document.createElement("canvas");
+      canvas.className = "ember-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      panel.insertBefore(canvas, panel.firstChild);
+      var ctx = canvas.getContext("2d");
+      var parts = [], raf = null, visible = false, W = 0, H = 0;
+      function size(){
+        var r = panel.getBoundingClientRect();
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        W = r.width; H = r.height;
+        canvas.width = Math.max(1, Math.round(W * dpr));
+        canvas.height = Math.max(1, Math.round(H * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function seed(){
+        parts = [];
+        for (var i = 0; i < 26; i++){
+          parts.push({ x: Math.random() * W, y: Math.random() * H, r: 0.8 + Math.random() * 1.7, vy: 0.18 + Math.random() * 0.4, drift: Math.random() * 6.28, a: 0.25 + Math.random() * 0.5 });
+        }
+      }
+      function frame(){
+        if (!visible){ raf = null; return; }
+        ctx.clearRect(0, 0, W, H);
+        parts.forEach(function(pt){
+          pt.y -= pt.vy; pt.drift += 0.008; pt.x += Math.sin(pt.drift) * 0.25;
+          if (pt.y < -4){ pt.y = H + 4; pt.x = Math.random() * W; }
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.r, 0, 6.283);
+          ctx.fillStyle = "rgba(240,200,106," + pt.a.toFixed(2) + ")";
+          ctx.fill();
+        });
+        raf = window.requestAnimationFrame(frame);
+      }
+      size(); seed();
+      if ("ResizeObserver" in window){ new ResizeObserver(function(){ size(); seed(); }).observe(panel); }
+      if ("IntersectionObserver" in window){
+        new IntersectionObserver(function(entries){
+          visible = entries[0].isIntersecting;
+          if (visible && !raf) raf = window.requestAnimationFrame(frame);
+        }, { threshold: 0.05 }).observe(panel);
+      } else { visible = true; raf = window.requestAnimationFrame(frame); }
+    });
   }
 
   show(routeFromHash());
