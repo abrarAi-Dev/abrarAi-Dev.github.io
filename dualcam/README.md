@@ -20,7 +20,7 @@ A single file browser trial for DualCam. Open `index.html` over HTTPS on a recen
 
 ## Pricing note on the page
 
-Teaser only, with no checkout: free download, 7 day full free trial, then $10.99 one time lifetime unlock for DualCam premium, no subscription, no auto charge, coming with the App Store launch.
+Planned launch pricing only, with no checkout: free download, 7 day full free trial, then $10.99 one time lifetime unlock for DualCam premium, no subscription, no auto charge, coming with the App Store launch. The web trial is live now; the native app remains in prototype, with device testing next.
 
 ## Publishing note
 
