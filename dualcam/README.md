@@ -7,7 +7,7 @@ A single file browser trial for DualCam. Open `index.html` over HTTPS on a recen
 - Asks for camera and microphone permission with `getUserMedia`.
 - Live preview with front and rear camera flip.
 - Portrait, Landscape, or Both picker. Both is the default.
-- One take can produce a 720x1280 portrait video and a 1280x720 landscape video, with sound, using centered cover crop canvas streams.
+- One take can produce a 1080x1920 portrait video and a 1920x1080 landscape video, with sound, using centered cover crop canvas streams.
 - Photo button works while the preview is live and during recording, using the same crop logic.
 - Results appear under Your take with Save to Photos / Download buttons. On iPhone and iPad this uses the system share sheet when file sharing is available, so Save Video or Save Image can put files in Photos. Other browsers get a direct download.
 - Nothing is uploaded. Files stay on the device until saved or shared.
@@ -20,7 +20,7 @@ A single file browser trial for DualCam. Open `index.html` over HTTPS on a recen
 
 ## Pricing note on the page
 
-Teaser only, with no checkout: 7 day free trial, then $4.99 one time lifetime unlock, no subscription, coming with the App Store launch.
+Teaser only, with no checkout: free download, 7 day full free trial, then $10.99 one time lifetime unlock for DualCam premium, no subscription, no auto charge, coming with the App Store launch.
 
 ## Publishing note
 

@@ -178,8 +178,8 @@ footer{color:var(--muted);text-align:center;font-size:14px;margin-top:22px}
 
   <section class="card price" aria-labelledby="price-heading">
     <h2 id="price-heading">Simple pricing, coming with the App Store launch</h2>
-    <p class="amount">7 day free trial, then $4.99 once</p>
-    <p>One time lifetime unlock. No subscription. No monthly bill. This browser trial is free and has no checkout.</p>
+    <p class="amount">Free download. 7 day full free trial, then $10.99 once</p>
+    <p>One time lifetime unlock for DualCam premium. No subscription. No auto charge. This browser trial is free and has no checkout.</p>
   </section>
 
   <footer>DualCam browser trial. Best on a recent iPhone, iPad, Android phone, or desktop browser over HTTPS.</footer>
@@ -190,8 +190,8 @@ footer{color:var(--muted);text-align:center;font-size:14px;margin-top:22px}
 "use strict";
 (function () {
   var SIZES = {
-    portrait: { width: 720, height: 1280, label: "Portrait 9:16" },
-    landscape: { width: 1280, height: 720, label: "Landscape 16:9" }
+    portrait: { width: 1080, height: 1920, label: "Portrait 9:16" },
+    landscape: { width: 1920, height: 1080, label: "Landscape 16:9" }
   };
   var MIME_CANDIDATES = [
     "video/mp4;codecs=avc1.640028,mp4a.40.2",
@@ -465,6 +465,8 @@ footer{color:var(--muted);text-align:center;font-size:14px;margin-top:22px}
       var can = false;
       try { can = navigator.canShare({ files: [file] }); } catch (e) { can = false; }
       if (can) {
+        setStatus("Opening the share sheet. On iPhone or iPad, choose Save Video or Save Image to put it in Photos.", "ok");
+        toast("Opening share sheet.");
         navigator.share({ files: [file], title: filename }).then(function () {
           setStatus("Shared. On iPhone or iPad, choose Save Video or Save Image in the share sheet to put it in Photos.", "ok");
           toast("Saved or shared. Check Photos.");
