@@ -770,6 +770,157 @@ button.board[aria-pressed="true"] span{color:#f0c86a}
 .orchestrator h2{font-size:clamp(34px,5vw,54px)}
 @media(max-width:640px){.hero{padding:40px 0 30px}.hero h1{font-size:clamp(46px,13vw,64px)}.orch-ribbon .or-title{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.orch-ribbon{transition:none}.orch-ribbon:hover{transform:none}}
+
+/* ===== 3D TRAILHEAD REBUILD: scouting depth, professional finish ===== */
+body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
+.topbar{box-shadow:0 14px 34px rgba(0,0,0,.24)}
+.hero{position:relative;isolation:isolate;overflow:hidden;perspective:1400px;background:linear-gradient(180deg,#081b13 0%,#0d2b1f 48%,#173d2c 100%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:180px;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(8,27,19,.72))}
+#trail3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero>.wrap{position:relative;z-index:2}
+.hero-grid{transform-style:preserve-3d}
+.hero-grid>div:first-child{transform:translateZ(34px)}
+.hero h1{text-shadow:0 18px 42px rgba(0,0,0,.42)}
+.hero .lede,.hero-role,.honor-box,.orch-ribbon{text-shadow:0 8px 24px rgba(0,0,0,.34)}
+.honor-box,.orch-ribbon{backdrop-filter:blur(10px);background:rgba(8,27,19,.38);border:1px solid rgba(240,200,106,.34);border-radius:18px;box-shadow:0 24px 48px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.12)}
+.honor-box{padding:16px 18px}
+.signpost-card{transform:rotateY(-4deg) rotateX(1deg) translateZ(58px);transform-style:preserve-3d;box-shadow:34px 42px 80px rgba(0,0,0,.46),inset 0 1px 0 #fff}
+.signpost-card .board{transform:translateZ(34px);box-shadow:0 14px 26px rgba(77,49,24,.24)}
+.signpost-card .board:hover{transform:translateZ(52px) translateY(-2px)}
+.sign-proof{transform:translateZ(24px)}
+.proof-badge{transform:translateZ(20px);box-shadow:0 22px 42px rgba(0,0,0,.28)}
+.medallion{box-shadow:0 12px 24px rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.35)}
+.trail3d-tag{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:7px 11px;border:1px solid rgba(240,200,106,.55);border-radius:999px;color:#f3e3ba;background:rgba(8,27,19,.48);font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.trail3d-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#f0c86a;box-shadow:0 0 14px #f0c86a}
+.view{perspective:1200px}
+.card,.panel,.direction-card,.tool-card,.proof-strip a,.orch-step,.trail-stop,.t-card,.bcard,.ecard,.proof-cell,.way-tile{transform-style:preserve-3d;will-change:transform}
+.card,.panel,.direction-card,.bcard,.ecard{box-shadow:0 18px 38px rgba(30,70,52,.13),inset 0 1px 0 rgba(255,255,255,.72)}
+.tilt3d{transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+.tilt3d.is-tilting{transition:transform .08s ease-out,box-shadow .2s ease;box-shadow:0 30px 58px rgba(30,70,52,.22),inset 0 1px 0 rgba(255,255,255,.8)}
+.orchestrator,.campfire,.detail-head{transform:translateZ(12px);box-shadow:0 34px 72px rgba(8,27,19,.34)}
+.orch-step{box-shadow:0 16px 32px rgba(0,0,0,.24)}
+@media(max-width:900px){
+  .hero-grid>div:first-child{transform:none}
+  .signpost-card{transform:none}
+  .signpost-card .board{transform:none}
+}
+.hero .signpost-card{animation-name:signpost3dIn}
+@keyframes signpost3dIn{from{opacity:0;transform:rotateY(-14deg) rotateX(4deg) translateY(28px) translateZ(20px);filter:blur(3px)}to{opacity:1;transform:rotateY(-4deg) rotateX(1deg) translateZ(58px);filter:none}}
+@media(max-width:900px){.hero .signpost-card{animation-name:cinematicIn}}
+@media(prefers-reduced-motion:reduce){
+  #trail3d{opacity:.72}
+  .hero-grid>div:first-child,.signpost-card,.signpost-card .board,.sign-proof,.proof-badge,.orchestrator,.campfire,.detail-head{transform:none !important}
+  .tilt3d{transition:none}
+}
+
+
+/* ===== ALIVE CONTENT: tap, hover and scroll answer the words ===== */
+.hero{--alive:#f0c86a;--alive-rgb:240,200,106}
+.hero[data-active-direction="data"]{--alive:#8fd0c5;--alive-rgb:143,208,197}
+.hero[data-active-direction="ai"]{--alive:#f2a65a;--alive-rgb:242,166,90}
+.hero[data-active-direction="language"]{--alive:#f3e3ba;--alive-rgb:243,227,186}
+.hero h1 em,.trail3d-tag,.status-pill .dot{transition:color .45s ease,border-color .45s ease,background .45s ease,box-shadow .45s ease}
+.hero h1 em{color:var(--alive)}
+.trail3d-tag{border-color:rgba(var(--alive-rgb),.65)}
+.trail3d-tag::before{background:var(--alive);box-shadow:0 0 16px var(--alive)}
+.hero.is-answering .trail3d-tag{animation:alivePulse .7s var(--ease)}
+.hero.is-answering h1 em{animation:aliveWord .7s var(--ease)}
+@keyframes alivePulse{35%{transform:translateZ(46px) scale(1.045);box-shadow:0 0 0 6px rgba(var(--alive-rgb),.14)}}
+@keyframes aliveWord{35%{text-shadow:0 0 28px rgba(var(--alive-rgb),.75),0 18px 42px rgba(0,0,0,.42)}}
+.signpost-card{border-color:var(--alive);transition:transform .35s ease,box-shadow .35s ease,border-color .45s ease}
+.lantern-wrap::before{transition:background .45s ease,transform .45s ease}
+.hero.is-answering .lantern-wrap::before{transform:translateX(-50%) scale(1.45)}
+.lantern{transform-origin:50% 0;transition:color .45s ease}
+.hero.is-answering .lantern{animation:lanternSwing .9s var(--ease)}
+@keyframes lanternSwing{20%{transform:rotate(5deg)}45%{transform:rotate(-4deg)}70%{transform:rotate(2deg)}}
+.signpost-card .board{overflow:visible;transition:transform .3s var(--ease),filter .3s ease,box-shadow .3s ease}
+.signpost-card .board strong,.signpost-card .board span{transition:transform .3s var(--ease),letter-spacing .3s ease,color .3s ease}
+.signpost-card .board:hover,.signpost-card .board:focus-visible{transform:translateZ(64px) translateY(-3px) scale(1.018);filter:brightness(1.14)}
+.signpost-card .board.right:hover,.signpost-card .board.right:focus-visible{transform:translateZ(64px) translateX(7px) translateY(-3px) scale(1.018)}
+.signpost-card .board.left:hover,.signpost-card .board.left:focus-visible{transform:translateZ(64px) translateX(-7px) translateY(-3px) scale(1.018)}
+.signpost-card .board:hover strong,.signpost-card .board:focus-visible strong{transform:translateZ(22px);letter-spacing:.025em}
+.signpost-card .board:active{transform:translateZ(38px) scale(.985);filter:brightness(1.22)}
+.signpost-card .board[aria-pressed="true"]{box-shadow:0 20px 36px rgba(0,0,0,.34),0 0 0 2px rgba(var(--alive-rgb),.55),0 0 28px rgba(var(--alive-rgb),.28)}
+.signpost-card .board[aria-pressed="true"].right{transform:translateZ(58px) translateX(9px)}
+.signpost-card .board[aria-pressed="true"].left{transform:translateZ(58px) translateX(-9px)}
+.sign-proof{transform-origin:50% 0;transition:opacity .2s ease,transform .38s var(--ease),border-color .45s ease,box-shadow .45s ease;border-left-color:var(--alive)}
+.sign-proof.swap{opacity:0;transform:translateZ(24px) rotateX(-72deg) translateY(10px)}
+.sign-proof.is-fresh{animation:proofLand .65s var(--ease);box-shadow:0 18px 38px rgba(var(--alive-rgb),.24)}
+@keyframes proofLand{0%{transform:translateZ(24px) rotateX(38deg)}55%{transform:translateZ(42px) rotateX(-5deg)}100%{transform:translateZ(24px) rotateX(0)}}
+.sign-proof h3,.sign-proof .sp-kicker{transition:color .35s ease}
+.direction-card{transition:transform .35s var(--ease),border-color .35s ease,box-shadow .35s ease,opacity .35s ease}
+.direction-card.is-matched{border-color:#b9822e;box-shadow:0 30px 60px rgba(185,130,46,.28),inset 0 1px 0 #fff;transform:perspective(900px) rotateX(2deg) translateY(-6px) translateZ(18px)}
+.direction-card.is-matched .medallion{animation:medallionTurn .8s var(--ease)}
+@keyframes medallionTurn{45%{transform:rotateY(180deg) scale(1.08)}100%{transform:rotateY(360deg)}}
+/* content depth inside every card */
+.card,.panel,.tool-card,.proof-strip a,.t-card,.bcard,.ecard,.proof-cell,.way-tile,.trail-stop,.orch-step{position:relative}
+.card>* ,.panel>* ,.tool-card>* ,.proof-strip a>* ,.t-card>* ,.bcard>* ,.ecard>* ,.way-tile>*{transition:transform .32s var(--ease),color .25s ease}
+@media(hover:hover) and (pointer:fine){
+ .card:hover>*:nth-child(1),.panel:hover>*:nth-child(1),.tool-card:hover>*:nth-child(1),.t-card:hover>*:nth-child(1),.bcard:hover>*:nth-child(1),.ecard:hover>*:nth-child(1),.way-tile:hover>*:nth-child(1){transform:translateZ(34px)}
+ .card:hover>*:nth-child(2),.panel:hover>*:nth-child(2),.tool-card:hover>*:nth-child(2),.t-card:hover>*:nth-child(2),.bcard:hover>*:nth-child(2),.ecard:hover>*:nth-child(2),.way-tile:hover>*:nth-child(2){transform:translateZ(24px)}
+ .card:hover>*:nth-child(n+3),.panel:hover>*:nth-child(n+3),.tool-card:hover>*:nth-child(n+3),.t-card:hover>*:nth-child(n+3),.bcard:hover>*:nth-child(n+3),.ecard:hover>*:nth-child(n+3),.way-tile:hover>*:nth-child(n+3){transform:translateZ(14px)}
+ .card::after,.panel::after,.tool-card::after,.proof-strip a::after,.t-card::after,.bcard::after,.ecard::after,.way-tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(217,164,65,.16),transparent 64%)}
+ .card:hover::after,.panel:hover::after,.tool-card:hover::after,.proof-strip a:hover::after,.t-card:hover::after,.bcard:hover::after,.ecard:hover::after,.way-tile:hover::after{opacity:1}
+ .card:hover .medallion,.proof-badge:hover .medallion{transform:translateZ(38px) rotateY(-12deg) scale(1.05)}
+}
+.medallion{transition:transform .35s var(--ease),box-shadow .35s ease}
+.card:active,.panel:active,.tool-card:active,.proof-strip a:active,.t-card:active,.bcard:active,.ecard:active,.way-tile:active,.btn:active{transform:perspective(900px) translateY(1px) translateZ(2px) scale(.992)}
+.alive-ripple{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle,rgba(240,200,106,.85),rgba(240,200,106,.18) 55%,transparent 72%);animation:aliveRipple .75s ease-out forwards}
+@keyframes aliveRipple{to{transform:scale(16);opacity:0}}
+/* orchestrator: steps light the ribbon and flip the proof */
+.orch-ribbon .or-steps span{transition:transform .3s var(--ease),background .3s ease,color .3s ease,border-color .3s ease}
+.orch-ribbon .or-steps span.is-live{background:#f0c86a;color:#102a20;border-color:#f0c86a;transform:translateY(-3px) scale(1.06);box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.orchestrator{--orch-p:20%}
+.orchestrator::after{content:"";position:absolute;left:clamp(26px,4vw,42px);right:clamp(26px,4vw,42px);bottom:18px;height:3px;border-radius:99px;background:linear-gradient(90deg,#f0c86a var(--orch-p),rgba(251,247,234,.16) var(--orch-p));transition:background .5s ease;pointer-events:none}
+.orch-step{overflow:hidden;transition:transform .32s var(--ease),background .3s ease,border-color .3s ease,box-shadow .3s ease}
+.orch-step small,.orch-step strong{transition:transform .32s var(--ease)}
+.orch-step:hover,.orch-step:focus-visible{transform:perspective(800px) rotateX(4deg) translateY(-5px) translateZ(16px);border-color:#f0c86a}
+.orch-step:hover strong,.orch-step:focus-visible strong{transform:translateZ(24px)}
+.orch-step[aria-pressed="true"]{transform:perspective(800px) rotateX(3deg) translateY(-7px) translateZ(22px);box-shadow:0 24px 44px rgba(0,0,0,.34),0 0 26px rgba(240,200,106,.24)}
+.orch-step:active{transform:translateY(-1px) scale(.985)}
+.orch-proof{transform-origin:50% 0;transition:opacity .2s ease,transform .38s var(--ease)}
+.orch-proof.swap{opacity:0;transform:rotateX(-58deg) translateY(10px)}
+.orch-proof.is-fresh{animation:orchLand .6s var(--ease)}
+@keyframes orchLand{0%{transform:rotateX(30deg)}55%{transform:rotateX(-4deg) translateZ(14px)}100%{transform:rotateX(0)}}
+/* scroll: stops know where you are, sections arrive in depth */
+.trail-stop{transition:transform .3s var(--ease),background .3s ease}
+.trail-stop .dot,.trail-stop .arrow{transition:transform .32s var(--ease),background .3s ease,color .3s ease}
+.trail-stop:hover,.trail-stop:focus-visible{transform:translateX(6px)}
+.trail-stop:hover .dot,.trail-stop:focus-visible .dot{transform:rotateY(180deg) scale(1.08)}
+.trail-stop:hover .arrow,.trail-stop:focus-visible .arrow{transform:translateX(7px)}
+.trail-stop.is-current{background:linear-gradient(90deg,rgba(217,164,65,.16),transparent 72%);transform:translateX(8px)}
+.trail-stop.is-current .dot{background:#1d4632;color:#f0c86a;transform:scale(1.12);box-shadow:0 14px 28px rgba(29,70,50,.3)}
+.trail-stop.is-current strong{color:#1d4632}
+.block.is-arrived .stop-head h2{animation:aliveWord .75s var(--ease)}
+.js .reveal{transform:perspective(1100px) rotateX(3.5deg) translateY(26px) translateZ(-28px);transform-origin:50% 100%}
+.js .reveal.in{transform:perspective(1100px) rotateX(0) translateY(0) translateZ(0)}
+.reveal.in .card,.reveal.in .proof-badge,.reveal.in .trail-stop{animation:rise3d .72s var(--ease) backwards}
+.reveal.in .card:nth-child(2),.reveal.in .proof-badge:nth-child(2),.reveal.in .trail-stop:nth-child(2){animation-delay:.07s}
+.reveal.in .card:nth-child(3),.reveal.in .proof-badge:nth-child(3),.reveal.in .trail-stop:nth-child(3){animation-delay:.14s}
+.reveal.in .card:nth-child(4),.reveal.in .proof-badge:nth-child(4),.reveal.in .trail-stop:nth-child(4){animation-delay:.21s}
+.reveal.in .card:nth-child(5),.reveal.in .trail-stop:nth-child(5){animation-delay:.28s}
+@keyframes rise3d{from{opacity:.25;transform:perspective(900px) rotateX(7deg) translateY(24px) translateZ(-24px)}to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0) translateZ(0)}}
+.badge-row.in .medallion{animation:medallionTurn .85s var(--ease) backwards}
+.badge-row.in .proof-badge:nth-child(2) .medallion{animation-delay:.08s}
+.badge-row.in .proof-badge:nth-child(3) .medallion{animation-delay:.16s}
+.badge-row.in .proof-badge:nth-child(4) .medallion{animation-delay:.24s}
+.proof-cell b{transition:transform .35s var(--ease),text-shadow .35s ease}
+.proof-cell:hover b,.proof-cell:focus-within b{transform:translateZ(34px) scale(1.05);text-shadow:0 14px 30px rgba(0,0,0,.4)}
+@media(max-width:900px){
+ .signpost-card .board:hover,.signpost-card .board[aria-pressed="true"]{transform:translateY(-2px) scale(1.012)}
+ .sign-proof.swap{transform:rotateX(-46deg) translateY(8px)}
+ .direction-card.is-matched{transform:translateY(-4px)}
+ .js .reveal{transform:translateY(18px)}
+ .js .reveal.in{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero.is-answering .trail3d-tag,.hero.is-answering h1 em,.hero.is-answering .lantern,.sign-proof.is-fresh,.orch-proof.is-fresh,.direction-card.is-matched .medallion,.reveal.in .card,.reveal.in .proof-badge,.reveal.in .trail-stop,.badge-row.in .medallion,.block.is-arrived .stop-head h2{animation:none}
+ .signpost-card .board:hover,.signpost-card .board[aria-pressed="true"],.orch-step:hover,.orch-step[aria-pressed="true"],.trail-stop:hover,.trail-stop.is-current,.direction-card.is-matched{transform:none}
+ .sign-proof.swap,.orch-proof.swap{opacity:1;transform:none}
+ .alive-ripple{display:none}
+ .js .reveal,.js .reveal.in{transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -792,10 +943,12 @@ button.board[aria-pressed="true"] span{color:#f0c86a}
 <main id="main" tabindex="-1">
 <!-- ================= HOME ================= -->
 <section class="view" data-route="home" data-title="Home">
-  <div class="hero contours">
+  <div class="hero contours" data-active-direction="member">
+    <canvas id="trail3d" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-grid">
         <div>
+          <p class="trail3d-tag" id="trailTag">North · People first · Tap a sign</p>
           <p class="status-pill"><span class="dot" aria-hidden="true"></span><span>Abrar Shariff Mohammed · The AI Scout, Columbia SC</span></p>
           <h1 tabindex="-1">Service first. <em>Systems that serve.</em></h1>
           <p class="lede"><strong>Service taught me people. Data taught me patterns. AI helps me connect both.</strong> Member experience, clean data and practical AI, checked by a person before it reaches a family.</p>
@@ -948,25 +1101,25 @@ button.board[aria-pressed="true"] span{color:#f0c86a}
       </div>
       <p class="sec-intro">How I work, whichever way the trail turns. People first, then the system behind them.</p>
       <div class="grid2">
-        <article class="card direction-card">
+        <article class="card direction-card" data-match-direction="member">
           <div class="card-top"><div class="medallion forest" aria-hidden="true"><span class="compass-pt">N</span></div><span class="tag">People</span></div>
           <h3>Member experience, felt first</h3>
           <p>Every system I touch is judged by the family on the other side of it. Registration, renewal and reporting should feel simple, accurate and human, even when the work behind them is not.</p>
           <div class="proof-line">Indian Waters Council · From Dec 2026</div>
         </article>
-        <article class="card direction-card">
+        <article class="card direction-card" data-match-direction="data">
           <div class="card-top"><div class="medallion navy" aria-hidden="true"><span class="compass-pt">E</span></div><span class="tag">Truth</span></div>
           <h3>Clean data, honest numbers</h3>
           <p>Membership and registration records kept clean and trustworthy, so every report starts from the truth. SQL and Tableau turn that truth into dashboards leaders can act on.</p>
           <div class="proof-line">Tableau Certified · SQL · Excel</div>
         </article>
-        <article class="card direction-card">
+        <article class="card direction-card" data-match-direction="ai">
           <div class="card-top"><div class="medallion" aria-hidden="true"><span class="compass-pt">S</span></div><span class="tag">Tools</span></div>
           <h3>Practical AI, checked by a person</h3>
           <p>Prompt design, agentic workflows and evaluation, used only where they truly help. A human check is part of the design, never an afterthought, before anyone relies on the result.</p>
           <div class="proof-line">Prompt Engineering · AI Evaluation</div>
         </article>
-        <article class="card direction-card">
+        <article class="card direction-card" data-match-direction="language">
           <div class="card-top"><div class="medallion" aria-hidden="true"><span class="compass-pt">W</span></div><span class="tag">Voice</span></div>
           <h3>Plain language, every time</h3>
           <p>Requirements, reports and hard ideas explained simply, in several languages. If a leader cannot repeat it back, the work is not finished yet.</p>
@@ -2023,6 +2176,147 @@ button.board[aria-pressed="true"] span{color:#f0c86a}
     });
   });
 
+
+  /* ===== 3D TRAILHEAD REBUILD: free Canvas scene, no library, no tracking ===== */
+  (function(){
+    var hero=document.querySelector(".hero"), canvas=document.getElementById("trail3d");
+    if(!hero||!canvas||!canvas.getContext) return;
+    var ctx=canvas.getContext("2d"), W=0,H=0,dpr=1,raf=null,visible=true,t=0;
+    var px=0,py=0,tx=0,ty=0,camera=0,heading=0,headingTarget=0,accent=[240,200,106],accentTarget=[240,200,106],burst=0,vanishShift=0,vanishTarget=0;
+    var stars=[],flies=[],trees=[];
+    function rand(seed){var x=Math.sin(seed*127.1)*43758.5453;return x-Math.floor(x)}
+    for(var i=0;i<110;i++) stars.push({x:rand(i+1),y:rand(i+40)*.58,r:.5+rand(i+80)*1.5,p:rand(i+120)*6.28});
+    for(var j=0;j<34;j++) flies.push({x:rand(j+200),y:.35+rand(j+240)*.58,r:1+rand(j+280)*2,p:rand(j+320)*6.28});
+    for(var k=0;k<42;k++) trees.push({side:k%2?1:-1,z:rand(k+400),off:.16+rand(k+440)*.42,s:.75+rand(k+480)*.65});
+    function size(){
+      var r=hero.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,1.5);
+      W=Math.max(1,r.width); H=Math.max(1,r.height);
+      canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0); draw();
+    }
+    function pine(x,y,h,color){
+      ctx.fillStyle=color;
+      ctx.fillRect(x-h*.025,y-h*.18,h*.05,h*.18);
+      for(var n=0;n<4;n++){
+        var w=h*(.42-n*.075), yy=y-h*.14-n*h*.2;
+        ctx.beginPath();ctx.moveTo(x-w/2,yy);ctx.lineTo(x,yy-h*.34);ctx.lineTo(x+w/2,yy);ctx.closePath();ctx.fill();
+      }
+    }
+    function ridge(base,amp,color,shift,seed){
+      ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(-40,H);
+      for(var x=-40;x<=W+40;x+=Math.max(28,W/28)){
+        var y=base-Math.abs(Math.sin((x+shift)*.006+seed))*amp-Math.sin((x-shift)*.013+seed*2)*amp*.28;
+        ctx.lineTo(x,y);
+      }
+      ctx.lineTo(W+40,H);ctx.closePath();ctx.fill();
+    }
+    function draw(){
+      if(!W||!H)return;
+      px+=(tx-px)*.045; py+=(ty-py)*.045; heading+=(headingTarget-heading)*.055; vanishShift+=(vanishTarget-vanishShift)*.055; burst*=.965; for(var ai=0;ai<3;ai++) accent[ai]+=(accentTarget[ai]-accent[ai])*.06; var ac=Math.round(accent[0])+","+Math.round(accent[1])+","+Math.round(accent[2]);
+      var horizon=H*.62+py*10, vanishX=W*.52+px*34+vanishShift*W*.07;
+      var sky=ctx.createLinearGradient(0,0,0,H);
+      sky.addColorStop(0,"#06170f");sky.addColorStop(.48,"#0d2b1f");sky.addColorStop(1,"#173d2c");
+      ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+      stars.forEach(function(st){
+        var a=.28+.55*Math.abs(Math.sin(t*.0007+st.p));
+        ctx.fillStyle="rgba(251,247,234,"+a.toFixed(2)+")";
+        ctx.beginPath();ctx.arc(st.x*W+px*8,st.y*H+py*5,st.r,0,6.283);ctx.fill();
+      });
+      var moonX=W*.84+px*18,moonY=H*.16+py*10;
+      var glow=ctx.createRadialGradient(moonX,moonY,4,moonX,moonY,120);
+      glow.addColorStop(0,"rgba("+ac+","+(.5+burst*.35).toFixed(2)+")");glow.addColorStop(1,"rgba(240,200,106,0)");
+      ctx.fillStyle=glow;ctx.fillRect(moonX-130,moonY-130,260,260);
+      ctx.fillStyle="#f3e3ba";ctx.beginPath();ctx.arc(moonX,moonY,24,0,6.283);ctx.fill();
+      ctx.fillStyle="#0d2b1f";ctx.beginPath();ctx.arc(moonX+10,moonY-6,21,0,6.283);ctx.fill();
+      ridge(horizon+16,H*.2,"rgba(18,49,36,.78)",px*22,1.7);
+      ridge(horizon+42,H*.15,"rgba(13,38,27,.9)",px*38,4.1);
+      var ground=ctx.createLinearGradient(0,horizon,0,H);
+      ground.addColorStop(0,"#143626");ground.addColorStop(1,"#071a11");
+      ctx.fillStyle=ground;ctx.fillRect(0,horizon,W,H-horizon);
+      /* perspective trail */
+      ctx.beginPath();
+      ctx.moveTo(vanishX-14,horizon);ctx.lineTo(vanishX+14,horizon);
+      ctx.lineTo(W*.72,H+20);ctx.lineTo(W*.2,H+20);ctx.closePath();
+      var trail=ctx.createLinearGradient(0,horizon,0,H);
+      trail.addColorStop(0,"rgba("+ac+",.22)");trail.addColorStop(1,"rgba("+ac+",.52)");
+      ctx.fillStyle=trail;ctx.fill();
+      ctx.strokeStyle="rgba("+ac+",.34)";ctx.lineWidth=1;
+      for(var n=0;n<13;n++){
+        var z=((n/13)+(camera*.025))%1, y=horizon+Math.pow(z,2.25)*(H-horizon+30);
+        var half=14+Math.pow(z,1.7)*W*.26;
+        ctx.beginPath();ctx.moveTo(vanishX-half,y);ctx.quadraticCurveTo(vanishX,y+8*z,vanishX+half,y);ctx.stroke();
+      }
+      /* depth-sorted pines moving past the camera */
+      trees.map(function(tr){
+        var z=(tr.z+camera*.018)%1; return {tr:tr,z:z};
+      }).sort(function(a,b){return a.z-b.z}).forEach(function(item){
+        var z=item.z,tr=item.tr,p=Math.pow(z,2.1);
+        var x=vanishX+tr.side*(W*.08+p*W*tr.off)+px*(8+p*34);
+        var y=horizon+p*(H-horizon)*1.02;
+        var h=(22+p*Math.min(250,H*.42))*tr.s;
+        pine(x,y,h,z<.45?"rgba(18,61,42,.82)":"rgba(5,24,16,.96)");
+      });
+      /* compass rose */
+      var cx=W*.075+px*12,cy=H*.2+py*8,cr=Math.min(54,W*.055);
+      ctx.save();ctx.translate(cx,cy);ctx.rotate(heading+t*.000035+px*.12);
+      ctx.strokeStyle="rgba("+ac+",.55)";ctx.lineWidth=1;
+      ctx.beginPath();ctx.arc(0,0,cr,0,6.283);ctx.stroke();
+      ctx.beginPath();ctx.arc(0,0,cr*.68,0,6.283);ctx.stroke();
+      for(var a=0;a<8;a++){
+        var ang=a*Math.PI/4,len=a%2?cr*.62:cr;
+        ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(ang)*len,Math.sin(ang)*len);ctx.stroke();
+      }
+      ctx.fillStyle="rgba("+ac+",.9)";
+      ctx.beginPath();ctx.moveTo(0,-cr);ctx.lineTo(7,0);ctx.lineTo(-7,0);ctx.closePath();ctx.fill();
+      ctx.restore();
+      flies.forEach(function(f){
+        var x=f.x*W+Math.sin(t*.0008+f.p)*18+px*16;
+        var y=f.y*H+Math.cos(t*.001+f.p)*10+py*8;
+        ctx.fillStyle="rgba("+ac+","+(.62+burst*.38).toFixed(2)+")";
+        ctx.beginPath();ctx.arc(x,y,f.r*(1+burst*1.6),0,6.283);ctx.fill();
+      });
+    }
+    function frame(now){
+      t=now||0; camera=(window.scrollY||0)/900+t*.000012;
+      draw();
+      if(visible&&!reduced) raf=window.requestAnimationFrame(frame); else raf=null;
+    }
+    if(window.matchMedia("(hover:hover) and (pointer:fine)").matches&&!reduced){
+      hero.addEventListener("pointermove",function(e){
+        var r=hero.getBoundingClientRect();
+        tx=((e.clientX-r.left)/r.width-.5)*2;
+        ty=((e.clientY-r.top)/r.height-.5)*2;
+      });
+      hero.addEventListener("pointerleave",function(){tx=0;ty=0});
+    }
+    if("ResizeObserver" in window) new ResizeObserver(size).observe(hero); else window.addEventListener("resize",size);
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(entries){
+        visible=entries[0].isIntersecting;
+        if(visible&&!raf&&!reduced) raf=window.requestAnimationFrame(frame);
+      },{threshold:.03}).observe(hero);
+    }
+    window.__trailScene={setDirection:function(angle,rgb,shift){headingTarget=angle;accentTarget=rgb;vanishTarget=shift;burst=1;if(reduced)draw();}};
+    size();
+    if(reduced) draw(); else raf=window.requestAnimationFrame(frame);
+  })();
+
+  /* Gentle 3D tilt for content cards. Fine pointer only. */
+  if(!reduced&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+    Array.prototype.forEach.call(document.querySelectorAll(".card,.panel,.direction-card,.tool-card,.proof-strip a,.orch-step,.trail-stop,.t-card,.bcard,.ecard,.proof-cell,.way-tile"),function(card){
+      card.classList.add("tilt3d");
+      card.addEventListener("pointermove",function(e){
+        var r=card.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+        card.classList.add("is-tilting");
+        card.style.transform="perspective(900px) rotateX("+((.5-y)*5).toFixed(2)+"deg) rotateY("+((x-.5)*6).toFixed(2)+"deg) translateY(-3px) translateZ(8px)";
+      });
+      card.addEventListener("pointerleave",function(){
+        card.classList.remove("is-tilting");card.style.transform="";
+      });
+    });
+  }
+
   show(routeFromHash());
   });
 
@@ -2135,7 +2429,7 @@ button.board[aria-pressed="true"] span{color:#f0c86a}
         signCard.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
         signCard.style.setProperty("--my", (y * 100).toFixed(1) + "%");
         signCard.classList.add("tilting");
-        signCard.style.transform = "rotateX(" + ((0.5 - y) * 4.4).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 5.2).toFixed(2) + "deg)";
+        signCard.style.transform = "rotateX(" + ((0.5 - y) * 4.4).toFixed(2) + "deg) rotateY(" + (-4 + (x - 0.5) * 5.2).toFixed(2) + "deg) translateZ(58px)";
       });
       signCard.addEventListener("pointerleave", function(){
         signCard.classList.remove("tilting");
@@ -2197,6 +2491,126 @@ button.board[aria-pressed="true"] span{color:#f0c86a}
   }
 
   show(routeFromHash());
+})();
+</script>
+
+<script>
+/* Alive content layer: every reaction is tied to the words being touched. */
+(function(){
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hero=document.querySelector(".hero"), tag=document.getElementById("trailTag");
+  var moods={
+    member:{angle:0,rgb:[240,200,106],shift:0,label:"North · People first · Tap a sign"},
+    data:{angle:Math.PI/2,rgb:[143,208,197],shift:1,label:"East · Honest numbers · Clean data"},
+    ai:{angle:Math.PI,rgb:[242,166,90],shift:.35,label:"South · Checked by a person · Practical AI"},
+    language:{angle:-Math.PI/2,rgb:[243,227,186],shift:-1,label:"West · Every time · Plain language"}
+  };
+  var proof=document.getElementById("signProof");
+  function answerDirection(key,announce){
+    var m=moods[key]; if(!m||!hero) return;
+    hero.setAttribute("data-active-direction",key);
+    if(tag) tag.textContent=m.label;
+    if(window.__trailScene) window.__trailScene.setDirection(m.angle,m.rgb,m.shift);
+    document.querySelectorAll("[data-match-direction]").forEach(function(card){
+      card.classList.toggle("is-matched",card.getAttribute("data-match-direction")===key);
+    });
+    if(announce&&!reduced){
+      hero.classList.remove("is-answering"); void hero.offsetWidth; hero.classList.add("is-answering");
+      if(proof){proof.classList.remove("is-fresh"); void proof.offsetWidth; window.setTimeout(function(){proof.classList.add("is-fresh");},190);}
+      window.setTimeout(function(){hero.classList.remove("is-answering");},950);
+    }
+  }
+  document.querySelectorAll("button.board[data-direction]").forEach(function(board){
+    var key=board.getAttribute("data-direction");
+    board.addEventListener("click",function(){answerDirection(key,true);});
+    board.addEventListener("keydown",function(){window.setTimeout(function(){
+      var active=document.querySelector("button.board[aria-pressed='true']");
+      if(active) answerDirection(active.getAttribute("data-direction"),true);
+    },0);});
+    if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+      board.addEventListener("pointerenter",function(){answerDirection(key,false);});
+      board.addEventListener("focus",function(){answerDirection(key,false);});
+      board.addEventListener("pointerleave",function(){
+        var active=document.querySelector("button.board[aria-pressed='true']");
+        if(active) answerDirection(active.getAttribute("data-direction"),false);
+      });
+    }
+  });
+  answerDirection("member",false);
+
+  /* Orchestrator steps light the hero ribbon and fill the trail line */
+  var orch=document.getElementById("orchestrator");
+  var ribbonSteps=document.querySelectorAll(".orch-ribbon .or-steps span");
+  var orchProof=document.getElementById("orchProof");
+  function answerOrch(btn){
+    var steps=Array.prototype.slice.call(document.querySelectorAll(".orch-step"));
+    var idx=steps.indexOf(btn); if(idx<0) return;
+    ribbonSteps.forEach(function(s,i){s.classList.toggle("is-live",i===idx);});
+    if(orch) orch.style.setProperty("--orch-p",((idx+1)/steps.length*100)+"%");
+    if(orchProof&&!reduced){orchProof.classList.remove("is-fresh"); void orchProof.offsetWidth; window.setTimeout(function(){orchProof.classList.add("is-fresh");},175);}
+  }
+  document.querySelectorAll(".orch-step").forEach(function(btn){
+    btn.addEventListener("click",function(){answerOrch(btn);});
+    if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+      btn.addEventListener("pointerenter",function(){answerOrch(btn);});
+      btn.addEventListener("pointerleave",function(){
+        var active=document.querySelector(".orch-step[aria-pressed='true']"); if(active) answerOrch(active);
+      });
+    }
+  });
+  var firstOrch=document.querySelector(".orch-step[aria-pressed='true']"); if(firstOrch) answerOrch(firstOrch);
+
+  /* Spotlight follows the hand across content cards; tap sends a lantern ripple */
+  if(!reduced&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+    document.querySelectorAll(".card,.panel,.tool-card,.proof-strip a,.t-card,.bcard,.ecard,.way-tile").forEach(function(card){
+      card.addEventListener("pointermove",function(e){
+        var r=card.getBoundingClientRect();
+        card.style.setProperty("--mx",(((e.clientX-r.left)/r.width)*100).toFixed(1)+"%");
+        card.style.setProperty("--my",(((e.clientY-r.top)/r.height)*100).toFixed(1)+"%");
+      });
+    });
+  }
+  if(!reduced){
+    document.addEventListener("pointerdown",function(e){
+      var host=e.target.closest("button.board,.orch-step,.trail-stop,.card,.proof-strip a,.way-tile,.btn");
+      if(!host) return;
+      var r=host.getBoundingClientRect(), rip=document.createElement("span");
+      rip.className="alive-ripple"; rip.setAttribute("aria-hidden","true");
+      rip.style.left=(e.clientX-r.left)+"px"; rip.style.top=(e.clientY-r.top)+"px";
+      if(getComputedStyle(host).position==="static") host.style.position="relative";
+      host.appendChild(rip); window.setTimeout(function(){rip.remove();},800);
+    },{passive:true});
+  }
+
+  /* Scroll position lights the matching trail stop */
+  var stops={};
+  document.querySelectorAll(".trail-stop[data-scroll]").forEach(function(b){stops[b.getAttribute("data-scroll")]=b;});
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        Object.keys(stops).forEach(function(k){stops[k].classList.toggle("is-current",k===en.target.id);});
+        en.target.classList.remove("is-arrived"); void en.target.offsetWidth; en.target.classList.add("is-arrived");
+      });
+    },{rootMargin:"-38% 0px -52% 0px"});
+    Object.keys(stops).forEach(function(id){var el=document.getElementById(id); if(el) io.observe(el);});
+  }
+
+  /* Honest numbers count up once when they arrive, landing on the true value */
+  var nums=document.querySelectorAll(".proof-cell b:not(.word)");
+  function countUp(el){
+    var end=parseInt(el.textContent,10); if(isNaN(end)||reduced) return;
+    var start=null;
+    function step(now){ if(!start)start=now; var p=Math.min(1,(now-start)/1100);
+      el.textContent=Math.round(end*(1-Math.pow(1-p,3)));
+      if(p<1) requestAnimationFrame(step); else el.textContent=end; }
+    requestAnimationFrame(step);
+  }
+  if("IntersectionObserver" in window&&!reduced){
+    var nio=new IntersectionObserver(function(entries){entries.forEach(function(en){
+      if(en.isIntersecting){countUp(en.target); nio.unobserve(en.target);} });},{threshold:.45});
+    nums.forEach(function(n){nio.observe(n);});
+  }
 })();
 </script>
 </body>
