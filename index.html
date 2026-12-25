@@ -1716,6 +1716,112 @@ body{transition:background-color .45s ease,color .45s ease}
   .expedition.cs-dashboard-seen .exp-track i{animation:none !important}
   .pillnav a.cs-letter-roll .cs-letter,.proof-strip a.cs-lift-on{transform:none}
 }
+
+/* ===== Tactile layers: glassy navbar, grain, prism, god rays, brush =====
+   Additive only. Decorative layers sit behind text, never intercept touch,
+   and rest still under reduced motion. Existing effects stay in place. */
+.topbar{
+  background:
+    radial-gradient(520px 110px at var(--ab-glass-x,72%) -30%,rgba(255,255,255,.20),transparent 68%),
+    linear-gradient(180deg,rgba(27,70,50,.96),rgba(13,38,27,.94));
+  -webkit-backdrop-filter:blur(18px) saturate(1.55);
+  backdrop-filter:blur(18px) saturate(1.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(240,200,106,.28),0 16px 38px rgba(8,27,19,.34);
+}
+.topbar .pillnav{
+  background:
+    radial-gradient(300px 70px at var(--ab-glass-x,72%) 0%,rgba(255,255,255,.16),transparent 72%),
+    linear-gradient(180deg,rgba(251,247,234,.13),rgba(251,247,234,.045));
+  border-color:rgba(240,200,106,.46);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -10px 22px rgba(8,27,19,.20),0 12px 30px rgba(8,27,19,.30);
+}
+.topbar .pillnav a{
+  text-shadow:0 1px 10px rgba(0,0,0,.28);
+  transition:color .25s ease,background .25s ease,box-shadow .25s ease,transform .25s ease;
+}
+.topbar .pillnav a:hover,.topbar .pillnav a:focus-visible,.topbar .pillnav a:active,
+.topbar .pillnav a.ab-glass-lit{
+  background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(240,200,106,.16));
+  color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -8px 16px rgba(217,164,65,.16),0 8px 20px rgba(8,27,19,.26);
+}
+.topbar .pillnav a.active{
+  background:linear-gradient(180deg,#f0c86a,#d9a441);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(124,84,16,.22),0 10px 24px rgba(8,27,19,.30);
+}
+.ab-tactile{position:absolute;pointer-events:none;}
+.hero .ab-grain{
+  inset:0;z-index:1;opacity:.16;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-size:140px 140px;
+}
+.hero .ab-prism{
+  z-index:1;top:-18%;right:-12%;width:min(620px,78vw);height:72%;
+  opacity:.52;filter:blur(2px);transform:rotate(8deg);
+  background:
+    linear-gradient(112deg,transparent 18%,rgba(143,208,197,.20) 34%,rgba(240,200,106,.30) 47%,rgba(198,93,46,.20) 58%,transparent 76%);
+  -webkit-mask-image:radial-gradient(ellipse at 68% 28%,#000 0 34%,transparent 72%);
+  mask-image:radial-gradient(ellipse at 68% 28%,#000 0 34%,transparent 72%);
+}
+.hero .ab-rays{
+  z-index:1;inset:-22% -12% auto;height:82%;opacity:.30;transform-origin:76% 0;
+  background:repeating-conic-gradient(from 196deg at 76% -8%,rgba(240,200,106,.20) 0deg 4deg,transparent 4deg 13deg);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 78%);
+  mask-image:linear-gradient(180deg,#000 0%,transparent 78%);
+}
+.hero.ab-tactile-lit .ab-prism{opacity:.78}
+.hero.ab-tactile-lit .ab-rays{opacity:.46}
+.campfire{overflow:hidden}
+.campfire .ab-camp-rays{
+  z-index:0!important;left:50%;top:-46%;width:min(760px,130%);height:92%;
+  transform:translateX(-50%);opacity:.34;
+  background:repeating-conic-gradient(from 202deg at 50% 0%,rgba(240,200,106,.22) 0deg 3deg,transparent 3deg 11deg);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0 42%,transparent 76%);
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 0 42%,transparent 76%);
+}
+.campfire .ab-camp-grain{
+  z-index:0!important;inset:0;opacity:.10;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-size:140px 140px;
+}
+.cs-journal .ab-brush{
+  display:block;width:min(230px,58%);height:12px;margin-top:8px;opacity:.88;
+  background:linear-gradient(90deg,rgba(198,93,46,.78),rgba(217,164,65,.82) 58%,rgba(198,93,46,.10));
+  clip-path:polygon(0 42%,7% 24%,18% 48%,31% 20%,45% 44%,58% 24%,72% 46%,86% 28%,100% 44%,97% 68%,84% 58%,69% 76%,54% 58%,39% 78%,24% 60%,10% 74%,0 62%);
+  transform-origin:0 50%;
+}
+html[data-theme="night"] .cs-journal .ab-brush{
+  background:linear-gradient(90deg,rgba(240,200,106,.82),rgba(198,93,46,.72) 58%,rgba(240,200,106,.10));
+}
+@media(max-width:1020px){
+  .topbar .pillnav{
+    background:
+      radial-gradient(320px 90px at var(--ab-glass-x,72%) 0%,rgba(255,255,255,.18),transparent 72%),
+      linear-gradient(180deg,rgba(22,58,42,.97),rgba(13,38,27,.96));
+    -webkit-backdrop-filter:blur(20px) saturate(1.55);
+    backdrop-filter:blur(20px) saturate(1.55);
+  }
+}
+@media(max-width:640px){
+  .hero .ab-prism{right:-34%;width:96vw;opacity:.42}
+  .hero .ab-rays{opacity:.22}
+  .campfire .ab-camp-rays{opacity:.26}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero .ab-rays{animation:abRayDrift 11s ease-in-out infinite alternate}
+  .hero .ab-prism{transition:opacity .7s ease}
+  .campfire .ab-camp-rays{animation:abCampRay 9s ease-in-out infinite alternate}
+  .cs-journal.ab-brush-seen .ab-brush{animation:abBrushIn 1s cubic-bezier(.22,1,.36,1) both}
+  @keyframes abRayDrift{from{transform:rotate(-1.1deg)}to{transform:rotate(1.3deg)}}
+  @keyframes abCampRay{from{opacity:.24}to{opacity:.42}}
+  @keyframes abBrushIn{from{transform:scaleX(.08);opacity:.15}to{transform:scaleX(1);opacity:.88}}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero .ab-rays,.campfire .ab-camp-rays,.cs-journal .ab-brush{animation:none!important;transform:none}
+  .campfire .ab-camp-rays{transform:translateX(-50%)}
+  .topbar .pillnav a{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -4316,6 +4422,78 @@ body{transition:background-color .45s ease,color .45s ease}
         panel.classList.add("cs-journal-seen");
       },{passive:true});
     });
+  });
+})();
+</script>
+
+<script>
+/* Tactile layers · data-tactile-layers="2026-12-25"
+   Glassy navbar light, grain, prism, god rays and a journal brush stroke.
+   Decorative only, defensive, and calm under reduced motion. */
+(function(){
+  "use strict";
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function safe(fn){try{fn()}catch(e){}}
+  function all(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel))}
+  function layer(parent,cls){
+    if(!parent||parent.querySelector("."+cls))return;
+    var el=document.createElement("span");
+    el.className="ab-tactile "+cls; el.setAttribute("aria-hidden","true");
+    parent.insertBefore(el,parent.firstChild);
+  }
+  safe(function(){
+    var hero=document.querySelector(".hero");
+    layer(hero,"ab-grain"); layer(hero,"ab-prism"); layer(hero,"ab-rays");
+    all(".campfire").forEach(function(fire){
+      layer(fire,"ab-camp-grain"); layer(fire,"ab-camp-rays");
+    });
+  });
+  safe(function(){
+    var bar=document.getElementById("topbar"); if(!bar)return;
+    function glass(e){
+      var r=bar.getBoundingClientRect(); if(!r.width)return;
+      bar.style.setProperty("--ab-glass-x",((e.clientX-r.left)/r.width*100).toFixed(1)+"%");
+    }
+    bar.addEventListener("pointermove",glass,{passive:true});
+    bar.addEventListener("pointerdown",glass,{passive:true});
+    if(reduced)return;
+    var links=all(".pillnav a",bar);
+    function sequence(){
+      links.forEach(function(a,i){
+        setTimeout(function(){
+          a.classList.add("ab-glass-lit");
+          setTimeout(function(){a.classList.remove("ab-glass-lit")},520);
+        },i*95);
+      });
+    }
+    setTimeout(sequence,650);
+    var btn=document.getElementById("menuBtn");
+    if(btn)btn.addEventListener("click",function(){setTimeout(sequence,90)});
+  });
+  safe(function(){
+    var hero=document.querySelector(".hero"); if(!hero||reduced)return;
+    hero.addEventListener("pointerdown",function(){
+      hero.classList.add("ab-tactile-lit");
+      setTimeout(function(){hero.classList.remove("ab-tactile-lit")},1300);
+    },{passive:true});
+  });
+  safe(function(){
+    function brush(panel){
+      if(!panel||panel.querySelector(".ab-brush"))return;
+      var head=panel.querySelector("h1,h2,h3"); if(!head)return;
+      var el=document.createElement("span");
+      el.className="ab-brush"; el.setAttribute("aria-hidden","true");
+      head.appendChild(el);
+      if(reduced||!("IntersectionObserver" in window)){panel.classList.add("ab-brush-seen");return;}
+      new IntersectionObserver(function(entries,obs){
+        entries.forEach(function(en){
+          if(en.isIntersecting){panel.classList.add("ab-brush-seen");obs.disconnect();}
+        });
+      },{threshold:.24}).observe(panel);
+    }
+    all(".cs-journal").forEach(brush);
+    /* Journal class is added by the field craft layer, so check once more. */
+    setTimeout(function(){all(".cs-journal").forEach(brush)},350);
   });
 })();
 </script>
