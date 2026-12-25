@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-high-craft-transitions="2026-12-25" data-camp-styles="2026-12-25">
+<html lang="en" data-high-craft-transitions="2026-12-25" data-camp-styles="2026-12-25" data-field-craft="2026-12-25">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,7 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');
+try{var abTheme=localStorage.getItem('ab-theme');
+if(abTheme!=='day'&&abTheme!=='night'){abTheme=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'night':'day';}
+document.documentElement.setAttribute('data-theme',abTheme);}catch(e){document.documentElement.setAttribute('data-theme','day');}</script>
 <style>
 :root{
   --paper:#f7f0dc; --paper2:#fbf7ea; --card:#fffdf4; --parchment:#efe3c2;
@@ -1465,6 +1468,177 @@ a:active>.hct-arrow.back{transform:translateX(-7px)}
   .cs-sunset{opacity:.18 !important}
   .campfire::after{transition:none;opacity:.5}
   .hero.cs-lit h1 em{background-position:50% 0}
+}
+
+/* ===== Field craft layer · data-field-craft="2026-12-25" =====
+   Human craft over template feel: named micro interactions,
+   a field journal chapter, honest dashboard entry, and a real
+   Daylight / Night camp theme. Content and proof unchanged. */
+
+/* Typography and spacing rhythm, specific to this trail. */
+h1,h2{text-wrap:balance;letter-spacing:-.012em}
+.panel p,.card p{max-width:68ch}
+.sec-intro{font-size:17.5px;line-height:1.7}
+.proof-cell b,.editorial-stats b{font-variant-numeric:tabular-nums}
+::selection{background:#f0c86a;color:#102a20}
+:focus-visible{outline:3px solid #d9a441;outline-offset:3px}
+
+/* Theme toggle: a real, labelled control in the top bar. */
+.cs-theme-btn{display:inline-flex;align-items:center;gap:7px;flex:none;cursor:pointer;
+  padding:10px 14px;border-radius:999px;border:1.5px solid rgba(240,200,106,.75);
+  background:rgba(251,247,234,.10);color:#fbf7ea;font:inherit;font-size:13.5px;font-weight:700;
+  transition:background .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.cs-theme-btn:hover{background:rgba(251,247,234,.2);transform:translateY(-1px)}
+.cs-theme-btn:active{transform:scale(.96)}
+.cs-theme-btn .cs-theme-icon{display:inline-block;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+html[data-theme="night"] .cs-theme-btn .cs-theme-icon{transform:rotate(180deg)}
+@media(max-width:520px){.cs-theme-btn{padding:9px 11px;font-size:12.5px}}
+
+/* Night camp theme: deep forest paper, warm readable text.
+   Hero, campfire, orchestrator and proof keep their dark design. */
+html[data-theme="night"]{color-scheme:dark}
+html[data-theme="night"] body{background:linear-gradient(180deg,#0b2016 0,#102a20 45%,#0d261b 100%);color:#f3ecd2}
+html[data-theme="night"] .panel,html[data-theme="night"] .card,
+html[data-theme="night"] .tool-card,html[data-theme="night"] .bcard,
+html[data-theme="night"] .ecard,html[data-theme="night"] .page-head,
+html[data-theme="night"] .detail-head,html[data-theme="night"] .way-tile,
+html[data-theme="night"] .trail-map,html[data-theme="night"] .editorial-strip{
+  background:#16301f;border-color:rgba(240,200,106,.28);color:#f3ecd2}
+html[data-theme="night"] h1,html[data-theme="night"] h2,html[data-theme="night"] h3{color:#fbf7ea}
+html[data-theme="night"] .hero h1,html[data-theme="night"] .campfire h1,
+html[data-theme="night"] .campfire h2{color:#fbf7ea}
+html[data-theme="night"] p,html[data-theme="night"] li{color:#e6edda}
+html[data-theme="night"] .sec-intro,html[data-theme="night"] .lede,
+html[data-theme="night"] .card p,html[data-theme="night"] .way-tile p{color:#cfe0c8}
+html[data-theme="night"] .go,html[data-theme="night"] .more,
+html[data-theme="night"] .back-link{color:#f0c86a}
+html[data-theme="night"] .trail-stop{color:#f3ecd2;border-bottom-color:rgba(240,200,106,.3)}
+html[data-theme="night"] .chip,html[data-theme="night"] .tagchip{
+  background:rgba(251,247,234,.08);border-color:rgba(240,200,106,.4);color:#f3ecd2}
+html[data-theme="night"] .fact small{color:#f0c86a}
+html[data-theme="night"] .btn,html[data-theme="night"] .link-btn{
+  border-color:#f0c86a;color:#fbf7ea}
+html[data-theme="night"] .hero .btn.primary{background:#d9a441;color:#102a20}
+html[data-theme="night"] .way-tile.selected{background:#1d4632;border-color:#f0c86a}
+html[data-theme="night"] .proof-strip a{background:#16301f;border-color:rgba(240,200,106,.3);color:#f3ecd2}
+
+/* Field journal chapter: the About story reads as one journal
+   page, ruled lines and a margin rule, with a gentle page turn
+   as it arrives. Text stays flat; no book for the whole site. */
+.cs-journal{position:relative;transform-origin:0 50%;
+  background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(107,74,47,.10) 31px 32px)}
+.cs-journal::before{content:"";position:absolute;top:0;bottom:0;left:26px;width:2px;
+  background:rgba(198,93,46,.35);pointer-events:none}
+@media(max-width:640px){.cs-journal::before{left:14px}}
+.cs-journal.reveal.in{animation:csPageTurn .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes csPageTurn{0%{transform:perspective(1200px) rotateY(-3.5deg);opacity:.4}
+  100%{transform:perspective(1200px) rotateY(0);opacity:1}}
+html[data-theme="night"] .cs-journal{
+  background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(240,200,106,.10) 31px 32px)}
+
+/* Arrow relay: trail arrows answer in sequence on hover or focus. */
+@media(hover:hover) and (pointer:fine){
+  .trail-map:hover .trail-stop .arrow{animation:csRelay .7s cubic-bezier(.34,1.56,.64,1) both}
+  .trail-map:hover .trail-stop:nth-child(2) .arrow{animation-delay:.07s}
+  .trail-map:hover .trail-stop:nth-child(3) .arrow{animation-delay:.14s}
+  .trail-map:hover .trail-stop:nth-child(4) .arrow{animation-delay:.21s}
+  .trail-map:hover .trail-stop:nth-child(5) .arrow{animation-delay:.28s}
+  .orch-ribbon:hover .or-steps i{animation:csRelay .6s cubic-bezier(.34,1.56,.64,1) both}
+}
+.trail-map:focus-within .trail-stop .arrow{animation:csRelay .7s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes csRelay{0%{transform:translateX(0)}45%{transform:translateX(7px) rotate(-38deg)}100%{transform:translateX(3px) rotate(-38deg)}}
+
+/* Letter roll: nav letters lift in a wave. Words stay whole,
+   readable, and announced normally; spans are decorative. */
+.pillnav a .cs-letter{display:inline-block;transition:transform .4s cubic-bezier(.34,1.8,.64,1)}
+@media(hover:hover) and (pointer:fine){
+  .pillnav a:hover .cs-letter{transform:translateY(-2.5px)}
+}
+.pillnav a:focus-visible .cs-letter{transform:translateY(-2.5px)}
+
+/* Closing brackets: the active and hovered trail stop in the
+   menu is held between two quiet brackets that close in. */
+.pillnav a{position:relative}
+.pillnav a::before,.pillnav a::after{position:absolute;top:50%;opacity:0;
+  color:#f0c86a;font-weight:800;transition:opacity .25s ease,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.pillnav a::before{content:"[";left:2px;transform:translate(-4px,-50%)}
+.pillnav a::after{content:"]";right:2px;transform:translate(4px,-50%)}
+.pillnav a.active::before,.pillnav a.active::after{opacity:1;transform:translate(0,-50%)}
+@media(hover:hover) and (pointer:fine){
+  .pillnav a:hover::before,.pillnav a:hover::after{opacity:.9;transform:translate(0,-50%)}
+}
+.pillnav a:focus-visible::before,.pillnav a:focus-visible::after{opacity:.9;transform:translate(0,-50%)}
+
+/* Square fill: a small square of lantern light grows to fill
+   real buttons on hover, focus, and press. */
+.btn,.link-btn{position:relative;isolation:isolate;overflow:hidden}
+.btn::before,.link-btn::before{content:"";position:absolute;z-index:-1;left:14px;bottom:10px;
+  width:10px;height:10px;border-radius:2px;background:rgba(217,164,65,.38);
+  transform:scale(0) rotate(0deg);transform-origin:0 100%;
+  transition:transform .55s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover::before,.link-btn:hover::before{transform:scale(34) rotate(8deg)}
+}
+.btn:focus-visible::before,.link-btn:focus-visible::before,
+.btn:active::before,.link-btn:active::before{transform:scale(34) rotate(8deg)}
+
+/* Tracing outline: a gold line traces card and stop edges. */
+.card::before,.tool-card::before,.bcard::before,.ecard::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  border:2px solid rgba(217,164,65,.85);opacity:0;
+  clip-path:inset(0 100% 100% 0);transition:clip-path .7s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+@media(hover:hover) and (pointer:fine){
+  .card:hover::before,.tool-card:hover::before,.bcard:hover::before,.ecard:hover::before{
+    opacity:1;clip-path:inset(0 0 0 0)}
+}
+.card:focus-within::before,.tool-card:focus-within::before,
+.bcard:focus-within::before,.ecard:focus-within::before{opacity:1;clip-path:inset(0 0 0 0)}
+
+/* Lift and tilt: proof links lift with a spring and a breath
+   of tilt; cards keep their existing capped tilt. */
+.proof-strip a{transition:transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease}
+@media(hover:hover) and (pointer:fine){
+  .proof-strip a:hover{transform:translateY(-4px) rotate(-.5deg)}
+}
+.proof-strip a:focus-visible{transform:translateY(-3px)}
+
+/* Selection hop: a chosen step hops once, spring timed. */
+.cs-hop{animation:csHop .55s cubic-bezier(.34,1.8,.64,1) both}
+@keyframes csHop{0%{transform:translateY(0)}40%{transform:translateY(-7px)}100%{transform:translateY(0)}}
+
+/* Pen underline: links are underlined as if by a trail pen,
+   a warm stroke with a hand drawn taper. */
+.go::after,.more::after,.back-link::after{height:3px;border-radius:99px;
+  background:linear-gradient(90deg,#c65d2e,#d9a441 70%,rgba(217,164,65,.25));
+  transition:transform .55s cubic-bezier(.34,1.4,.64,1)}
+
+/* Cursor ring: desktop only, native cursor untouched, the ring
+   trails behind and opens over real controls. */
+.cs-ring{position:fixed;left:0;top:0;z-index:65;width:34px;height:34px;margin:-17px 0 0 -17px;
+  border-radius:50%;border:2px solid rgba(217,164,65,.75);pointer-events:none;opacity:0;
+  transition:opacity .3s ease,width .3s ease,height .3s ease,margin .3s ease,border-color .3s ease}
+.cs-ring.on{opacity:1}
+.cs-ring.open{width:52px;height:52px;margin:-26px 0 0 -26px;border-color:rgba(198,93,46,.85)}
+
+/* Dashboard entry: the expedition track draws in from the left
+   and editorial proof settles in order. Numbers already count
+   up once to their true values and rest readable. */
+.expedition.reveal.in .exp-track i{animation:csTrackIn 1s cubic-bezier(.22,1,.36,1) both;transform-origin:0 50%}
+@keyframes csTrackIn{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.editorial-stats>div{transition:transform .6s cubic-bezier(.34,1.4,.64,1),opacity .5s ease}
+.editorial-strip.reveal:not(.in) .editorial-stats>div{opacity:.25;transform:translateY(12px)}
+.editorial-strip.reveal.in .editorial-stats>div:nth-child(2){transition-delay:.09s}
+.editorial-strip.reveal.in .editorial-stats>div:nth-child(3){transition-delay:.18s}
+
+@media(prefers-reduced-motion:reduce){
+  .cs-journal.reveal.in,.cs-hop,.trail-map:hover .trail-stop .arrow,
+  .trail-map:focus-within .trail-stop .arrow,.expedition.reveal.in .exp-track i{animation:none !important}
+  .pillnav a .cs-letter,.pillnav a::before,.pillnav a::after,
+  .btn::before,.link-btn::before,.card::before,.proof-strip a,
+  .editorial-stats>div,.cs-theme-btn,.cs-theme-btn .cs-theme-icon{transition:none !important}
+  .pillnav a:hover .cs-letter,.proof-strip a:hover{transform:none}
+  .editorial-strip.reveal:not(.in) .editorial-stats>div{opacity:1;transform:none}
+  .cs-ring{display:none}
 }
 </style>
 </head>
@@ -3814,6 +3988,108 @@ a:active>.hct-arrow.back{transform:translateX(-7px)}
       hero.style.setProperty("--cs-hx", (115 - (e.clientX - r.left) / r.width * 230).toFixed(1) + "%");
     }, { passive: true });
     hero.addEventListener("pointerleave", function () { hero.classList.remove("cs-lit"); }, { passive: true });
+  });
+})();
+</script>
+
+<script>
+/* Field craft layer · data-field-craft="2026-12-25"
+   Theme toggle, field journal, letter roll, selection hop,
+   cursor ring. Defensive, reduced motion rests, touch first. */
+(function () {
+  "use strict";
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var fine = !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  function safe(fn) { try { fn(); } catch (err) { /* craft must never break the page */ } }
+  safe(function () { document.documentElement.setAttribute("data-field-craft", "2026-12-25"); });
+
+  /* Daylight / Night camp toggle. System first, choice remembered. */
+  safe(function () {
+    var bar = document.querySelector(".topbar-in");
+    if (!bar) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cs-theme-btn";
+    function render() {
+      var night = document.documentElement.getAttribute("data-theme") === "night";
+      btn.setAttribute("aria-pressed", night ? "true" : "false");
+      btn.setAttribute("aria-label", night ? "Switch to daylight theme" : "Switch to night camp theme");
+      btn.innerHTML = '<span class="cs-theme-icon" aria-hidden="true">' + (night ? "☀" : "☾") +
+        '</span><span>' + (night ? "Daylight" : "Night camp") + "</span>";
+    }
+    btn.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "night" ? "day" : "night";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("ab-theme", next); } catch (e) { /* private mode */ }
+      render();
+    });
+    bar.appendChild(btn);
+    render();
+  });
+
+  /* Field journal page: the About story panel. */
+  safe(function () {
+    var panel = document.querySelector('.view[data-route="about"] .about-grid .panel');
+    if (panel) panel.classList.add("cs-journal");
+  });
+
+  /* Letter roll on menu words, announced as whole words. */
+  safe(function () {
+    if (reduced) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".pillnav a"), function (a) {
+      var label = a.textContent.trim();
+      if (!label || a.querySelector(".cs-letter")) return;
+      a.setAttribute("aria-label", label);
+      a.textContent = "";
+      label.split("").forEach(function (ch, i) {
+        var sp = document.createElement("span");
+        sp.className = "cs-letter";
+        sp.setAttribute("aria-hidden", "true");
+        sp.style.transitionDelay = (i * 22) + "ms";
+        sp.textContent = ch === " " ? "\u00a0" : ch;
+        a.appendChild(sp);
+      });
+    });
+  });
+
+  /* Selection hop on real step and tile choices. */
+  safe(function () {
+    if (reduced) return;
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".way-tile,.orch-step,.exp-step"), function (el) {
+        el.addEventListener("click", function () {
+          el.classList.remove("cs-hop");
+          void el.offsetWidth;
+          el.classList.add("cs-hop");
+          window.setTimeout(function () { el.classList.remove("cs-hop"); }, 600);
+        });
+      });
+  });
+
+  /* Cursor ring, fine pointer only, native cursor kept. */
+  safe(function () {
+    if (!fine || reduced) return;
+    var ring = document.createElement("div");
+    ring.className = "cs-ring";
+    ring.setAttribute("aria-hidden", "true");
+    document.body.appendChild(ring);
+    var x = -100, y = -100, rx = -100, ry = -100, raf = null;
+    function frame() {
+      rx += (x - rx) * 0.16;
+      ry += (y - ry) * 0.16;
+      ring.style.transform = "translate(" + rx + "px," + ry + "px)";
+      if (Math.abs(x - rx) > 0.4 || Math.abs(y - ry) > 0.4) raf = window.requestAnimationFrame(frame);
+      else raf = null;
+    }
+    document.addEventListener("pointermove", function (e) {
+      x = e.clientX; y = e.clientY;
+      ring.classList.add("on");
+      var t = e.target;
+      var hot = t && t.closest && t.closest("a,button,.card,.way-tile,.trail-stop");
+      ring.classList.toggle("open", !!hot);
+      if (!raf) raf = window.requestAnimationFrame(frame);
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { ring.classList.remove("on"); }, { passive: true });
   });
 })();
 </script>
