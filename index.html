@@ -1077,6 +1077,40 @@ main,footer.site{position:relative;z-index:1}
   .compass-needle{transition:none}
   .signpost-card .board{transition:none}
 }
+
+/* ===== READABILITY FIX: alive, never skewed =====
+   Cards rest flat and square. Tilt is a whisper (about one degree),
+   depth comes from shadow, light and lift, not from bending text. */
+.signpost-card,.hero .signpost-card{transform:none;animation:none}
+.honor-box,.orch-ribbon{transform:none}
+.hero-grid>div:first-child{transform:none}
+.signpost-card .board{transform:translateZ(6px)}
+.signpost-card .board[data-direction="member"]{transform:translateX(-50%)}
+.signpost-card .board[data-direction="ai"]{transform:translateX(-50%)}
+.signpost-card .board[data-direction="data"]{transform:translateY(-50%)}
+.signpost-card .board[data-direction="language"]{transform:translateY(-50%)}
+.signpost-card .board[data-direction="member"]:hover,.signpost-card .board[data-direction="member"]:focus-visible,.signpost-card .board[data-direction="member"][aria-pressed="true"]{transform:translateX(-50%) translateY(-3px) scale(1.02)}
+.signpost-card .board[data-direction="ai"]:hover,.signpost-card .board[data-direction="ai"]:focus-visible,.signpost-card .board[data-direction="ai"][aria-pressed="true"]{transform:translateX(-50%) translateY(3px) scale(1.02)}
+.signpost-card .board[data-direction="data"]:hover,.signpost-card .board[data-direction="data"]:focus-visible,.signpost-card .board[data-direction="data"][aria-pressed="true"]{transform:translateY(-50%) translateX(3px) scale(1.02)}
+.signpost-card .board[data-direction="language"]:hover,.signpost-card .board[data-direction="language"]:focus-visible,.signpost-card .board[data-direction="language"][aria-pressed="true"]{transform:translateY(-50%) translateX(-3px) scale(1.02)}
+.sign-proof{transform:none}
+.sign-proof.swap,.orch-proof.swap,.exp-panel.swap{transform:translateY(6px)}
+.direction-card.is-matched{transform:translateY(-3px)}
+.js .reveal{transform:translateY(14px)}
+.js .reveal.in{transform:none}
+.orch-step:hover,.orch-step:focus-visible,.orch-step[aria-pressed="true"],
+.exp-step:hover,.exp-step:focus-visible,.exp-step[aria-pressed="true"]{transform:translateY(-3px)}
+.card:hover>*:nth-child(n),.panel:hover>*:nth-child(n),.tool-card:hover>*:nth-child(n){transform:none}
+.card:active>*:nth-child(n),.panel:active>*:nth-child(n),.tool-card:active>*:nth-child(n){transform:none}
+.tilt3d.is-tilting{box-shadow:0 18px 36px rgba(30,70,52,.16),inset 0 1px 0 rgba(255,255,255,.8)}
+@media(max-width:900px){
+  .signpost-card,.honor-box,.orch-ribbon{transform:none}
+  .js .reveal{transform:translateY(10px)}
+  .js .reveal.in{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .signpost-card,.honor-box,.orch-ribbon,.js .reveal{transform:none !important}
+}
 </style>
 </head>
 <body>
@@ -2499,7 +2533,7 @@ main,footer.site{position:relative;z-index:1}
         var r=card.getBoundingClientRect();
         var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
         card.classList.add("is-tilting");
-        card.style.transform="perspective(900px) rotateX("+((.5-y)*5).toFixed(2)+"deg) rotateY("+((x-.5)*6).toFixed(2)+"deg) translateY(-3px) translateZ(8px)";
+        card.style.transform="perspective(900px) rotateX("+((.5-y)*1.6).toFixed(2)+"deg) rotateY("+((x-.5)*1.8).toFixed(2)+"deg) translateY(-3px) translateZ(8px)";
       });
       card.addEventListener("pointerleave",function(){
         card.classList.remove("is-tilting");card.style.transform="";
@@ -2620,7 +2654,7 @@ main,footer.site{position:relative;z-index:1}
         signCard.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
         signCard.style.setProperty("--my", (y * 100).toFixed(1) + "%");
         signCard.classList.add("tilting");
-        signCard.style.transform = "rotateX(" + ((0.5 - y) * 4.4).toFixed(2) + "deg) rotateY(" + (-4 + (x - 0.5) * 5.2).toFixed(2) + "deg) translateZ(58px)";
+        signCard.style.transform = "rotateX(" + ((0.5 - y) * 1.2).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 1.4).toFixed(2) + "deg) translateZ(10px)";
       });
       signCard.addEventListener("pointerleave", function(){
         signCard.classList.remove("tilting");
