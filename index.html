@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-high-craft-transitions="2026-12-25">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1115,6 +1115,281 @@ main,footer.site{position:relative;z-index:1}
 .gyro-btn{display:inline-flex;align-items:center;margin:0 0 16px 8px;padding:9px 14px;border-radius:999px;border:1.5px solid rgba(240,200,106,.8);background:rgba(8,27,19,.72);color:#f3e3ba;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .gyro-btn[hidden]{display:none}
 .gyro-btn:active{transform:scale(.97)}
+
+/* ============================================================
+   High-craft transitions layer · data-high-craft-transitions="2026-12-25"
+   Additive only. Mapped to elements that already exist on this page:
+   compass boards, proof numbers/badges, cards, menu, selected steps,
+   learn-more links, campfire/orchestrator panels. No new claims,
+   no fake form, like, avatar or checkbox. Text rests flat; the
+   existing capped tilt, gyro, compass and forest stay in charge.
+   ============================================================ */
+
+/* 1 · 3D tilt, refined: spring return to flat, flat keyboard lift.
+   The existing pointer/gyro tilt stays capped at about a degree. */
+.tilt3d{transition:transform .55s cubic-bezier(.34,1.45,.64,1),box-shadow .3s ease,border-color .25s ease}
+.tilt3d.is-tilting{transition:transform .09s ease-out,box-shadow .2s ease}
+.card:focus-within,.tool-card:focus-within,.t-card:focus-within,.bcard:focus-within,.ecard:focus-within{
+  transform:translateY(-3px);border-color:var(--gold)}
+.btn,.link-btn{transition:background .2s ease,color .2s ease,border-color .2s ease,
+  transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
+.btn:active,.link-btn:active{transform:translateY(1px) scale(.985);transition-duration:.08s}
+
+/* Visible focus everywhere the new motion can be triggered by keyboard. */
+.go:focus-visible,.more:focus-visible,.back-link:focus-visible,.link-btn:focus-visible,
+.contact-item:focus-visible,.proof-strip a:focus-visible,.pillnav a:focus-visible,
+.footer-nav a:focus-visible,.way-tile:focus-visible,.trail-stop:focus-visible{
+  outline:3px solid var(--gold-bright);outline-offset:3px;border-radius:8px}
+
+/* 2 · Number pop-in: proof numbers, waypoints and step numbers land
+   once with a small overshoot. Values are never changed by this layer. */
+@keyframes hctPop{0%{transform:scale(.55) translateY(8px);opacity:0}
+  62%{transform:scale(1.14) translateY(-2px);opacity:1}
+  100%{transform:scale(1) translateY(0);opacity:1}}
+.hct-pop{animation:hctPop .62s cubic-bezier(.34,1.56,.64,1) both}
+.proof-cell b.hct-pop,.editorial-stats b.hct-pop{transform-origin:0 100%}
+
+/* 3 · Text state swap: compass / orchestrator / expedition / ways
+   panels settle in after their existing text change; menu label swaps. */
+@keyframes hctSwapIn{0%{opacity:.25;transform:translateY(9px);filter:blur(3px)}
+  100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+.hct-swap-in{animation:hctSwapIn .48s cubic-bezier(.22,1,.36,1) both}
+.sign-proof,.orch-proof,.exp-panel,.ways-detail{transition:opacity .22s ease,transform .22s ease,filter .22s ease}
+
+/* 4 + 18 · Confetti / like particles, adapted truthfully: a brief
+   leaf-and-firefly burst on a real compass or patrol-role selection.
+   No like button, no count, nothing is recorded. */
+.hct-particle{position:fixed;z-index:70;width:8px;height:8px;pointer-events:none;
+  border-radius:70% 0 70% 0;will-change:transform,opacity}
+.hct-particle.round{border-radius:50%}
+
+/* 5 · Gooey reveal, adapted: the real reveal controls (menu,
+   "See all four directions", orchestrator ribbon) morph like sap
+   before they open or scroll. No decorative plus button is added. */
+.menu-btn,.sign-proof .sp-more{transition:border-radius .45s cubic-bezier(.34,1.56,.64,1),
+  background .25s ease,color .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.orch-ribbon .or-go{display:inline-block;transition:transform .45s cubic-bezier(.34,1.56,.64,1),color .25s ease}
+@media(hover:hover) and (pointer:fine){
+  .menu-btn:hover,.sign-proof .sp-more:hover{
+    border-radius:58% 42% 55% 45%/48% 58% 42% 52%;transform:translateY(-1px) scale(1.03)}
+  .orch-ribbon:hover .or-go{transform:translateY(2px) scale(1.04)}
+}
+.menu-btn:focus-visible,.sign-proof .sp-more:focus-visible{
+  border-radius:58% 42% 55% 45%/48% 58% 42% 52%}
+.menu-btn:active,.sign-proof .sp-more:active{transform:scale(.96)}
+
+/* 6 · Icon swap: menu bars become a close mark, the AS badge and
+   direction medallions flash a compass star. All decorative. */
+.menu-btn::before{content:"☰" / "";font-size:15px;line-height:1;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.menu-btn[aria-expanded="true"]::before{content:"✕" / "";transform:rotate(90deg) scale(1.08)}
+.logo-badge{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.logo-badge::after{content:"✦" / "";position:absolute;inset:0;display:grid;place-items:center;
+  font-size:19px;color:var(--gold-bright);background:var(--forest);
+  opacity:0;transform:scale(.5) rotate(-40deg);transition:opacity .25s ease,transform .4s cubic-bezier(.34,1.56,.64,1)}
+@media(hover:hover) and (pointer:fine){
+  .logo:hover .logo-badge{transform:translateY(-2px) rotate(-3deg)}
+  .logo:hover .logo-badge::after{opacity:1;transform:scale(1) rotate(0)}
+}
+.logo:focus-visible .logo-badge::after{opacity:1;transform:scale(1) rotate(0)}
+.direction-card .medallion .compass-pt{transition:opacity .2s ease,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.direction-card .medallion::before{content:"✦" / "";position:absolute;inset:0;display:grid;place-items:center;
+  font-size:24px;opacity:0;transform:scale(.5) rotate(-40deg);
+  transition:opacity .2s ease,transform .4s cubic-bezier(.34,1.56,.64,1)}
+@media(hover:hover) and (pointer:fine){
+  .direction-card:hover .medallion .compass-pt{opacity:0;transform:scale(.6)}
+  .direction-card:hover .medallion::before{opacity:1;transform:scale(1) rotate(0)}
+}
+
+/* 7 + 20 · Success check / checkbox drawing, adapted: the selected
+   way tile, orchestrator step and expedition phase draw their own
+   check. It marks a real selection, never a completed task. */
+.way-tile,.orch-step,.exp-step{position:relative}
+.hct-check{position:absolute;top:9px;right:9px;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;pointer-events:none;
+  background:var(--gold-bright);color:#102a20;box-shadow:0 6px 16px rgba(0,0,0,.28);
+  opacity:0;transform:scale(.4) rotate(-18deg);
+  transition:opacity .2s ease,transform .45s cubic-bezier(.34,1.8,.64,1)}
+.hct-check svg{width:14px;height:14px;overflow:visible}
+.hct-check path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:22;stroke-dashoffset:22}
+.way-tile.selected .hct-check,.way-tile[aria-pressed="true"] .hct-check,
+.orch-step[aria-pressed="true"] .hct-check,.exp-step[aria-pressed="true"] .hct-check{
+  opacity:1;transform:scale(1) rotate(0)}
+.way-tile.selected .hct-check path,.way-tile[aria-pressed="true"] .hct-check path,
+.orch-step[aria-pressed="true"] .hct-check path,.exp-step[aria-pressed="true"] .hct-check path{
+  animation:hctDraw .5s .08s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes hctDraw{to{stroke-dashoffset:0}}
+
+/* 8 · Avatar-group hover, adapted: there are no people avatars here,
+   so the proof-badge medallions fan as one group instead. */
+.proof-badge{transition:transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease}
+@media(hover:hover) and (pointer:fine){
+  .badge-row:hover .proof-badge{transform:translateY(-4px) rotate(-.7deg)}
+  .badge-row:hover .proof-badge:nth-child(even){transform:translateY(-4px) rotate(.7deg)}
+  .badge-row .proof-badge:hover{transform:translateY(-9px) rotate(0) scale(1.025);
+    box-shadow:0 24px 44px rgba(18,49,36,.20)}
+}
+.badge-row:focus-within .proof-badge{transform:translateY(-3px)}
+
+/* 9 · Card-stack hover spring overshoot: the touched card springs,
+   its neighbours settle back a breath. Flat text throughout. */
+.card,.tool-card,.bcard,.ecard,.proof-cell,.contact-item{
+  transition:transform .55s cubic-bezier(.34,1.5,.64,1),box-shadow .3s ease,border-color .25s ease,opacity .3s ease}
+@media(hover:hover) and (pointer:fine){
+  .grid2:has(>.card:hover)>.card:not(:hover),
+  .grid3:has(>.card:hover)>.card:not(:hover),
+  .proof-band:has(>.proof-cell:hover)>.proof-cell:not(:hover),
+  .contact-grid:has(>.contact-item:hover)>.contact-item:not(:hover){
+    transform:scale(.994);opacity:.93}
+  .proof-cell:hover,.contact-item:hover{transform:translateY(-4px) scale(1.012)}
+}
+.card.hct-pressed,.tool-card.hct-pressed,.bcard.hct-pressed,.ecard.hct-pressed,
+.proof-cell.hct-pressed,.way-tile.hct-pressed{transform:scale(.982);transition-duration:.09s}
+
+/* 12 · Skeleton reveal, adapted: content is never hidden or delayed;
+   a lantern shimmer sweeps the proof cells once as they arrive. */
+.proof-cell{overflow:hidden}
+.proof-cell::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 32%,rgba(251,247,234,.20) 50%,transparent 68%);
+  transform:translateX(-110%)}
+.proof-band.hct-arrived .proof-cell::before{animation:hctSweep 1.05s ease both}
+.proof-band.hct-arrived .proof-cell:nth-child(2)::before{animation-delay:.09s}
+.proof-band.hct-arrived .proof-cell:nth-child(3)::before{animation-delay:.18s}
+.proof-band.hct-arrived .proof-cell:nth-child(4)::before{animation-delay:.27s}
+@keyframes hctSweep{0%{opacity:0;transform:translateX(-110%)}
+  25%{opacity:1}100%{opacity:0;transform:translateX(110%)}}
+
+/* 13 · Text reveal: a gold trail line draws under section headings
+   as each stop arrives. No split text, nothing for a reader to miss. */
+.block h2 em,.expedition h2 em,.orchestrator h2 em{
+  background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;background-position:0 100%;background-size:0% 3px;
+  transition:background-size .9s cubic-bezier(.22,1,.36,1) .15s}
+.reveal.in h2 em,.block.is-arrived h2 em{background-size:100% 3px}
+
+/* 14 · Shimmer text: one lantern pass over the hero and campfire
+   words, then rest. Base colour stays readable throughout. */
+@supports((-webkit-background-clip:text) or (background-clip:text)){
+  .hero h1 em{background-image:linear-gradient(100deg,#f0c86a 32%,#fff6d8 50%,#f0c86a 68%);
+    background-size:220% 100%;background-position:115% 0;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    animation:hctShimmer 2.6s ease .45s 1 both}
+  .campfire.hct-arrived h1 em,.campfire.hct-arrived h2 em{
+    background-image:linear-gradient(100deg,#f0c86a 32%,#fff6d8 50%,#f0c86a 68%);
+    background-size:220% 100%;background-position:115% 0;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    animation:hctShimmer 2.2s ease 1 both}
+}
+@keyframes hctShimmer{to{background-position:-115% 0}}
+
+/* 15 · Organic shimmer edge glow: a slow firefly light travels the
+   rim of the signpost, orchestrator, workflow and campfire panels
+   on arrival, hover or keyboard focus inside. Ring only. */
+.hct-edge-host{position:relative}
+.hct-edge{position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;
+  padding:2px;opacity:0;transition:opacity .45s ease;
+  background:linear-gradient(115deg,transparent 18%,rgba(240,200,106,.95) 38%,
+    rgba(198,93,46,.85) 50%,rgba(143,208,197,.8) 62%,transparent 82%);
+  background-size:260% 260%;background-position:120% 0;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude}
+.hct-edge-host.hct-arrived .hct-edge{opacity:.9;animation:hctEdge 2.8s ease 1 both}
+@media(hover:hover) and (pointer:fine){
+  .hct-edge-host:hover .hct-edge{opacity:.85;animation:hctEdge 2.8s ease infinite}
+}
+.hct-edge-host:focus-within .hct-edge{opacity:.9;animation:hctEdge 2.8s ease infinite}
+@keyframes hctEdge{0%{background-position:120% 0}100%{background-position:-120% 0}}
+
+/* 16 · Dropdown morph: the real mobile menu opens from the button
+   corner, its radius relaxing as links settle in order. Closing
+   stays instant so focus and reading order are never trapped. */
+@media(max-width:1020px){
+  .topbar.menu-open .pillnav{transform-origin:calc(100% - 44px) 0;
+    animation:hctMenuMorph .42s cubic-bezier(.34,1.4,.64,1) both}
+  .topbar.menu-open .pillnav a{animation:hctMenuLink .38s cubic-bezier(.22,1,.36,1) both}
+  .topbar.menu-open .pillnav a:nth-child(2){animation-delay:.03s}
+  .topbar.menu-open .pillnav a:nth-child(3){animation-delay:.06s}
+  .topbar.menu-open .pillnav a:nth-child(4){animation-delay:.09s}
+  .topbar.menu-open .pillnav a:nth-child(5){animation-delay:.12s}
+  .topbar.menu-open .pillnav a:nth-child(6){animation-delay:.15s}
+  .topbar.menu-open .pillnav a:nth-child(7){animation-delay:.18s}
+}
+@keyframes hctMenuMorph{0%{opacity:0;transform:translateY(-8px) scale(.92,.82);
+    border-radius:44px 44px 60px 60px}
+  100%{opacity:1;transform:translateY(0) scale(1);border-radius:16px}}
+@keyframes hctMenuLink{0%{opacity:0;transform:translateX(14px)}
+  100%{opacity:1;transform:translateX(0)}}
+
+/* 17 · Toast open/close, adapted: a quiet trail note confirms the
+   compass or patrol choice in words already on the page. Visual
+   only; the live panels remain the announcement for readers. */
+.hct-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  z-index:60;max-width:min(92vw,460px);pointer-events:none;text-align:center;
+  padding:11px 18px;border-radius:999px;border:1.5px solid rgba(240,200,106,.85);
+  background:rgba(16,42,32,.94);color:#fbf7ea;font-size:14px;font-weight:700;line-height:1.35;
+  box-shadow:0 18px 40px rgba(8,27,19,.38);
+  opacity:0;transform:translate(-50%,16px) scale(.94);
+  transition:opacity .3s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.hct-toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+
+/* 19 · Learn-more hover arrow: arrows lean into the journey,
+   underline draws, same for keyboard focus and touch press. */
+.hct-arrow{display:inline-block;transition:transform .45s cubic-bezier(.34,1.8,.64,1)}
+.go,.more,.back-link,.link-btn{position:relative}
+.go::after,.more::after,.back-link::after{
+  content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;
+  background:currentColor;transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover) and (pointer:fine){
+  a:hover>.hct-arrow,.card:hover .go .hct-arrow{transform:translateX(5px)}
+  a:hover>.hct-arrow.back{transform:translateX(-5px)}
+  .go:hover::after,.more:hover::after,.back-link:hover::after{transform:scaleX(1)}
+  .trail-stop:hover .arrow{transform:translateX(5px) rotate(-38deg)}
+}
+a:focus-visible>.hct-arrow,.card:focus-within .go .hct-arrow{transform:translateX(5px)}
+a:focus-visible>.hct-arrow.back{transform:translateX(-5px)}
+.go:focus-visible::after,.more:focus-visible::after,.back-link:focus-visible::after{transform:scaleX(1)}
+a:active>.hct-arrow{transform:translateX(7px)}
+a:active>.hct-arrow.back{transform:translateX(-7px)}
+.trail-stop .arrow{transition:transform .45s cubic-bezier(.34,1.8,.64,1)}
+.trail-stop:focus-visible .arrow{transform:translateX(5px) rotate(-38deg)}
+
+/* Skill chips answer as a group, gently, on hover or press. */
+.tagchip,.chip,.exp-chips span{transition:transform .45s cubic-bezier(.34,1.56,.64,1),
+  background .25s ease,color .25s ease,border-color .25s ease}
+@media(hover:hover) and (pointer:fine){
+  .tagchip:hover,.chip:hover,.exp-chips span:hover{
+    transform:translateY(-3px) rotate(-1deg);border-color:var(--gold)}
+}
+
+/* Reduced motion: every new movement above rests. State, colour and
+   the selected check still show; nothing bursts, sweeps or springs. */
+@media(prefers-reduced-motion:reduce){
+  .tilt3d,.tilt3d.is-tilting,.btn,.link-btn,.menu-btn,.sign-proof .sp-more,
+  .orch-ribbon .or-go,.logo-badge,.logo-badge::after,.proof-badge,.card,.tool-card,
+  .bcard,.ecard,.proof-cell,.contact-item,.hct-check,.hct-toast,.hct-arrow,
+  .trail-stop .arrow,.tagchip,.chip,.exp-chips span,.sign-proof,.orch-proof,
+  .exp-panel,.ways-detail,.hct-edge{transition:none !important}
+  .hct-pop,.hct-swap-in,.hero h1 em,.campfire.hct-arrived h1 em,
+  .campfire.hct-arrived h2 em,.proof-band.hct-arrived .proof-cell::before,
+  .hct-edge-host.hct-arrived .hct-edge,.hct-edge-host:hover .hct-edge,
+  .hct-edge-host:focus-within .hct-edge,.topbar.menu-open .pillnav,
+  .topbar.menu-open .pillnav a,.way-tile.selected .hct-check path,
+  .orch-step[aria-pressed="true"] .hct-check path,
+  .exp-step[aria-pressed="true"] .hct-check path{animation:none !important}
+  .hct-check path{stroke-dashoffset:0}
+  .badge-row:hover .proof-badge,.badge-row .proof-badge:hover,
+  .grid2:has(>.card:hover)>.card:not(:hover),.grid3:has(>.card:hover)>.card:not(:hover),
+  .proof-band:has(>.proof-cell:hover)>.proof-cell:not(:hover),
+  .contact-grid:has(>.contact-item:hover)>.contact-item:not(:hover),
+  .proof-cell:hover,.contact-item:hover,.card:focus-within,.tool-card:focus-within,
+  .card.hct-pressed,.way-tile.hct-pressed{transform:none !important;opacity:1}
+  .block h2 em,.expedition h2 em,.orchestrator h2 em{transition:none;background-size:100% 3px}
+  .hero h1 em,.campfire h1 em,.campfire h2 em{-webkit-text-fill-color:currentColor}
+  .hct-toast{transform:translate(-50%,0)}
+  .hct-particle{display:none}
+}
 </style>
 </head>
 <body>
@@ -3066,6 +3341,272 @@ main,footer.site{position:relative;z-index:1}
       else if(!raf){lastScroll=window.scrollY||0;raf=window.requestAnimationFrame(frame);}
     });
   }
+})();
+</script>
+<script>
+/* High-craft transitions layer · data-high-craft-transitions="2026-12-25"
+   Additive and defensive: every enhancement guards for absent elements,
+   respects reduced motion, and leaves all existing behaviour in charge. */
+(function () {
+  "use strict";
+  var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var reduced = !!(motionQuery && motionQuery.matches);
+  if (motionQuery) {
+    var onMotionChange = function (e) { reduced = !!e.matches; };
+    if (motionQuery.addEventListener) motionQuery.addEventListener("change", onMotionChange);
+    else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
+  }
+  function safe(fn) { try { fn(); } catch (err) { /* one flourish must never break the page */ } }
+  function all(selector, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
+  }
+  function textOf(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+
+  /* Marker for live verification, even if the attribute is stripped. */
+  safe(function () {
+    document.documentElement.setAttribute("data-high-craft-transitions", "2026-12-25");
+  });
+
+  /* 6 + 3 + 16 · Menu icon/text state swap, synced to the real
+     aria-expanded state however the menu was closed (tap, link, Esc). */
+  safe(function () {
+    var btn = document.getElementById("menuBtn");
+    if (!btn) return;
+    function sync() {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      var label = open ? "Close" : "Menu";
+      if (btn.textContent.trim() !== label) btn.textContent = label;
+    }
+    sync();
+    if ("MutationObserver" in window) {
+      new MutationObserver(sync).observe(btn, { attributes: true, attributeFilter: ["aria-expanded"] });
+    } else {
+      btn.addEventListener("click", function () { window.setTimeout(sync, 0); });
+    }
+  });
+
+  /* 19 · Learn-more arrows get their own span so they can lean.
+     Decorative only; link names and destinations are unchanged. */
+  safe(function () {
+    all("a.go, a.more, a.back-link, a.link-btn").forEach(function (link) {
+      var walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT, null, false);
+      var node, target = null;
+      while ((node = walker.nextNode())) {
+        if (/[→↗↓←]/.test(node.nodeValue)) target = node;
+      }
+      if (!target) return;
+      var match = target.nodeValue.match(/^(.*?)([→↗↓←])(\s*)$/);
+      if (!match && link.classList.contains("back-link")) {
+        match = target.nodeValue.match(/^(\s*)(←)(.*)$/);
+        if (match) {
+          var backSpan = document.createElement("span");
+          backSpan.className = "hct-arrow back";
+          backSpan.setAttribute("aria-hidden", "true");
+          backSpan.textContent = match[2];
+          target.nodeValue = match[3];
+          target.parentNode.insertBefore(backSpan, target);
+        }
+        return;
+      }
+      if (!match) return;
+      var span = document.createElement("span");
+      span.className = "hct-arrow";
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = match[2];
+      target.nodeValue = match[1];
+      if (target.nextSibling) target.parentNode.insertBefore(span, target.nextSibling);
+      else target.parentNode.appendChild(span);
+      if (match[3]) span.parentNode.appendChild(document.createTextNode(match[3]));
+    });
+  });
+
+  /* 7 + 20 · Selected-state check that draws itself. Injected as
+     decoration inside real toggle buttons; pressed state is untouched. */
+  safe(function () {
+    all(".way-tile, .orch-step, .exp-step").forEach(function (btn) {
+      if (btn.querySelector(".hct-check")) return;
+      var check = document.createElement("span");
+      check.className = "hct-check";
+      check.setAttribute("aria-hidden", "true");
+      check.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+        '<path d="M4 12.5 L9.5 18 L20 6.5"></path></svg>';
+      btn.appendChild(check);
+    });
+  });
+
+  /* 15 · Organic edge-glow ring hosts. */
+  safe(function () {
+    all(".signpost-card, .orchestrator, .workflow-panel, .campfire").forEach(function (host) {
+      if (host.querySelector(":scope > .hct-edge")) return;
+      host.classList.add("hct-edge-host");
+      var edge = document.createElement("span");
+      edge.className = "hct-edge";
+      edge.setAttribute("aria-hidden", "true");
+      host.appendChild(edge);
+    });
+  });
+
+  /* 2 + 12 + 14 + 15 · Arrival: numbers pop once, proof shimmer and
+     edge glow sweep once. Without IntersectionObserver, settle at once.
+     Content is visible before, during and after; nothing waits. */
+  safe(function () {
+    var numbers = all(".proof-cell b, .editorial-stats b, .waypoint, .trail-stop .dot, .svc-row .n");
+    var hosts = all(".proof-band, .signpost-card, .orchestrator, .workflow-panel, .campfire");
+    function arrive(el) {
+      if (!el || el.classList.contains("hct-arrived")) return;
+      el.classList.add("hct-arrived");
+    }
+    function pop(el, index) {
+      if (!el || el.classList.contains("hct-pop")) return;
+      if (!reduced) el.style.animationDelay = ((index % 4) * 70) + "ms";
+      el.classList.add("hct-pop");
+    }
+    if (!("IntersectionObserver" in window)) {
+      numbers.forEach(pop);
+      hosts.forEach(arrive);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        if (numbers.indexOf(el) !== -1) pop(el, numbers.indexOf(el));
+        else arrive(el);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.35, rootMargin: "0px 0px -6% 0px" });
+    numbers.concat(hosts).forEach(function (el) { io.observe(el); });
+  });
+
+  /* 3 · Text state swap settle, following the existing panels'
+     own text changes (compass, orchestrator, expedition, ways). */
+  safe(function () {
+    if (!("MutationObserver" in window)) return;
+    ["signProof", "orchProof", "expPanel"].forEach(function (id) {
+      watchPanel(document.getElementById(id));
+    });
+    watchPanel(document.querySelector(".ways-detail"));
+    function watchPanel(panel) {
+      if (!panel) return;
+      var timer = null;
+      new MutationObserver(function () {
+        if (reduced) return;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(function () {
+          panel.classList.remove("hct-swap-in");
+          void panel.offsetWidth;
+          panel.classList.add("hct-swap-in");
+          window.setTimeout(function () { panel.classList.remove("hct-swap-in"); }, 560);
+        }, 30);
+      }).observe(panel, { characterData: true, childList: true, subtree: true });
+    }
+  });
+
+  /* 17 · Trail-note toast: confirms a compass or patrol choice in
+     words already on the page. Visual only, never takes focus. */
+  var toast = null, toastTimer = null;
+  function showToast(message) {
+    if (!message) return;
+    safe(function () {
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.className = "hct-toast";
+        toast.setAttribute("aria-hidden", "true");
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      void toast.offsetWidth;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () {
+        if (toast) toast.classList.remove("show");
+      }, reduced ? 1600 : 2300);
+    });
+  }
+
+  /* 4 + 18 · Leaf-and-firefly burst on a real selection. Capped,
+     pointer-transparent, and silent under reduced motion. */
+  var liveParticles = 0;
+  function burst(x, y) {
+    if (reduced || liveParticles > 36 || !document.body) return;
+    var colours = ["#f0c86a", "#d9a441", "#c65d2e", "#8fd0c5", "#fbf7ea"];
+    for (var i = 0; i < 12; i++) {
+      (function (i) {
+        var p = document.createElement("span");
+        p.className = "hct-particle" + (i % 3 === 0 ? " round" : "");
+        p.setAttribute("aria-hidden", "true");
+        var size = 5 + (i % 4) * 2;
+        p.style.width = size + "px";
+        p.style.height = size + "px";
+        p.style.left = x + "px";
+        p.style.top = y + "px";
+        p.style.background = colours[i % colours.length];
+        document.body.appendChild(p);
+        liveParticles++;
+        var angle = (Math.PI * 2 * i) / 12 + (i % 5) * 0.14;
+        var distance = 42 + (i % 4) * 16;
+        var dx = Math.cos(angle) * distance;
+        var dy = Math.sin(angle) * distance - 26;
+        function done() { liveParticles--; if (p.parentNode) p.parentNode.removeChild(p); }
+        if (p.animate) {
+          var anim = p.animate([
+            { transform: "translate(-50%,-50%) rotate(0deg) scale(1)", opacity: 1 },
+            { transform: "translate(calc(-50% + " + dx.toFixed(1) + "px), calc(-50% + " +
+                dy.toFixed(1) + "px)) rotate(" + (140 + i * 37) + "deg) scale(.25)", opacity: 0 }
+          ], { duration: 680 + (i % 3) * 110, easing: "cubic-bezier(.22,1,.36,1)" });
+          if (anim && anim.finished && anim.finished.then) anim.finished.then(done, done);
+          else window.setTimeout(done, 950);
+        } else {
+          window.setTimeout(done, 60);
+        }
+      })(i);
+    }
+  }
+  function burstFromEvent(event, el) {
+    var x, y;
+    if (event && event.clientX) { x = event.clientX; y = event.clientY; }
+    else if (el && el.getBoundingClientRect) {
+      var r = el.getBoundingClientRect();
+      x = r.left + r.width / 2;
+      y = r.top + r.height / 2;
+    } else return;
+    burst(x, y);
+  }
+
+  /* Compass boards and patrol tiles: toast + burst on click/tap or
+     keyboard activation only, never on hover or focus preview. */
+  safe(function () {
+    all("button.board[data-direction]").forEach(function (board) {
+      board.addEventListener("click", function (event) {
+        var strong = textOf(board.querySelector("strong"));
+        var span = textOf(board.querySelector("span"));
+        showToast(span ? strong + " · " + span : strong);
+        burstFromEvent(event, board);
+      });
+    });
+    all(".way-tile").forEach(function (tile) {
+      tile.addEventListener("click", function (event) {
+        var kicker = textOf(tile.querySelector(".way-k"));
+        var title = textOf(tile.querySelector("h3"));
+        showToast(kicker && title ? kicker + " · " + title : title);
+        burstFromEvent(event, tile);
+      });
+    });
+  });
+
+  /* 9 · Touch equivalent of the card-stack spring: a brief press
+     settle on tap, released on up, cancel or leave. */
+  safe(function () {
+    if (reduced) return;
+    all(".card, .tool-card, .bcard, .ecard, .proof-cell, .way-tile").forEach(function (card) {
+      function press() { card.classList.add("hct-pressed"); }
+      function release() { card.classList.remove("hct-pressed"); }
+      card.addEventListener("pointerdown", press, { passive: true });
+      card.addEventListener("pointerup", release, { passive: true });
+      card.addEventListener("pointercancel", release, { passive: true });
+      card.addEventListener("pointerleave", release, { passive: true });
+    });
+  });
 })();
 </script>
 </body>

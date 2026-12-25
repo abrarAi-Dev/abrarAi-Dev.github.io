@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en" data-dualcam-try="2026-12-25">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="description" content="DualCam browser trial. Record portrait and landscape video from one take, right in your browser.">
+<title>DualCam Try - Portrait and Landscape From One Take</title>
+<style>
+:root{
+  --bg:#0b0f14; --panel:#131a22; --panel2:#18212c; --line:#263241;
+  --text:#f2f6fa; --muted:#a9b8c6; --accent:#ff4d4d; --accent2:#37d99a;
+  --focus:#7cc7ff; --radius:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:radial-gradient(900px 500px at 50% -10%, #1a2a3a 0%, var(--bg) 55%);
+  color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.45; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:14px 0 6px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+h1 .dot{color:var(--accent)}
+.tag{color:var(--muted);font-size:clamp(15px,2.6vw,18px);margin:0 auto;max-width:620px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:16px}
+.stage{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/10;max-height:62vh;width:100%}
+.stage video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.stage .placeholder{
+  position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;
+  text-align:center;padding:24px;color:var(--muted);background:linear-gradient(160deg,#101922,#0b0f14);
+}
+.stage .placeholder strong{color:var(--text);font-size:19px}
+.guide{position:absolute;inset:0;pointer-events:none;display:none}
+.guide span{position:absolute;border:2px dashed rgba(255,255,255,.55);border-radius:10px}
+.guide .g-portrait{top:4%;bottom:4%;left:50%;transform:translateX(-50%);aspect-ratio:9/16;max-width:92%}
+.guide .g-landscape{left:3%;right:3%;top:50%;transform:translateY(-50%);aspect-ratio:16/9;max-height:92%}
+.guide .g-label{position:absolute;top:8px;left:10px;background:rgba(0,0,0,.55);color:#fff;
+  font-size:12px;padding:3px 8px;border-radius:999px;border:0}
+.rec-badge{position:absolute;top:12px;right:12px;display:none;align-items:center;gap:8px;
+  background:rgba(0,0,0,.6);padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums;font-weight:700}
+.rec-badge.on{display:flex}
+.rec-dot{width:11px;height:11px;border-radius:50%;background:var(--accent);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;margin-bottom:8px}
+.picker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.picker label{
+  display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-align:center;
+  background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:14px 8px;min-height:64px;
+  font-weight:700;font-size:16px;
+}
+.picker label small{color:var(--muted);font-weight:500;font-size:13px}
+.picker input{position:absolute;opacity:0;width:1px;height:1px}
+.picker label:has(input:checked){border-color:var(--accent2);background:#12261f}
+.picker label:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:18px}
+.controls .left{justify-self:start}
+.controls .right{justify-self:end}
+button{font:inherit;cursor:pointer;border-radius:14px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--text);min-height:56px;padding:12px 18px;font-weight:700;font-size:16px}
+button:hover:not(:disabled){border-color:#3a4d63}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.btn-primary{background:var(--accent2);color:#06251a;border-color:transparent;width:100%;font-size:18px;min-height:60px}
+.btn-record{
+  width:88px;height:88px;border-radius:50%;padding:0;background:transparent;border:4px solid #fff;
+  display:grid;place-items:center;justify-self:center;
+}
+.btn-record .inner{width:64px;height:64px;border-radius:50%;background:var(--accent);transition:border-radius .15s ease,width .15s ease,height .15s ease}
+.btn-record.recording .inner{width:34px;height:34px;border-radius:9px}
+.btn-photo{min-width:76px;min-height:64px;border-radius:16px}
+.hint{color:var(--muted);text-align:center;font-size:14px;margin:10px 0 0}
+.status{margin-top:14px;background:#0e1620;border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;min-height:52px;display:flex;align-items:center}
+.status.ok{border-color:#1f5c44}.status.warn{border-color:#7a5a17}.status.err{border-color:#7a2b2b}
+.toast{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+  background:#e8f2fa;color:#0b0f14;font-weight:700;padding:13px 18px;border-radius:999px;max-width:min(92vw,560px);
+  text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:20;
+  box-shadow:0 10px 34px rgba(0,0,0,.45);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+h2{font-size:24px;margin:4px 0 6px}
+.empty{color:var(--muted);border:2px dashed var(--line);border-radius:14px;padding:28px 18px;text-align:center}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+.result{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.result video,.result img{width:100%;border-radius:10px;background:#000;display:block;max-height:420px;object-fit:contain}
+.result .meta{color:var(--muted);font-size:14px;margin:10px 0}
+.result button{width:100%;background:var(--accent2);color:#06251a;border-color:transparent;min-height:58px}
+.note{color:var(--muted)}
+.note strong{color:var(--text)}
+.price{text-align:center}
+.price .amount{font-size:clamp(28px,5vw,40px);font-weight:800;margin:6px 0}
+.price p{color:var(--muted);margin:6px auto;max-width:560px}
+footer{color:var(--muted);text-align:center;font-size:14px;margin-top:22px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:560px){
+  .stage{aspect-ratio:4/5;max-height:58vh}
+  .controls{grid-template-columns:1fr auto 1fr}
+  button{padding:12px 12px}
+  .btn-photo{min-width:68px}
+}
+@media (min-width:900px){ .stage{aspect-ratio:16/9} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body data-dualcam-try="2026-12-25">
+<main class="wrap">
+  <header>
+    <h1>DualCam<span class="dot">.</span> Try it in your browser</h1>
+    <p class="tag">One take, two framings. Record portrait for Reels and Shorts plus landscape for YouTube at the same time, with sound.</p>
+  </header>
+
+  <section class="card" aria-labelledby="camera-heading">
+    <h2 id="camera-heading" class="sr-only">Camera</h2>
+    <div class="stage">
+      <video id="preview" autoplay muted playsinline aria-label="Live camera preview"></video>
+      <div class="guide" id="guide" aria-hidden="true">
+        <span class="g-portrait" id="guidePortrait"></span>
+        <span class="g-landscape" id="guideLandscape"></span>
+        <span class="g-label" id="guideLabel">Both framings</span>
+      </div>
+      <div class="rec-badge" id="recBadge" aria-hidden="true"><span class="rec-dot"></span><span id="timer">00:00</span></div>
+      <div class="placeholder" id="placeholder">
+        <strong>Your camera preview will appear here</strong>
+        <span>Tap Start camera and allow camera and microphone access. This page needs a secure HTTPS connection.</span>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <button type="button" class="btn-primary" id="startBtn">Start camera</button>
+    </div>
+
+    <fieldset style="margin-top:18px">
+      <legend>What do you want from this take?</legend>
+      <div class="picker" role="radiogroup" aria-label="Output format">
+        <label><input type="radio" name="format" value="portrait">Portrait<small>9:16 video and photo</small></label>
+        <label><input type="radio" name="format" value="both" checked>Both<small>9:16 plus 16:9</small></label>
+        <label><input type="radio" name="format" value="landscape">Landscape<small>16:9 video and photo</small></label>
+      </div>
+    </fieldset>
+
+    <div class="controls">
+      <div class="left">
+        <button type="button" id="switchBtn" disabled aria-label="Switch between front and rear camera">Flip camera</button>
+      </div>
+      <button type="button" class="btn-record" id="recordBtn" disabled aria-label="Start recording" aria-pressed="false">
+        <span class="inner" aria-hidden="true"></span>
+      </button>
+      <div class="right">
+        <button type="button" class="btn-photo" id="photoBtn" disabled aria-label="Take photo">Photo</button>
+      </div>
+    </div>
+    <p class="hint" id="recordHint">Start the camera first. Then tap the red button to record. Tap Photo any time the preview is live, including while recording.</p>
+
+    <div class="status" id="status" role="status" aria-live="polite">Ready when you are. Nothing is uploaded. Files stay on this device until you save or share them.</div>
+  </section>
+
+  <section class="card" aria-labelledby="results-heading">
+    <h2 id="results-heading">Your take</h2>
+    <div class="empty" id="emptyState">No take yet. Record a video or tap Photo and your portrait and landscape files will appear here, ready to save.</div>
+    <div class="results" id="results"></div>
+    <div id="clearRow" style="display:none;margin-top:14px">
+      <button type="button" id="clearBtn">Clear these files</button>
+    </div>
+  </section>
+
+  <section class="card note" aria-labelledby="honest-heading">
+    <h2 id="honest-heading">An honest note</h2>
+    <p><strong>This browser trial uses one camera at a time.</strong> You can flip between the front and rear camera, and one take still gives you both portrait and landscape framings.</p>
+    <p>The native DualCam app is the full version: <strong>front plus rear camera together</strong>, so you and what you are filming are in the same moment.</p>
+    <p>Nothing here is uploaded. Your video and photos are made on this device and stay here until you save or share them.</p>
+  </section>
+
+  <section class="card price" aria-labelledby="price-heading">
+    <h2 id="price-heading">Simple pricing, coming with the App Store launch</h2>
+    <p class="amount">7 day free trial, then $4.99 once</p>
+    <p>One time lifetime unlock. No subscription. No monthly bill. This browser trial is free and has no checkout.</p>
+  </section>
+
+  <footer>DualCam browser trial. Best on a recent iPhone, iPad, Android phone, or desktop browser over HTTPS.</footer>
+</main>
+<div class="toast" id="toast" aria-hidden="true"></div>
+
+<script>
+"use strict";
+(function () {
+  var SIZES = {
+    portrait: { width: 720, height: 1280, label: "Portrait 9:16" },
+    landscape: { width: 1280, height: 720, label: "Landscape 16:9" }
+  };
+  var MIME_CANDIDATES = [
+    "video/mp4;codecs=avc1.640028,mp4a.40.2",
+    "video/mp4;codecs=avc1,mp4a.40.2",
+    "video/mp4",
+    "video/webm;codecs=vp9,opus",
+    "video/webm;codecs=vp8,opus",
+    "video/webm;codecs=vp9",
+    "video/webm;codecs=vp8",
+    "video/webm"
+  ];
+
+  var preview = document.getElementById("preview");
+  var placeholder = document.getElementById("placeholder");
+  var guide = document.getElementById("guide");
+  var guidePortrait = document.getElementById("guidePortrait");
+  var guideLandscape = document.getElementById("guideLandscape");
+  var guideLabel = document.getElementById("guideLabel");
+  var startBtn = document.getElementById("startBtn");
+  var switchBtn = document.getElementById("switchBtn");
+  var recordBtn = document.getElementById("recordBtn");
+  var photoBtn = document.getElementById("photoBtn");
+  var statusEl = document.getElementById("status");
+  var toastEl = document.getElementById("toast");
+  var recBadge = document.getElementById("recBadge");
+  var timerEl = document.getElementById("timer");
+  var resultsEl = document.getElementById("results");
+  var emptyState = document.getElementById("emptyState");
+  var clearRow = document.getElementById("clearRow");
+  var clearBtn = document.getElementById("clearBtn");
+  var recordHint = document.getElementById("recordHint");
+
+  var state = "idle"; // idle, starting, preview, recording, stopping
+  var stream = null;
+  var facing = "user"; // user or environment
+  var recorders = []; // {kind, recorder, chunks, canvas, stream, audioClone}
+  var drawRaf = 0;
+  var activeCanvases = {}; // kind -> canvas while recording
+  var startedAt = 0;
+  var timerId = 0;
+  var resultUrls = [];
+  var toastId = 0;
+
+  function setStatus(message, kind) {
+    statusEl.textContent = message;
+    statusEl.className = "status" + (kind ? " " + kind : "");
+  }
+  function toast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    window.clearTimeout(toastId);
+    toastId = window.setTimeout(function () { toastEl.classList.remove("show"); }, 3600);
+  }
+  function selectedKinds() {
+    var picked = document.querySelector('input[name="format"]:checked');
+    var value = picked ? picked.value : "both";
+    if (value === "portrait") return ["portrait"];
+    if (value === "landscape") return ["landscape"];
+    return ["portrait", "landscape"];
+  }
+  function updateGuide() {
+    var kinds = selectedKinds();
+    guidePortrait.style.display = kinds.indexOf("portrait") >= 0 ? "block" : "none";
+    guideLandscape.style.display = kinds.indexOf("landscape") >= 0 ? "block" : "none";
+    guideLabel.textContent = kinds.length === 2 ? "Both framings" : SIZES[kinds[0]].label;
+  }
+  function syncButtons() {
+    var live = state === "preview" || state === "recording";
+    startBtn.disabled = state === "starting" || state === "recording" || state === "stopping";
+    startBtn.textContent = live ? "Restart camera" : (state === "starting" ? "Starting camera..." : "Start camera");
+    switchBtn.disabled = !live || state === "recording";
+    recordBtn.disabled = !(state === "preview" || state === "recording");
+    photoBtn.disabled = !live;
+    recordBtn.classList.toggle("recording", state === "recording");
+    recordBtn.setAttribute("aria-pressed", state === "recording" ? "true" : "false");
+    recordBtn.setAttribute("aria-label", state === "recording" ? "Stop recording" : "Start recording");
+    recBadge.classList.toggle("on", state === "recording");
+    recordHint.textContent = state === "recording"
+      ? "Recording now. Tap the red button to stop. Tap Photo to grab stills from this same take."
+      : (live ? "Tap the red button to record. Tap Photo any time for stills. Flip switches front and rear camera."
+              : "Start the camera first. Then tap the red button to record. Tap Photo any time the preview is live, including while recording.");
+  }
+  function formatTime(ms) {
+    var total = Math.floor(ms / 1000);
+    var m = Math.floor(total / 60), s = total % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function friendlyError(err) {
+    if (!err) return "Something went wrong. Please try again.";
+    if (err.name === "NotAllowedError" || err.name === "SecurityError") {
+      return "Camera or microphone permission was blocked. Allow access in your browser settings, then tap Start camera again. This page also needs HTTPS.";
+    }
+    if (err.name === "NotFoundError" || err.name === "OverconstrainedError") {
+      return "No matching camera was found on this device. Try Flip camera, or try another browser or device.";
+    }
+    if (err.name === "NotReadableError") {
+      return "The camera looks busy in another app or tab. Close that, then tap Start camera again.";
+    }
+    return "Could not start the camera (" + (err.name || "error") + "). Please try again.";
+  }
+  function stopStreamTracks(s) {
+    if (!s) return;
+    s.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+  }
+
+  function constraintsFor(mode, exact) {
+    var video = {
+      width: { ideal: 1920 },
+      height: { ideal: 1080 },
+      frameRate: { ideal: 30, max: 30 }
+    };
+    video.facingMode = exact ? { exact: mode } : { ideal: mode };
+    return { video: video, audio: { echoCancellation: true, noiseSuppression: true } };
+  }
+
+  function getStream(mode) {
+    // Try exact facing first, then ideal, then any camera with audio,
+    // then video only as a last resort so the trial still opens.
+    // A permission refusal stops the chain at once, so the browser
+    // does not prompt again and again for the same refusal.
+    function fallback(err, next) {
+      if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
+        // Mic may be the refused half. One video only try tells us.
+        return navigator.mediaDevices.getUserMedia({ video: constraintsFor(mode, false).video, audio: false })
+          .catch(function () { throw err; });
+      }
+      return next();
+    }
+    return navigator.mediaDevices.getUserMedia(constraintsFor(mode, true))
+      .catch(function (err) {
+        return fallback(err, function () {
+          return navigator.mediaDevices.getUserMedia(constraintsFor(mode, false));
+        });
+      })
+      .catch(function (err) {
+        if (err && err.name === "NotAllowedError") throw err;
+        return navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+          .catch(function () {
+            return navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          })
+          .catch(function () { throw err; });
+      });
+  }
+
+  function startCamera(mode) {
+    if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setStatus("This browser trial needs a secure HTTPS page and a browser with camera support. Open it over HTTPS on a recent iPhone, iPad, Android, or desktop browser.", "err");
+      toast("HTTPS and camera support are needed.");
+      return Promise.resolve();
+    }
+    state = "starting";
+    syncButtons();
+    setStatus("Asking for camera and microphone permission...");
+    stopStreamTracks(stream);
+    stream = null;
+    return getStream(mode).then(function (s) {
+      stream = s;
+      facing = mode;
+      preview.srcObject = s;
+      placeholder.style.display = "none";
+      guide.style.display = "block";
+      var playPromise = preview.play();
+      if (playPromise && playPromise.catch) playPromise.catch(function () {});
+      state = "preview";
+      var hasAudio = s.getAudioTracks().length > 0;
+      setStatus(hasAudio
+        ? "Camera is live with sound. Pick Portrait, Landscape, or Both, then tap the red button."
+        : "Camera is live without a microphone track, so video will be silent.", hasAudio ? "ok" : "warn");
+      syncButtons();
+    }).catch(function (err) {
+      state = "idle";
+      placeholder.style.display = "flex";
+      guide.style.display = "none";
+      setStatus(friendlyError(err), "err");
+      toast("Camera did not start.");
+      syncButtons();
+    });
+  }
+
+  // Cover crop the live video into a target canvas, centered.
+  function drawCover(canvas) {
+    var vw = preview.videoWidth, vh = preview.videoHeight;
+    if (!vw || !vh) return false;
+    var ctx = canvas.getContext("2d");
+    var scale = Math.max(canvas.width / vw, canvas.height / vh);
+    var sw = canvas.width / scale, sh = canvas.height / scale;
+    var sx = (vw - sw) / 2, sy = (vh - sh) / 2;
+    ctx.drawImage(preview, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+    return true;
+  }
+  function makeCanvas(kind) {
+    var c = document.createElement("canvas");
+    c.width = SIZES[kind].width;
+    c.height = SIZES[kind].height;
+    return c;
+  }
+  function drawLoop() {
+    Object.keys(activeCanvases).forEach(function (kind) { drawCover(activeCanvases[kind]); });
+    if (state === "recording") drawRaf = window.requestAnimationFrame(drawLoop);
+  }
+  function pickMime() {
+    if (typeof MediaRecorder === "undefined") return "";
+    for (var i = 0; i < MIME_CANDIDATES.length; i++) {
+      try {
+        if (MediaRecorder.isTypeSupported(MIME_CANDIDATES[i])) return MIME_CANDIDATES[i];
+      } catch (e) {}
+    }
+    return "";
+  }
+  function extensionFor(mime) {
+    return mime && mime.indexOf("mp4") >= 0 ? "mp4" : "webm";
+  }
+  function stamp() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+  }
+  function prettySize(bytes) {
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  }
+
+  function addResult(kind, blob, filename, isPhoto) {
+    var url = URL.createObjectURL(blob);
+    resultUrls.push(url);
+    emptyState.style.display = "none";
+    clearRow.style.display = "block";
+
+    var card = document.createElement("div");
+    card.className = "result";
+    var media;
+    if (isPhoto) {
+      media = document.createElement("img");
+      media.alt = SIZES[kind].label + " photo from your take";
+    } else {
+      media = document.createElement("video");
+      media.controls = true;
+      media.playsInline = true;
+      media.setAttribute("playsinline", "");
+      media.preload = "metadata";
+      media.setAttribute("aria-label", SIZES[kind].label + " video from your take");
+    }
+    media.src = url;
+
+    var meta = document.createElement("p");
+    meta.className = "meta";
+    meta.textContent = SIZES[kind].label + (isPhoto ? " photo" : " video") + " - " +
+      SIZES[kind].width + "x" + SIZES[kind].height + " - " + prettySize(blob.size) + " - " + filename;
+
+    var saveBtn = document.createElement("button");
+    saveBtn.type = "button";
+    saveBtn.textContent = "Save to Photos / Download";
+    saveBtn.setAttribute("aria-label", "Save " + SIZES[kind].label + (isPhoto ? " photo" : " video"));
+    saveBtn.addEventListener("click", function () {
+      saveFile(blob, filename);
+    });
+
+    card.appendChild(media);
+    card.appendChild(meta);
+    card.appendChild(saveBtn);
+    resultsEl.appendChild(card);
+    return card;
+  }
+
+  // Must run inside the tap or click gesture so iOS allows the share sheet.
+  function saveFile(blob, filename) {
+    var file = null;
+    try { file = new File([blob], filename, { type: blob.type || "application/octet-stream" }); } catch (e) {}
+    if (file && navigator.canShare && navigator.share) {
+      var can = false;
+      try { can = navigator.canShare({ files: [file] }); } catch (e) { can = false; }
+      if (can) {
+        navigator.share({ files: [file], title: filename }).then(function () {
+          setStatus("Shared. On iPhone or iPad, choose Save Video or Save Image in the share sheet to put it in Photos.", "ok");
+          toast("Saved or shared. Check Photos.");
+        }).catch(function (err) {
+          if (err && err.name === "AbortError") {
+            setStatus("Save cancelled. Your file is still here under Your take whenever you are ready.", "warn");
+            toast("Save cancelled.");
+          } else {
+            setStatus("Sharing did not work here, so a direct download was started instead.", "warn");
+            downloadFile(blob, filename);
+          }
+        });
+        return;
+      }
+    }
+    downloadFile(blob, filename);
+  }
+  function downloadFile(blob, filename) {
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      setStatus("Download started for " + filename + ". On iPhone, if it opens instead of saving, use the share button in that view and choose Save Video or Save Image.", "ok");
+      toast("Download started.");
+    } catch (e) {
+      setStatus("Save failed in this browser. Try again, or try Safari on iPhone and iPad, or Chrome on Android and desktop.", "err");
+      toast("Save failed. Please try again.");
+    }
+  }
+
+  function takePhoto() {
+    if (!stream || !preview.videoWidth) {
+      setStatus("Start the camera first, then tap Photo.", "warn");
+      return;
+    }
+    var kinds = selectedKinds();
+    var made = 0;
+    kinds.forEach(function (kind) {
+      var canvas = activeCanvases[kind] || makeCanvas(kind);
+      if (!activeCanvases[kind]) drawCover(canvas);
+      var finish = function (blob) {
+        if (!blob) {
+          setStatus("Photo capture failed in this browser. Please try again.", "err");
+          return;
+        }
+        var ext = blob.type === "image/png" ? "png" : "jpg";
+        addResult(kind, blob, "dualcam-" + kind + "-" + stamp() + "." + ext, true);
+        made += 1;
+        if (made === kinds.length) {
+          setStatus(kinds.length === 2
+            ? "Two photos saved under Your take, portrait and landscape from the same moment."
+            : SIZES[kind].label + " photo saved under Your take.", "ok");
+          toast("Photo ready under Your take.");
+        }
+      };
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (blob) finish(blob);
+          else canvas.toBlob(finish, "image/png");
+        }, "image/jpeg", 0.92);
+      } else {
+        setStatus("Photo capture is not supported in this browser.", "err");
+      }
+    });
+  }
+
+  function startRecording() {
+    if (state !== "preview" || !stream) return;
+    if (typeof MediaRecorder === "undefined") {
+      setStatus("Video recording is not supported in this browser yet. Photos still work. Try a recent Safari, Chrome, or Edge.", "err");
+      toast("Recording is not supported here.");
+      return;
+    }
+    var kinds = selectedKinds();
+    var mime = pickMime();
+    recorders = [];
+    activeCanvases = {};
+    try {
+      kinds.forEach(function (kind) {
+        var canvas = makeCanvas(kind);
+        activeCanvases[kind] = canvas;
+        drawCover(canvas);
+        if (!canvas.captureStream) throw new Error("captureStream unsupported");
+        var canvasStream = canvas.captureStream(30);
+        var audioClone = null;
+        var audioTracks = stream.getAudioTracks();
+        if (audioTracks.length) {
+          try { audioClone = audioTracks[0].clone(); } catch (e) { audioClone = audioTracks[0]; }
+          canvasStream.addTrack(audioClone);
+        }
+        var options = mime ? { mimeType: mime, videoBitsPerSecond: 6000000, audioBitsPerSecond: 128000 } : undefined;
+        var recorder;
+        try { recorder = new MediaRecorder(canvasStream, options); }
+        catch (e) { recorder = new MediaRecorder(canvasStream); }
+        var entry = { kind: kind, recorder: recorder, chunks: [], canvas: canvas, stream: canvasStream, audioClone: audioClone };
+        recorder.addEventListener("dataavailable", function (event) {
+          if (event.data && event.data.size) entry.chunks.push(event.data);
+        });
+        recorders.push(entry);
+      });
+    } catch (err) {
+      cleanupRecording();
+      setStatus("Recording could not start in this browser. Photos still work. Try a recent Safari, Chrome, or Edge.", "err");
+      toast("Recording could not start.");
+      return;
+    }
+    state = "recording";
+    startedAt = Date.now();
+    timerEl.textContent = "00:00";
+    timerId = window.setInterval(function () { timerEl.textContent = formatTime(Date.now() - startedAt); }, 250);
+    drawLoop();
+    recorders.forEach(function (entry) { entry.recorder.start(1000); });
+    setStatus(kinds.length === 2
+      ? "Recording portrait and landscape together, with sound. Tap Photo for stills, tap the red button to stop."
+      : "Recording " + SIZES[kinds[0]].label + " with sound. Tap Photo for a still, tap the red button to stop.", "ok");
+    syncButtons();
+  }
+
+  function cleanupRecording() {
+    window.cancelAnimationFrame(drawRaf);
+    window.clearInterval(timerId);
+    recorders.forEach(function (entry) {
+      if (entry.audioClone && entry.audioClone !== (stream && stream.getAudioTracks()[0])) {
+        try { entry.audioClone.stop(); } catch (e) {}
+      }
+      if (entry.stream) {
+        entry.stream.getVideoTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      }
+    });
+    recorders = [];
+    activeCanvases = {};
+  }
+
+  function stopRecording() {
+    if (state !== "recording") return;
+    state = "stopping";
+    syncButtons();
+    setStatus("Finishing your take...");
+    var entries = recorders.slice();
+    var pending = entries.length;
+    if (!pending) { state = "preview"; syncButtons(); return; }
+    entries.forEach(function (entry) {
+      var finished = false;
+      var finishEntry = function () {
+        if (finished) return;
+        finished = true;
+        var type = entry.recorder.mimeType || (entry.chunks[0] && entry.chunks[0].type) || "video/webm";
+        var blob = new Blob(entry.chunks, { type: type });
+        if (blob.size) {
+          addResult(entry.kind, blob, "dualcam-" + entry.kind + "-" + stamp() + "." + extensionFor(type), false);
+        }
+        pending -= 1;
+        if (pending === 0) {
+          cleanupRecording();
+          state = stream ? "preview" : "idle";
+          setStatus(entries.length === 2
+            ? "Done. Portrait and landscape videos are under Your take. Tap Save to Photos on each one."
+            : "Done. Your video is under Your take. Tap Save to Photos to keep it.", "ok");
+          toast("Your take is ready.");
+          syncButtons();
+          var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          document.getElementById("results-heading").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        }
+      };
+      entry.recorder.addEventListener("stop", finishEntry, { once: true });
+      try {
+        if (entry.recorder.state !== "inactive") entry.recorder.stop();
+        else finishEntry();
+      } catch (e) { finishEntry(); }
+    });
+  }
+
+  startBtn.addEventListener("click", function () { startCamera(facing); });
+  switchBtn.addEventListener("click", function () {
+    if (state === "recording") return;
+    var next = facing === "user" ? "environment" : "user";
+    setStatus(next === "environment" ? "Switching to the rear camera..." : "Switching to the front camera...");
+    startCamera(next);
+  });
+  recordBtn.addEventListener("click", function () {
+    if (state === "preview") startRecording();
+    else if (state === "recording") stopRecording();
+  });
+  photoBtn.addEventListener("click", takePhoto);
+  document.querySelectorAll('input[name="format"]').forEach(function (input) {
+    input.addEventListener("change", updateGuide);
+  });
+  clearBtn.addEventListener("click", function () {
+    resultUrls.forEach(function (url) { URL.revokeObjectURL(url); });
+    resultUrls = [];
+    resultsEl.innerHTML = "";
+    emptyState.style.display = "block";
+    clearRow.style.display = "none";
+    setStatus("Cleared. Files you already saved to Photos or Downloads are not affected.", "ok");
+  });
+  window.addEventListener("pagehide", function () {
+    if (state === "recording") {
+      recorders.forEach(function (entry) {
+        try { if (entry.recorder.state !== "inactive") entry.recorder.stop(); } catch (e) {}
+      });
+    }
+    cleanupRecording();
+    stopStreamTracks(stream);
+    resultUrls.forEach(function (url) { URL.revokeObjectURL(url); });
+  });
+
+  updateGuide();
+  syncButtons();
+})();
+</script>
+</body>
+</html>
