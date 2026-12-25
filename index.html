@@ -921,6 +921,50 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
  .js .reveal,.js .reveal.in{transform:none}
 }
 
+/* ===== 3D FIRST SCREEN FIX: scene lives in the first viewport, mobile included ===== */
+#trail3d{inset:0 0 auto 0;height:min(100svh,980px)}
+.hero h1{text-shadow:0 2px 0 rgba(240,200,106,.35),0 5px 0 rgba(0,0,0,.28),0 12px 0 rgba(0,0,0,.18),0 26px 48px rgba(0,0,0,.55)}
+.trail3d-tag{font-size:11.5px;padding:9px 14px;background:rgba(8,27,19,.72);box-shadow:0 14px 30px rgba(0,0,0,.4),0 0 24px rgba(var(--alive-rgb),.28);animation:tagFloat 3.2s ease-in-out infinite}
+@keyframes tagFloat{50%{transform:translateY(-4px) rotateX(6deg)}}
+.hero .btn{box-shadow:0 6px 0 rgba(0,0,0,.38),0 20px 36px rgba(0,0,0,.34)}
+.hero .btn:active{box-shadow:0 2px 0 rgba(0,0,0,.38),0 10px 20px rgba(0,0,0,.3)}
+@media(max-width:900px){
+  .hero{padding-top:30px}
+  .signpost-card{transform:perspective(1000px) rotateY(-2.5deg) rotateX(1deg)}
+  .signpost-card .board{transform:translateZ(18px)}
+  .honor-box,.orch-ribbon{transform:perspective(900px) rotateX(2deg);box-shadow:0 26px 46px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16)}
+  .status-pill{margin-bottom:16px;box-shadow:0 12px 26px rgba(0,0,0,.36)}
+}
+@media(max-width:640px){
+  .hero h1{font-size:clamp(48px,13.5vw,64px)}
+  .hero .lede{margin-top:16px}
+  .honor-box{margin-top:16px}
+}
+@media(prefers-reduced-motion:reduce){.trail3d-tag{animation:none}.signpost-card,.honor-box,.orch-ribbon{transform:none}}
+/* ===== 3D PARITY: iOS, Android and computers, mobile not flattened ===== */
+#trail3d{height:min(100vh,980px);height:min(100svh,980px)}
+.hero{touch-action:pan-y}
+.honor-box,.orch-ribbon{-webkit-backdrop-filter:blur(10px)}
+.signpost-card,.honor-box,.orch-ribbon,.card,.direction-card{-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+@media(max-width:900px){
+  .hero-grid>div:first-child{transform:translateZ(24px)}
+  .hero .signpost-card{animation-name:signpost3dIn}
+  .signpost-card .board:hover,.signpost-card .board:focus-visible{transform:translateZ(44px) translateY(-3px) scale(1.015)}
+  .signpost-card .board[aria-pressed="true"]{transform:translateZ(40px) translateY(-2px) scale(1.012)}
+  .sign-proof.swap{transform:translateZ(18px) rotateX(-58deg) translateY(8px)}
+  .direction-card.is-matched{transform:perspective(900px) rotateX(2deg) translateY(-5px) translateZ(14px)}
+  .js .reveal{transform:perspective(1000px) rotateX(3deg) translateY(22px) translateZ(-20px)}
+  .js .reveal.in{transform:perspective(1000px) rotateX(0) translateY(0) translateZ(0)}
+  .card:active>*:nth-child(1),.panel:active>*:nth-child(1),.tool-card:active>*:nth-child(1){transform:translateZ(30px)}
+  .card:active>*:nth-child(2),.panel:active>*:nth-child(2),.tool-card:active>*:nth-child(2){transform:translateZ(20px)}
+  .orch-step:hover,.orch-step[aria-pressed="true"]{transform:perspective(800px) rotateX(3deg) translateY(-6px) translateZ(18px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-grid>div:first-child,.signpost-card,.signpost-card .board,.direction-card.is-matched,.js .reveal,.js .reveal.in{transform:none !important}
+}
+.honor-box,.orch-ribbon{background:rgba(6,23,15,.74)}
+.hero .lede,.hero-role,.hero-micro{text-shadow:0 2px 14px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9)}
+.status-pill{background:rgba(6,23,15,.78)}
 </style>
 </head>
 <body>
@@ -948,7 +992,7 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="trail3d-tag" id="trailTag">North · People first · Tap a sign</p>
+          <p class="trail3d-tag" id="trailTag">3D Trailhead · North · Tap a sign</p>
           <p class="status-pill"><span class="dot" aria-hidden="true"></span><span>Abrar Shariff Mohammed · The AI Scout, Columbia SC</span></p>
           <h1 tabindex="-1">Service first. <em>Systems that serve.</em></h1>
           <p class="lede"><strong>Service taught me people. Data taught me patterns. AI helps me connect both.</strong> Member experience, clean data and practical AI, checked by a person before it reaches a family.</p>
@@ -2138,7 +2182,9 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
 
   window.addEventListener("hashchange", function(){
     if (window.location.hash === "#main") return;
-    /* gentle camera push as sections arrive; reduced motion shows all at once */
+    show(routeFromHash());
+  });
+  /* gentle camera push as sections arrive; reduced motion shows all at once */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
   if (reduced || !("IntersectionObserver" in window)){
     revealEls.forEach(function(el){ el.classList.add("in"); });
@@ -2186,11 +2232,11 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
     var stars=[],flies=[],trees=[];
     function rand(seed){var x=Math.sin(seed*127.1)*43758.5453;return x-Math.floor(x)}
     for(var i=0;i<110;i++) stars.push({x:rand(i+1),y:rand(i+40)*.58,r:.5+rand(i+80)*1.5,p:rand(i+120)*6.28});
-    for(var j=0;j<34;j++) flies.push({x:rand(j+200),y:.35+rand(j+240)*.58,r:1+rand(j+280)*2,p:rand(j+320)*6.28});
+    for(var j=0;j<34;j++) flies.push({x:rand(j+200),y:.2+rand(j+240)*.72,r:1.3+rand(j+280)*2,p:rand(j+320)*6.28});
     for(var k=0;k<42;k++) trees.push({side:k%2?1:-1,z:rand(k+400),off:.16+rand(k+440)*.42,s:.75+rand(k+480)*.65});
     function size(){
       var r=hero.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,1.5);
-      W=Math.max(1,r.width); H=Math.max(1,r.height);
+      W=Math.max(1,r.width); H=Math.max(1,Math.min(r.height,window.innerHeight||r.height,980));
       canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
       ctx.setTransform(dpr,0,0,dpr,0,0); draw();
     }
@@ -2211,23 +2257,23 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
       ctx.lineTo(W+40,H);ctx.closePath();ctx.fill();
     }
     function draw(){
-      if(!W||!H)return;
+      if(!W||!H)return; ctx.shadowBlur=0;
       px+=(tx-px)*.045; py+=(ty-py)*.045; heading+=(headingTarget-heading)*.055; vanishShift+=(vanishTarget-vanishShift)*.055; burst*=.965; for(var ai=0;ai<3;ai++) accent[ai]+=(accentTarget[ai]-accent[ai])*.06; var ac=Math.round(accent[0])+","+Math.round(accent[1])+","+Math.round(accent[2]);
-      var horizon=H*.62+py*10, vanishX=W*.52+px*34+vanishShift*W*.07;
+      var horizon=H*.58+py*10, vanishX=W*.52+px*34+vanishShift*W*.07;
       var sky=ctx.createLinearGradient(0,0,0,H);
       sky.addColorStop(0,"#06170f");sky.addColorStop(.48,"#0d2b1f");sky.addColorStop(1,"#173d2c");
       ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
       stars.forEach(function(st){
-        var a=.28+.55*Math.abs(Math.sin(t*.0007+st.p));
+        var a=.45+.55*Math.abs(Math.sin(t*.0007+st.p));
         ctx.fillStyle="rgba(251,247,234,"+a.toFixed(2)+")";
         ctx.beginPath();ctx.arc(st.x*W+px*8,st.y*H+py*5,st.r,0,6.283);ctx.fill();
       });
-      var moonX=W*.84+px*18,moonY=H*.16+py*10;
+      var moonX=W*.82+px*18,moonY=H*.13+py*10,moonR=W<640?25:26;
       var glow=ctx.createRadialGradient(moonX,moonY,4,moonX,moonY,120);
-      glow.addColorStop(0,"rgba("+ac+","+(.5+burst*.35).toFixed(2)+")");glow.addColorStop(1,"rgba(240,200,106,0)");
+      glow.addColorStop(0,"rgba("+ac+","+(.32+burst*.3).toFixed(2)+")");glow.addColorStop(1,"rgba(240,200,106,0)");
       ctx.fillStyle=glow;ctx.fillRect(moonX-130,moonY-130,260,260);
-      ctx.fillStyle="#f3e3ba";ctx.beginPath();ctx.arc(moonX,moonY,24,0,6.283);ctx.fill();
-      ctx.fillStyle="#0d2b1f";ctx.beginPath();ctx.arc(moonX+10,moonY-6,21,0,6.283);ctx.fill();
+      ctx.fillStyle="#f3e3ba";ctx.beginPath();ctx.arc(moonX,moonY,moonR,0,6.283);ctx.fill();
+      ctx.fillStyle="#0d2b1f";ctx.beginPath();ctx.arc(moonX+moonR*.42,moonY-moonR*.25,moonR*.88,0,6.283);ctx.fill();
       ridge(horizon+16,H*.2,"rgba(18,49,36,.78)",px*22,1.7);
       ridge(horizon+42,H*.15,"rgba(13,38,27,.9)",px*38,4.1);
       var ground=ctx.createLinearGradient(0,horizon,0,H);
@@ -2238,9 +2284,9 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
       ctx.moveTo(vanishX-14,horizon);ctx.lineTo(vanishX+14,horizon);
       ctx.lineTo(W*.72,H+20);ctx.lineTo(W*.2,H+20);ctx.closePath();
       var trail=ctx.createLinearGradient(0,horizon,0,H);
-      trail.addColorStop(0,"rgba("+ac+",.22)");trail.addColorStop(1,"rgba("+ac+",.52)");
+      trail.addColorStop(0,"rgba("+ac+",.28)");trail.addColorStop(1,"rgba("+ac+",.58)");
       ctx.fillStyle=trail;ctx.fill();
-      ctx.strokeStyle="rgba("+ac+",.34)";ctx.lineWidth=1;
+      ctx.strokeStyle="rgba("+ac+",.62)";ctx.lineWidth=1.5;
       for(var n=0;n<13;n++){
         var z=((n/13)+(camera*.025))%1, y=horizon+Math.pow(z,2.25)*(H-horizon+30);
         var half=14+Math.pow(z,1.7)*W*.26;
@@ -2253,13 +2299,13 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
         var z=item.z,tr=item.tr,p=Math.pow(z,2.1);
         var x=vanishX+tr.side*(W*.08+p*W*tr.off)+px*(8+p*34);
         var y=horizon+p*(H-horizon)*1.02;
-        var h=(22+p*Math.min(250,H*.42))*tr.s;
+        var h=(28+p*Math.min(260,H*.44))*tr.s;
         pine(x,y,h,z<.45?"rgba(18,61,42,.82)":"rgba(5,24,16,.96)");
       });
       /* compass rose */
-      var cx=W*.075+px*12,cy=H*.2+py*8,cr=Math.min(54,W*.055);
+      var cr=Math.max(30,Math.min(52,W*.12)),cx=Math.max(cr+8,W*.09)+px*12,cy=H*.15+py*8;
       ctx.save();ctx.translate(cx,cy);ctx.rotate(heading+t*.000035+px*.12);
-      ctx.strokeStyle="rgba("+ac+",.55)";ctx.lineWidth=1;
+      ctx.fillStyle="rgba(6,23,15,.42)";ctx.beginPath();ctx.arc(0,0,cr,0,6.283);ctx.fill();ctx.strokeStyle="rgba("+ac+",.9)";ctx.lineWidth=1.7;
       ctx.beginPath();ctx.arc(0,0,cr,0,6.283);ctx.stroke();
       ctx.beginPath();ctx.arc(0,0,cr*.68,0,6.283);ctx.stroke();
       for(var a=0;a<8;a++){
@@ -2272,22 +2318,29 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
       flies.forEach(function(f){
         var x=f.x*W+Math.sin(t*.0008+f.p)*18+px*16;
         var y=f.y*H+Math.cos(t*.001+f.p)*10+py*8;
-        ctx.fillStyle="rgba("+ac+","+(.62+burst*.38).toFixed(2)+")";
+        ctx.shadowColor="rgba("+ac+",.95)";ctx.shadowBlur=8;ctx.fillStyle="rgba("+ac+","+(.85+burst*.15).toFixed(2)+")";
         ctx.beginPath();ctx.arc(x,y,f.r*(1+burst*1.6),0,6.283);ctx.fill();
       });
     }
     function frame(now){
-      t=now||0; camera=(window.scrollY||0)/900+t*.000012;
+      t=now||0; camera=(window.scrollY||0)/700+t*.000035;
       draw();
       if(visible&&!reduced) raf=window.requestAnimationFrame(frame); else raf=null;
     }
-    if(window.matchMedia("(hover:hover) and (pointer:fine)").matches&&!reduced){
+    if(!reduced){
       hero.addEventListener("pointermove",function(e){
         var r=hero.getBoundingClientRect();
         tx=((e.clientX-r.left)/r.width-.5)*2;
         ty=((e.clientY-r.top)/r.height-.5)*2;
       });
       hero.addEventListener("pointerleave",function(){tx=0;ty=0});
+      hero.addEventListener("touchmove",function(e){
+        if(!e.touches||!e.touches[0])return;
+        var r=hero.getBoundingClientRect(),tc=e.touches[0];
+        tx=((tc.clientX-r.left)/r.width-.5)*2;
+        ty=Math.max(-1,Math.min(1,((tc.clientY-r.top)/Math.min(r.height,window.innerHeight||r.height)-.5)*2));
+      },{passive:true});
+      window.addEventListener("orientationchange",function(){window.setTimeout(size,180)});
     }
     if("ResizeObserver" in window) new ResizeObserver(size).observe(hero); else window.addEventListener("resize",size);
     if("IntersectionObserver" in window){
@@ -2301,8 +2354,8 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
     if(reduced) draw(); else raf=window.requestAnimationFrame(frame);
   })();
 
-  /* Gentle 3D tilt for content cards. Fine pointer only. */
-  if(!reduced&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  /* Gentle 3D tilt for content cards. Mouse, iOS and Android touch. */
+  if(!reduced){
     Array.prototype.forEach.call(document.querySelectorAll(".card,.panel,.direction-card,.tool-card,.proof-strip a,.orch-step,.trail-stop,.t-card,.bcard,.ecard,.proof-cell,.way-tile"),function(card){
       card.classList.add("tilt3d");
       card.addEventListener("pointermove",function(e){
@@ -2314,11 +2367,12 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
       card.addEventListener("pointerleave",function(){
         card.classList.remove("is-tilting");card.style.transform="";
       });
+      card.addEventListener("pointerup",function(){card.classList.remove("is-tilting");card.style.transform="";});
+      card.addEventListener("pointercancel",function(){card.classList.remove("is-tilting");card.style.transform="";});
     });
   }
 
   show(routeFromHash());
-  });
 
   function closeMenu(){
     topbar.classList.remove("menu-open");
@@ -2500,10 +2554,10 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hero=document.querySelector(".hero"), tag=document.getElementById("trailTag");
   var moods={
-    member:{angle:0,rgb:[240,200,106],shift:0,label:"North · People first · Tap a sign"},
-    data:{angle:Math.PI/2,rgb:[143,208,197],shift:1,label:"East · Honest numbers · Clean data"},
-    ai:{angle:Math.PI,rgb:[242,166,90],shift:.35,label:"South · Checked by a person · Practical AI"},
-    language:{angle:-Math.PI/2,rgb:[243,227,186],shift:-1,label:"West · Every time · Plain language"}
+    member:{angle:0,rgb:[240,200,106],shift:0,label:"3D Trailhead · North · People first · Tap a sign"},
+    data:{angle:Math.PI/2,rgb:[143,208,197],shift:1,label:"3D Trailhead · East · Honest numbers · Clean data"},
+    ai:{angle:Math.PI,rgb:[242,166,90],shift:.35,label:"3D Trailhead · South · Checked by a person · Practical AI"},
+    language:{angle:-Math.PI/2,rgb:[243,227,186],shift:-1,label:"3D Trailhead · West · Every time · Plain language"}
   };
   var proof=document.getElementById("signProof");
   function answerDirection(key,announce){
