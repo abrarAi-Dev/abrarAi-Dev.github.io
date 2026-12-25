@@ -991,9 +991,96 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
 @media(max-width:900px){.exp-steps{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.exp-steps{grid-template-columns:1fr}.expedition{padding:26px 20px}}
 @media(prefers-reduced-motion:reduce){.exp-step,.exp-panel,.exp-track i{transition:none}.exp-step:hover,.exp-step[aria-pressed="true"],.exp-panel.swap{transform:none}}
+
+/* ===== LIVING FOREST BEHIND THE SCROLL: whole page, iOS Android desktop =====
+   A fixed canvas sits behind every section. As AB scrolls, pine layers pass at
+   different speeds, mist drifts, pollen falls and the light warms. The dark
+   hero covers it at the top, so leaving the hero feels like stepping onto
+   the trail. Content cards stay solid cream, so words always win. */
+#forestScroll{position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:0;pointer-events:none}
+body{background:#f3ecd2}
+main,footer.site{position:relative;z-index:1}
+.topbar{z-index:50}
+.view{background:transparent}
+/* soft paper halo so headings stay crisp over the trees */
+.stop-head,.page-head{text-shadow:0 1px 0 rgba(251,247,234,.9),0 0 22px rgba(251,247,234,.85)}
+.sec-intro,.eyebrow{text-shadow:0 1px 0 rgba(251,247,234,.9),0 0 16px rgba(251,247,234,.8)}
+.sec-intro,.page-head .lede{background:rgba(251,247,234,.82);padding:12px 16px;border-radius:14px;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:0 10px 26px rgba(30,70,52,.10)}
+.eyebrow{width:fit-content;max-width:100%;background:rgba(251,247,234,.72);padding:6px 12px 6px 10px;border-radius:999px}
+
+/* ===== COMPASS DIAL: direction boards reworked =====
+   The four wooden arrow boards become one turning compass. Tap North, East,
+   South or West and the needle swings, the ring lights and the proof below
+   flips. Same buttons, same keyboard order, clearer on a phone. */
+.post-wrap{margin-top:20px;padding:0}
+.post,.post-base{display:none}
+.boards{position:relative;display:block;height:404px;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(255,253,244,.96) 0 27%,rgba(243,227,186,.55) 28% 42%,rgba(227,236,221,.5) 43% 62%,rgba(30,70,52,.10) 63% 100%);
+  box-shadow:inset 0 0 0 2px rgba(185,130,46,.55),inset 0 0 0 12px rgba(251,247,234,.65),inset 0 0 0 14px rgba(185,130,46,.35),inset 0 24px 48px rgba(30,70,52,.16),0 24px 48px rgba(30,70,52,.18);
+  transform-style:preserve-3d}
+.boards::before{content:"";position:absolute;inset:9px;border-radius:50%;pointer-events:none;opacity:.75;
+  background:repeating-conic-gradient(from -1deg,rgba(107,74,47,.55) 0 1.6deg,transparent 1.6deg 15deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 0 84%,#000 85% 94%,transparent 95%);
+  mask-image:radial-gradient(circle,transparent 0 84%,#000 85% 94%,transparent 95%)}
+.boards::after{content:"";position:absolute;inset:17%;border-radius:50%;pointer-events:none;
+  border:1.5px dashed rgba(185,130,46,.5)}
+.compass-needle{position:absolute;left:50%;top:50%;width:256px;height:256px;margin:-128px;z-index:2;pointer-events:none;border-radius:50%;
+  border:6px solid transparent;border-top-color:#c65d2e;border-bottom-color:rgba(30,70,52,.38);
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.22));
+  transform:rotate(var(--needle,0deg));transition:transform .85s cubic-bezier(.22,1.35,.36,1)}
+.compass-needle::before{content:"";position:absolute;left:50%;top:-17px;margin-left:-12px;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:20px solid #c65d2e}
+.compass-needle::after{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-8px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:14px solid rgba(30,70,52,.55)}
+.compass-hub{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px;z-index:3;border-radius:50%;pointer-events:none;
+  display:grid;place-items:center;color:#f0c86a;background:radial-gradient(circle at 35% 30%,#2c5c44,#123124 72%);
+  border:2px solid #d9a441;box-shadow:0 20px 40px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.25)}
+.compass-hub svg{width:40px;height:40px}
+.compass-hub small{position:absolute;bottom:11px;font-family:"IBM Plex Mono",monospace;font-size:8px;font-weight:600;letter-spacing:.22em;color:#f3e3ba}
+.signpost-card .board{position:absolute;z-index:4;width:196px;min-height:66px;padding:11px 16px 10px;border-radius:999px;clip-path:none;
+  background:linear-gradient(180deg,#2c5c44,#173d2c);color:#fbf7ea;text-align:center;
+  box-shadow:0 18px 34px rgba(18,49,36,.38),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.28);
+  transition:transform .38s var(--ease),filter .3s ease,box-shadow .3s ease,background .3s ease}
+.signpost-card .board strong{font-size:19px;line-height:1.15;color:#fbf7ea}
+.signpost-card .board span{font-size:9px;color:#f0c86a;margin-top:2px}
+.signpost-card .board[data-direction="member"]{left:50%;top:14px;transform:translateX(-50%) translateZ(40px)}
+.signpost-card .board[data-direction="ai"]{left:50%;bottom:14px;transform:translateX(-50%) translateZ(40px)}
+.signpost-card .board[data-direction="data"]{right:8px;top:50%;width:164px;transform:translateY(-50%) translateZ(40px)}
+.signpost-card .board[data-direction="language"]{left:8px;top:50%;width:164px;transform:translateY(-50%) translateZ(40px)}
+.signpost-card .board[data-direction="member"]:hover,.signpost-card .board[data-direction="member"]:focus-visible{transform:translateX(-50%) translateY(-6px) translateZ(64px) scale(1.04);filter:brightness(1.16)}
+.signpost-card .board[data-direction="ai"]:hover,.signpost-card .board[data-direction="ai"]:focus-visible{transform:translateX(-50%) translateY(6px) translateZ(64px) scale(1.04);filter:brightness(1.16)}
+.signpost-card .board[data-direction="data"]:hover,.signpost-card .board[data-direction="data"]:focus-visible{transform:translateY(-50%) translateX(6px) translateZ(64px) scale(1.04);filter:brightness(1.16)}
+.signpost-card .board[data-direction="language"]:hover,.signpost-card .board[data-direction="language"]:focus-visible{transform:translateY(-50%) translateX(-6px) translateZ(64px) scale(1.04);filter:brightness(1.16)}
+.signpost-card .board[aria-pressed="true"]{background:linear-gradient(180deg,#f0c86a,#d9a441);color:#102a20;
+  box-shadow:0 24px 44px rgba(0,0,0,.36),0 0 0 3px rgba(var(--alive-rgb),.65),0 0 34px rgba(var(--alive-rgb),.5),inset 0 1px 0 #fff}
+.signpost-card .board[aria-pressed="true"] strong{color:#102a20}
+.signpost-card .board[aria-pressed="true"] span{color:#5c4210}
+.signpost-card .board[data-direction="member"][aria-pressed="true"]{transform:translateX(-50%) translateY(-4px) translateZ(58px) scale(1.05)}
+.signpost-card .board[data-direction="ai"][aria-pressed="true"]{transform:translateX(-50%) translateY(4px) translateZ(58px) scale(1.05)}
+.signpost-card .board[data-direction="data"][aria-pressed="true"]{transform:translateY(-50%) translateX(4px) translateZ(58px) scale(1.05)}
+.signpost-card .board[data-direction="language"][aria-pressed="true"]{transform:translateY(-50%) translateX(-4px) translateZ(58px) scale(1.05)}
+.signpost-card .board:active{filter:brightness(1.24)}
+@media(max-width:520px){
+  .boards{height:368px}
+  .compass-needle{width:226px;height:226px;margin:-113px}
+  .compass-hub{width:68px;height:68px;margin:-34px}
+  .compass-hub svg{width:34px;height:34px}
+  .signpost-card .board{width:172px;min-height:62px;padding:10px 12px 9px}
+  .signpost-card .board strong{font-size:16.5px}
+  .signpost-card .board span{font-size:8px;letter-spacing:.14em}
+  .signpost-card .board[data-direction="data"],.signpost-card .board[data-direction="language"]{width:140px}
+  .signpost-card .board[data-direction="data"]{right:2px}
+  .signpost-card .board[data-direction="language"]{left:2px}
+  .signpost-card .board[data-direction="member"]{top:10px}
+  .signpost-card .board[data-direction="ai"]{bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .compass-needle{transition:none}
+  .signpost-card .board{transition:none}
+}
 </style>
 </head>
 <body>
+<canvas id="forestScroll" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar" id="topbar">
   <div class="topbar-in">
@@ -1018,7 +1105,7 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="trail3d-tag" id="trailTag">3D Trailhead · North · Tap a sign</p>
+          <p class="trail3d-tag" id="trailTag">3D Trailhead · North · Turn the compass</p>
           <p class="status-pill"><span class="dot" aria-hidden="true"></span><span>Abrar Shariff Mohammed · The AI Scout, Columbia SC</span></p>
           <h1 tabindex="-1">Service first. <em>Systems that serve.</em></h1>
           <p class="lede"><strong>Service taught me people. Data taught me patterns. AI helps me connect both.</strong> Member experience, clean data and practical AI, checked by a person before it reaches a family.</p>
@@ -1045,7 +1132,7 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
               <span class="sign-kicker">Field guide · Trailhead</span>
               <h2>Four directions, one trail</h2>
               <p>Proof behind the promise, drawn to scale. Service first, then the system that serves.</p>
-              <p class="sign-hint">Tap a sign to see the proof</p>
+              <p class="sign-hint">Turn the compass. Tap a direction to see the proof</p>
             </div>
             <div class="lantern-wrap" aria-hidden="true">
               <svg class="lantern" viewBox="0 0 40 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3v5"/><path d="M13 8h14l3 6H10l3-6Z" fill="currentColor" stroke="none"/><path d="M12 14h16l-1.6 30H13.6L12 14Z" fill="rgba(240,180,84,.34)"/><path d="M20 22c1.8 2.6 2.7 4.4 2.7 6.4a2.9 2.9 0 0 1-5.4 0C17.3 26.4 18.2 24.6 20 22Z" fill="#e08a2e" stroke="none"/><path d="M11 44h18l2.5 6h-23L11 44Z" fill="currentColor" stroke="none"/></svg>
@@ -1053,7 +1140,9 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
           </div>
           <div class="post-wrap">
             <div class="post" aria-hidden="true"></div>
-            <div class="boards" role="group" aria-label="Choose a direction">
+            <div class="boards" id="compassDial" role="group" aria-label="Choose a direction">
+              <div class="compass-needle" aria-hidden="true"></div>
+              <div class="compass-hub" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c1.6 2.6 2.4 4.3 2.4 6.1 0 1.9-1 3.5-2.4 4.6-1.4-1.1-2.4-2.7-2.4-4.6C9.6 5.3 10.4 3.6 12 1Z"/><path d="M4.8 7.2c2.6.2 4.5 1 5.6 2.6-.5 1.6-1.8 2.7-3.6 3-1.9-.7-2.7-3-2-5.6Z"/><path d="M19.2 7.2c.7 2.6-.1 4.9-2 5.6-1.8-.3-3.1-1.4-3.6-3 1.1-1.6 3-2.4 5.6-2.6Z"/><rect x="6.8" y="13.8" width="10.4" height="2" rx="1"/><path d="M10.8 17h2.4l-.6 3.1c-.1.6-1.1.6-1.2 0L10.8 17Z"/></svg><small>AB</small></div>
               <button class="board right" type="button" data-direction="member" aria-pressed="true" aria-controls="signProof"><strong>Member Experience</strong><span>North · People first</span></button>
               <button class="board left" type="button" data-direction="data" aria-pressed="false" aria-controls="signProof"><strong>Clean Data</strong><span>East · Honest numbers</span></button>
               <button class="board right" type="button" data-direction="ai" aria-pressed="false" aria-controls="signProof"><strong>Practical AI</strong><span>South · Checked by a person</span></button>
@@ -2601,7 +2690,7 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hero=document.querySelector(".hero"), tag=document.getElementById("trailTag");
   var moods={
-    member:{angle:0,rgb:[240,200,106],shift:0,label:"3D Trailhead · North · People first · Tap a sign"},
+    member:{angle:0,rgb:[240,200,106],shift:0,label:"3D Trailhead · North · People first · Turn the compass"},
     data:{angle:Math.PI/2,rgb:[143,208,197],shift:1,label:"3D Trailhead · East · Honest numbers · Clean data"},
     ai:{angle:Math.PI,rgb:[242,166,90],shift:.35,label:"3D Trailhead · South · Checked by a person · Practical AI"},
     language:{angle:-Math.PI/2,rgb:[243,227,186],shift:-1,label:"3D Trailhead · West · Every time · Plain language"}
@@ -2610,6 +2699,8 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
   function answerDirection(key,announce){
     var m=moods[key]; if(!m||!hero) return;
     hero.setAttribute("data-active-direction",key);
+    var dial=document.getElementById("compassDial");
+    if(dial) dial.style.setProperty("--needle",(m.angle*180/Math.PI)+"deg");
     if(tag) tag.textContent=m.label;
     if(window.__trailScene) window.__trailScene.setDirection(m.angle,m.rgb,m.shift);
     document.querySelectorAll("[data-match-direction]").forEach(function(card){
@@ -2744,6 +2835,168 @@ body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%)}
       btn.addEventListener("pointerenter",choose);
     }
   });
+})();
+</script>
+<script>
+/* Living forest behind the scroll. Free Canvas only, no library, no tracking.
+   Pine layers pass at different speeds while scrolling, mist drifts, pollen
+   falls and the light warms toward the campfire at the bottom. */
+(function(){
+  var canvas=document.getElementById("forestScroll");
+  if(!canvas||!canvas.getContext) return;
+  var ctx=canvas.getContext("2d");
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W=0,H=0,dpr=1,raf=null,t=0;
+  var scrollSmooth=window.scrollY||0,lastScroll=scrollSmooth,velocity=0;
+  function rand(seed){var x=Math.sin(seed*127.1)*43758.5453;return x-Math.floor(x)}
+  function mix(a,b,p){return [Math.round(a[0]+(b[0]-a[0])*p),Math.round(a[1]+(b[1]-a[1])*p),Math.round(a[2]+(b[2]-a[2])*p)]}
+  function rgba(c,a){return "rgba("+c[0]+","+c[1]+","+c[2]+","+a+")"}
+  var layers=[
+    {n:26,speed:.10,min:70,max:150,color:[96,138,104],alpha:.34,edge:.46},
+    {n:22,speed:.24,min:120,max:230,color:[46,92,68],alpha:.52,edge:.34},
+    {n:14,speed:.48,min:190,max:340,color:[18,49,36],alpha:.88,edge:.16}
+  ];
+  layers.forEach(function(layer,li){
+    layer.trees=[];
+    for(var i=0;i<layer.n;i++){
+      var side=i%2?1:-1;
+      layer.trees.push({
+        side:side,
+        x:Math.pow(rand(li*100+i+1),1.7)*layer.edge,
+        y:rand(li*100+i+40),
+        s:layer.min+rand(li*100+i+80)*(layer.max-layer.min),
+        p:rand(li*100+i+120)*6.28
+      });
+    }
+  });
+  var pollen=[];
+  for(var j=0;j<42;j++) pollen.push({x:rand(j+300),y:rand(j+340),r:1+rand(j+380)*2.2,p:rand(j+420)*6.28});
+  var leaves=[];
+  for(var k=0;k<16;k++) leaves.push({x:rand(k+500),y:rand(k+540),s:5+rand(k+580)*7,p:rand(k+620)*6.28});
+  function size(){
+    W=Math.max(1,window.innerWidth||document.documentElement.clientWidth);
+    H=Math.max(1,window.innerHeight||document.documentElement.clientHeight);
+    dpr=Math.min(window.devicePixelRatio||1,1.5);
+    canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw();
+  }
+  function pine(x,y,h,color,lean){
+    ctx.fillStyle=color;
+    ctx.save();ctx.translate(x,y);ctx.rotate(lean);
+    ctx.fillRect(-h*.022,-h*.16,h*.044,h*.16);
+    for(var n=0;n<4;n++){
+      var w=h*(.46-n*.082),yy=-h*.12-n*h*.205;
+      ctx.beginPath();ctx.moveTo(-w/2,yy);ctx.lineTo(0,yy-h*.36);ctx.lineTo(w/2,yy);ctx.closePath();ctx.fill();
+    }
+    ctx.restore();
+  }
+  function ridge(base,amp,color,shift,seed){
+    ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(-40,H+40);
+    for(var x=-40;x<=W+40;x+=Math.max(26,W/30)){
+      var y=base-Math.abs(Math.sin((x+shift)*.005+seed))*amp-Math.sin((x-shift)*.011+seed*2)*amp*.3;
+      ctx.lineTo(x,y);
+    }
+    ctx.lineTo(W+40,H+40);ctx.closePath();ctx.fill();
+  }
+  function draw(){
+    if(!W||!H)return;
+    var doc=document.documentElement;
+    var max=Math.max(1,doc.scrollHeight-H);
+    var progress=reduced?0:Math.min(1,Math.max(0,scrollSmooth/max));
+    var top=mix(mix([247,240,220],[227,236,221],Math.min(1,progress*2)),[243,227,186],Math.max(0,progress*2-1));
+    var bottom=mix(mix([239,227,194],[216,230,205],Math.min(1,progress*2)),[232,213,168],Math.max(0,progress*2-1));
+    var sky=ctx.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,rgba(top,1));sky.addColorStop(1,rgba(bottom,1));
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+    /* sun glow travels as the page travels */
+    var sunX=W*(.14+.72*progress),sunY=H*(.16-.07*Math.sin(progress*Math.PI));
+    var glow=ctx.createRadialGradient(sunX,sunY,8,sunX,sunY,Math.max(180,W*.34));
+    glow.addColorStop(0,"rgba(240,200,106,.5)");glow.addColorStop(1,"rgba(240,200,106,0)");
+    ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="rgba(217,164,65,.55)";
+    ctx.beginPath();ctx.arc(sunX,sunY,W<640?20:26,0,6.283);ctx.fill();
+    /* far ridges slide sideways with the scroll */
+    ridge(H*.86,H*.16,"rgba(96,138,104,.30)",scrollSmooth*.045,1.7);
+    ridge(H*.95,H*.12,"rgba(46,92,68,.34)",scrollSmooth*.09,4.1);
+    /* pine layers pass the walker: near trees move fastest */
+    layers.forEach(function(layer){
+      var cycle=H+420;
+      layer.trees.forEach(function(tr){
+        var y=reduced?(tr.y*cycle-210):(((tr.y*cycle-scrollSmooth*layer.speed)%cycle)+cycle)%cycle-210;
+        var x=tr.side<0?tr.x*W:W-tr.x*W;
+        var sway=reduced?0:Math.sin(t*.0007+tr.p)*4;
+        var lean=reduced?0:Math.max(-.045,Math.min(.045,velocity*.0016))+Math.sin(t*.0006+tr.p)*.008;
+        pine(x+sway,y+tr.s*.1,tr.s,rgba(layer.color,layer.alpha),lean);
+      });
+    });
+    /* mist bands drift through the trees */
+    for(var m=0;m<4;m++){
+      var my=H*(.22+m*.2)+Math.sin(t*.00022+m*1.7)*14-(reduced?0:(scrollSmooth*.05+m*90)%(H*.5));
+      if(my<-80)my+=H+160;
+      var mx=W*.5+Math.sin(t*.00016+m*2.1)*W*.16;
+      var mist=ctx.createRadialGradient(mx,my,10,mx,my,W*.55);
+      mist.addColorStop(0,"rgba(251,247,234,.34)");mist.addColorStop(1,"rgba(251,247,234,0)");
+      ctx.fillStyle=mist;
+      ctx.save();ctx.translate(mx,my);ctx.scale(1,.16);ctx.translate(-mx,-my);
+      ctx.fillRect(mx-W*.55,my-W*.55,W*1.1,W*1.1);ctx.restore();
+    }
+    /* pollen and fireflies */
+    pollen.forEach(function(f){
+      var cycle=H+80;
+      var y=reduced?(f.y*cycle-40):(((f.y*cycle-scrollSmooth*.34+t*.012)%cycle)+cycle)%cycle-40;
+      var x=f.x*W+Math.sin(t*.0008+f.p)*20;
+      var a=.35+.5*Math.abs(Math.sin(t*.0011+f.p));
+      ctx.shadowColor="rgba(217,164,65,.9)";ctx.shadowBlur=7;
+      ctx.fillStyle="rgba(185,130,46,"+a.toFixed(2)+")";
+      ctx.beginPath();ctx.arc(x,y,f.r,0,6.283);ctx.fill();
+    });
+    ctx.shadowBlur=0;
+    /* falling leaves, quicker when the scroll is quicker */
+    leaves.forEach(function(l){
+      var cycle=H+120;
+      var fall=reduced?0:t*.02*(1+Math.min(2,Math.abs(velocity)*.02));
+      var y=reduced?(l.y*cycle-60):(((l.y*cycle-scrollSmooth*.42+fall)%cycle)+cycle)%cycle-60;
+      var x=l.x*W+Math.sin(t*.001+l.p)*34;
+      ctx.save();ctx.translate(x,y);ctx.rotate(reduced?l.p:t*.0012+l.p);
+      ctx.fillStyle="rgba(140,96,44,.5)";
+      ctx.beginPath();ctx.ellipse(0,0,l.s,l.s*.45,0,0,6.283);ctx.fill();
+      ctx.restore();
+    });
+    /* soft ground shade at the foot of the screen */
+    var ground=ctx.createLinearGradient(0,H*.82,0,H);
+    ground.addColorStop(0,"rgba(18,49,36,0)");ground.addColorStop(1,"rgba(18,49,36,.20)");
+    ctx.fillStyle=ground;ctx.fillRect(0,H*.82,W,H*.18);
+  }
+  function heroCovering(){
+    var hero=document.querySelector(".hero");
+    if(!hero||hero.offsetParent===null&&getComputedStyle(hero).display==="none")return false;
+    var r=hero.getBoundingClientRect();
+    return r.bottom>H*.98&&r.top<2;
+  }
+  function frame(now){
+    t=now||0;
+    var target=window.scrollY||0;
+    velocity=velocity*.86+(target-lastScroll)*.14;
+    lastScroll=target;
+    scrollSmooth+=(target-scrollSmooth)*.16;
+    if(Math.abs(target-scrollSmooth)<.05)scrollSmooth=target;
+    if(!heroCovering())draw();
+    raf=window.requestAnimationFrame(frame);
+  }
+  size();
+  window.addEventListener("resize",size);
+  window.addEventListener("orientationchange",function(){window.setTimeout(size,180)});
+  if(window.visualViewport)window.visualViewport.addEventListener("resize",size);
+  window.addEventListener("hashchange",function(){window.setTimeout(draw,60)});
+  if(reduced){draw();}
+  else{
+    raf=window.requestAnimationFrame(frame);
+    document.addEventListener("visibilitychange",function(){
+      if(document.hidden){if(raf)window.cancelAnimationFrame(raf);raf=null;}
+      else if(!raf){lastScroll=window.scrollY||0;raf=window.requestAnimationFrame(frame);}
+    });
+  }
 })();
 </script>
 </body>
