@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Merry Christmas, Mr. Doug and Family</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --burgundy:#4a0f1c;
+    --burgundy-2:#641627;
+    --burgundy-3:#7c2136;
+    --cream:#f7ecd7;
+    --cream-2:#fdf6e7;
+    --paper:#fffaf0;
+    --gold:#c9a24b;
+    --gold-2:#e6c87a;
+    --gold-3:#9a7a2e;
+    --pine:#24473a;
+    --pine-2:#315c4b;
+    --ink:#3d1a22;
+    --px:0; --py:0;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    background:
+      radial-gradient(1100px 700px at 50% -10%, #7c2136 0%, rgba(124,33,54,0) 55%),
+      radial-gradient(900px 600px at 85% 110%, #5d1527 0%, rgba(93,21,39,0) 60%),
+      linear-gradient(180deg,#380a15 0%, #4a0f1c 48%, #2e0811 100%);
+    color:var(--cream);
+    min-height:100dvh;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+  .vignette{position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:radial-gradient(ellipse at center, transparent 52%, rgba(20,2,7,.55) 100%)}
+
+  /* Parallax pine branches in the corners */
+  .branch{position:fixed;z-index:1;pointer-events:none;opacity:.92;
+    transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .branch.tl{top:-28px;left:-34px;width:min(46vw,340px);
+    transform:translate(calc(var(--px)*-14px),calc(var(--py)*-10px)) rotate(8deg)}
+  .branch.br{bottom:-30px;right:-36px;width:min(48vw,360px);
+    transform:translate(calc(var(--px)*14px),calc(var(--py)*10px)) rotate(188deg)}
+  .branch.tr{top:-40px;right:-50px;width:min(34vw,250px);opacity:.55;
+    transform:translate(calc(var(--px)*9px),calc(var(--py)*-7px)) rotate(118deg)}
+
+
+  /* Warm twinkling Christmas lights garland */
+  .lights{position:fixed;top:0;left:0;right:0;height:68px;z-index:6;pointer-events:none}
+  .lights svg{position:absolute;inset:0;width:100%;height:100%}
+  .bulb{position:absolute;width:11px;height:15px;margin-left:-5.5px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;
+    transform-origin:50% -6px;animation:twinkle 3.4s ease-in-out infinite}
+  .bulb::before{content:"";position:absolute;left:50%;top:-7px;width:5px;height:7px;margin-left:-2.5px;
+    background:#2c4a3a;border-radius:2px 2px 0 0}
+  .bulb::after{content:"";position:absolute;left:2.5px;top:3px;width:3px;height:5px;border-radius:50%;
+    background:rgba(255,255,255,.85)}
+  .bulb.gold{background:radial-gradient(circle at 40% 32%,#fff3cf,#eec96f 55%,#c9982f);
+    box-shadow:0 0 14px 5px rgba(238,201,111,.55),0 0 34px 12px rgba(238,201,111,.22)}
+  .bulb.red{background:radial-gradient(circle at 40% 32%,#ffd9d4,#d95f6e 55%,#a52a40);
+    box-shadow:0 0 14px 5px rgba(217,95,110,.5),0 0 34px 12px rgba(217,95,110,.2)}
+  .bulb.green{background:radial-gradient(circle at 40% 32%,#e2f4e4,#7dbb8d 55%,#315c4b);
+    box-shadow:0 0 14px 5px rgba(125,187,141,.48),0 0 34px 12px rgba(125,187,141,.18)}
+  .bulb.cream{background:radial-gradient(circle at 40% 32%,#ffffff,#f7ecd7 55%,#d9c49a);
+    box-shadow:0 0 14px 5px rgba(247,236,215,.55),0 0 34px 12px rgba(247,236,215,.2)}
+  @keyframes twinkle{0%,100%{opacity:.62;transform:rotate(-2deg) scale(.94)}
+    50%{opacity:1;transform:rotate(2deg) scale(1.06)}}
+  body.music-on .bulb{animation-duration:2.3s}
+
+  /* Small round music toggle */
+  .music-btn{position:fixed;z-index:20;right:16px;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:50px;height:50px;border-radius:50%;cursor:pointer;
+    border:1.5px solid rgba(230,200,122,.9);
+    background:radial-gradient(circle at 34% 28%,rgba(124,33,54,.96),rgba(56,10,21,.96));
+    color:var(--gold-2);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,246,214,.35);
+    -webkit-tap-highlight-color:transparent;transition:transform .25s ease,opacity .25s ease}
+  .music-btn:hover{transform:translateY(-2px)}
+  .music-btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+  .music-btn svg{width:23px;height:23px}
+  .music-btn .slash{display:none}
+  .music-btn[aria-pressed="false"]{opacity:.82}
+  .music-btn:disabled{cursor:default}
+  .music-btn[aria-pressed="false"] .slash{display:block}
+  .music-btn[aria-pressed="true"]{box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 18px 3px rgba(238,201,111,.4)}
+
+  main{position:relative;z-index:4;min-height:100dvh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:84px 18px 76px}
+
+  /* ---------- Closed envelope scene ---------- */
+  .scene{width:100%;display:flex;flex-direction:column;align-items:center;
+    transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .scene.gone{opacity:0;transform:scale(1.14);pointer-events:none;position:absolute;visibility:hidden}
+  .prelude{
+    font-family:"Jost",sans-serif;font-size:12px;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--gold-2);margin:0 0 14px;text-align:center;padding-left:.42em;
+    animation:rise 1s .15s cubic-bezier(.2,.8,.2,1) both}
+  .forline{
+    font-size:clamp(30px,7vw,44px);font-weight:600;line-height:1.12;text-align:center;
+    margin:0 0 30px;color:var(--cream-2);
+    animation:rise 1s .3s cubic-bezier(.2,.8,.2,1) both}
+  .forline em{font-style:italic;color:var(--gold-2)}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+  .envelope-wrap{perspective:1200px;animation:rise 1.1s .45s cubic-bezier(.2,.8,.2,1) both}
+  .envelope{
+    position:relative;display:block;border:0;cursor:pointer;background:none;padding:0;
+    width:min(92vw,560px);aspect-ratio:1.52/1;
+    -webkit-tap-highlight-color:transparent;
+    filter:drop-shadow(0 34px 44px rgba(0,0,0,.5));
+    transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .envelope:hover{transform:translateY(-5px)}
+  .envelope:focus-visible{outline:2px solid var(--gold-2);outline-offset:8px;border-radius:10px}
+  .env-body{position:absolute;inset:0;border-radius:10px;overflow:hidden;
+    background:linear-gradient(160deg,#fdf3dd 0%,#f3e2c2 58%,#e9d3a8 100%);
+    box-shadow:inset 0 0 0 1px rgba(154,122,46,.45), inset 0 -18px 34px rgba(154,122,46,.18)}
+  /* side folds */
+  .env-body::before,.env-body::after{content:"";position:absolute;top:0;bottom:0;width:52%;
+    background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(154,122,46,.14))}
+  .env-body::before{left:0;clip-path:polygon(0 0,100% 52%,0 100%)}
+  .env-body::after{right:0;clip-path:polygon(100% 0,0 52%,100% 100%)}
+  .env-side{position:absolute;top:0;bottom:0;width:54%;z-index:2}
+  .env-side.left{left:0;clip-path:polygon(0 0,100% 52%,0 100%);
+    background:linear-gradient(100deg,#f3e2c2 0%,#ecd6ac 100%)}
+  .env-side.right{right:0;clip-path:polygon(100% 0,0 52%,100% 100%);
+    background:linear-gradient(260deg,#f3e2c2 0%,#e6cfa2 100%)}
+  .env-bottom{position:absolute;left:0;right:0;bottom:0;height:56%;z-index:3;
+    clip-path:polygon(0 100%,50% 8%,100% 100%);
+    background:linear-gradient(0deg,#eed9ae,#f8ecd0);
+    box-shadow:inset 0 1px 0 rgba(154,122,46,.4)}
+  .env-letter{position:absolute;left:6%;right:6%;top:7%;height:86%;z-index:1;border-radius:6px;
+    background:linear-gradient(180deg,#fffdf6,#fdf3dd);
+    box-shadow:0 4px 18px rgba(74,15,28,.18), inset 0 0 0 1px rgba(201,162,75,.55);
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    padding-top:7%;gap:6px;transition:transform 1s .55s cubic-bezier(.2,.8,.2,1)}
+  .env-letter .script{font-family:"Great Vibes",cursive;font-size:clamp(34px,8vw,52px);
+    color:var(--burgundy-2);line-height:1;opacity:0;transition:opacity .5s .85s ease}
+  .env-letter .small{font-family:"Jost",sans-serif;font-size:10px;letter-spacing:.38em;
+    text-transform:uppercase;color:var(--gold-3);padding-left:.38em;
+    opacity:0;transition:opacity .5s .95s ease}
+  .scene.opening .env-letter .script,.scene.opening .env-letter .small{opacity:1}
+  .env-flap{position:absolute;left:0;right:0;top:0;height:54%;z-index:4;
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    background:linear-gradient(180deg,#7c2136 0%,#5d1527 78%,#4a0f1c 100%);
+    transform-origin:top center;backface-visibility:hidden;
+    transition:transform 1s cubic-bezier(.55,.06,.25,1),z-index 0s .5s}
+  .env-flap::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 30%,rgba(230,200,122,.20) 48%,transparent 62%)}
+  /* Gold wax seal */
+  .seal{position:absolute;left:50%;top:47%;z-index:5;width:clamp(86px,20vw,118px);aspect-ratio:1;
+    transform:translate(-50%,-50%);
+    transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .45s ease}
+  .seal-disc{position:absolute;inset:0;border-radius:47% 53% 52% 48%/52% 47% 53% 48%;
+    background:radial-gradient(circle at 34% 28%,#f0d896 0%,#d9b45e 34%,#b98f35 68%,#8f6d24 100%);
+    box-shadow:0 10px 22px rgba(46,8,17,.45), inset 0 2px 5px rgba(255,246,214,.85),
+      inset 0 -6px 12px rgba(110,82,20,.55);
+    overflow:hidden}
+  .seal-disc::before{content:"";position:absolute;inset:9%;border-radius:50%;
+    border:1.5px solid rgba(122,92,26,.75);
+    box-shadow:inset 0 1px 3px rgba(255,246,214,.7)}
+  .seal-disc::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-70%;width:45%;
+    background:linear-gradient(100deg,transparent,rgba(255,250,224,.85),transparent);
+    transform:skewX(-18deg);animation:sweep 3.6s ease-in-out infinite}
+  @keyframes sweep{0%,55%{left:-70%}85%,100%{left:135%}}
+  .seal svg{position:absolute;inset:22%;width:56%;height:56%}
+  .tap-hint{margin-top:30px;display:flex;align-items:center;gap:14px;
+    font-family:"Jost",sans-serif;font-size:13px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--cream-2);padding-left:.34em;text-shadow:0 1px 10px rgba(0,0,0,.55);white-space:nowrap;
+    animation:pulse 2.6s ease-in-out infinite}
+  .tap-hint::before,.tap-hint::after{content:"";width:44px;height:1px;background:var(--gold-2);opacity:.9}
+  @keyframes pulse{0%,100%{opacity:.88}50%{opacity:1}}
+
+  /* Opening choreography */
+  .scene.opening .env-flap{transform:rotateX(178deg);z-index:0}
+  .scene.opening .seal{transform:translate(-50%,-50%) scale(1.22);opacity:0}
+  .scene.opening .env-letter{transform:translateY(-46%)}
+  .scene.opening .tap-hint{opacity:0;animation:none;transition:opacity .4s ease}
+
+  /* ---------- Opened greeting card ---------- */
+  .card-scene{width:100%;display:none;flex-direction:column;align-items:center}
+  .card-scene.shown{display:flex}
+  .card{
+    position:relative;width:min(94vw,640px);
+    background:linear-gradient(175deg,var(--paper) 0%,var(--cream-2) 55%,#f6e8cb 100%);
+    color:var(--ink);border-radius:14px;
+    padding:clamp(30px,6vw,52px) clamp(24px,6.5vw,56px) clamp(28px,5vw,44px);
+    box-shadow:0 40px 70px rgba(0,0,0,.52), inset 0 0 0 1px rgba(154,122,46,.5);
+    text-align:center;
+    animation:zoomThrough 1.05s cubic-bezier(.2,.9,.25,1.12) both}
+  @keyframes zoomThrough{
+    0%{opacity:0;transform:scale(.86) translateY(46px)}
+    60%{opacity:1;transform:scale(1.018) translateY(-4px)}
+    100%{opacity:1;transform:scale(1) translateY(0)}}
+  .card::before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,162,75,.75);
+    border-radius:9px;pointer-events:none}
+  .card::after{content:"";position:absolute;inset:17px;border:1px solid rgba(201,162,75,.38);
+    border-radius:7px;pointer-events:none}
+  .corner{position:absolute;width:34px;height:34px;z-index:2;pointer-events:none}
+  .corner.c1{top:7px;left:7px}.corner.c2{top:7px;right:7px;transform:scaleX(-1)}
+  .corner.c3{bottom:7px;left:7px;transform:scaleY(-1)}
+  .corner.c4{bottom:7px;right:7px;transform:scale(-1,-1)}
+
+  .wreath{width:min(126px,34vw);margin:0 auto 2px;display:block}
+  .wreath .draw{stroke-dasharray:640;stroke-dashoffset:640;animation:draw 2.2s .35s ease forwards}
+  .wreath .draw2{stroke-dasharray:640;stroke-dashoffset:640;animation:draw 2.2s .55s ease forwards}
+  .wreath .pop{transform-origin:center;transform-box:fill-box;animation:pop .8s 1.5s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+
+  h1{font-family:"Great Vibes",cursive;font-weight:400;
+    font-size:clamp(52px,13.5vw,82px);line-height:1.08;color:var(--burgundy-2);
+    margin:2px 0 4px}
+  h1 .w{display:inline-block;animation:wordIn .9s cubic-bezier(.2,.9,.3,1.25) both}
+  h1 .w:nth-child(1){animation-delay:.55s}
+  h1 .w:nth-child(2){animation-delay:.78s}
+  @keyframes wordIn{from{opacity:0;transform:translateY(26px) rotate(-2deg) scale(.92)}
+    to{opacity:1;transform:none}}
+  .to{font-size:clamp(21px,5.6vw,28px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold-3);margin:0;animation:rise .9s 1.05s both}
+  .divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:17px auto 19px;
+    animation:rise .9s 1.2s both}
+  .divider .line{width:min(120px,26vw);height:1px;background:var(--gold)}
+  .divider .diamond{width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+  .body-copy{font-size:clamp(20px,5.2vw,23.5px);line-height:1.62;font-weight:500;
+    max-width:30em;margin:0 auto}
+  .body-copy p{margin:0 0 16px;animation:rise 1s both}
+  .body-copy p:nth-child(1){animation-delay:1.35s}
+  .body-copy p:nth-child(2){animation-delay:1.6s}
+
+  /* Photo booth style keepsake strip */
+  .strip{margin:6px auto 20px;width:fit-content;max-width:100%;
+    background:#fffdf6;padding:10px 10px 8px;border-radius:4px;
+    box-shadow:0 14px 28px rgba(74,15,28,.20), inset 0 0 0 1px rgba(154,122,46,.35);
+    transform:rotate(-1.6deg);
+    animation:stripIn 1s 1.9s cubic-bezier(.2,.9,.3,1.2) both}
+  @keyframes stripIn{from{opacity:0;transform:translateY(30px) rotate(2.5deg)}
+    to{opacity:1;transform:rotate(-1.6deg)}}
+  .strip-frames{display:flex;gap:8px}
+  .frame{width:clamp(66px,19.5vw,96px);aspect-ratio:1/1.08;border-radius:2px;overflow:hidden;
+    display:flex;align-items:center;justify-content:center}
+  .frame.f1{background:linear-gradient(170deg,#2c5344,#1d3a30)}
+  .frame.f2{background:linear-gradient(170deg,#7c2136,#4a0f1c)}
+  .frame.f3{background:linear-gradient(170deg,#641627,#380a15)}
+  .frame svg{width:72%;height:72%}
+  .strip-caption{font-family:"Jost",sans-serif;font-size:10.5px;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--gold-3);text-align:center;padding:8px 0 2px .32em}
+
+  .signoff{animation:rise 1s 2.15s both}
+  .signoff .with{font-size:clamp(20px,5vw,23px);font-style:italic;margin:0 0 2px}
+  .signoff .name{font-family:"Great Vibes",cursive;font-size:clamp(40px,10vw,54px);
+    color:var(--burgundy-2);line-height:1.15;margin:0}
+  .signoff .motto{font-family:"Jost",sans-serif;font-size:11.5px;font-weight:600;
+    letter-spacing:.36em;text-transform:uppercase;color:var(--pine);margin:10px 0 0;padding-left:.36em}
+
+
+  @media (max-width:420px){
+    main{padding:80px 12px 76px}
+    .branch.tl{width:52vw}.branch.br{width:54vw}
+    .tap-hint{font-size:11px;letter-spacing:.24em;padding-left:.24em;gap:10px}
+    .tap-hint::before,.tap-hint::after{width:24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;
+      transition-duration:.01ms!important}
+    .wreath .draw,.wreath .draw2{stroke-dashoffset:0}
+    .tap-hint{animation:none}
+    .bulb{animation:none;opacity:.95}
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="lights" id="lights" aria-hidden="true">
+  <svg viewBox="0 0 1000 70" preserveAspectRatio="none"><path d="M-10 2 Q250 82 500 2 Q750 82 1010 2" fill="none" stroke="#24473a" stroke-width="2.5"/></svg>
+</div>
+
+<!-- Parallax pine branches -->
+<svg class="branch tl" viewBox="0 0 300 220" aria-hidden="true"><path d="M6 8 C76 58 148 122 212 206" fill="none" stroke="#1d3a30" stroke-width="6" stroke-linecap="round"/><ellipse cx="-12" cy="31" rx="29" ry="5.5" fill="#24473a" transform="rotate(128 -12 31)"/><ellipse cx="34" cy="17" rx="29" ry="5.5" fill="#315c4b" transform="rotate(18 34 17)"/><ellipse cx="-3" cy="38" rx="28" ry="5.5" fill="#315c4b" transform="rotate(127 -3 38)"/><ellipse cx="41" cy="24" rx="28" ry="5.5" fill="#3f7260" transform="rotate(17 41 24)"/><ellipse cx="6" cy="44" rx="28" ry="5.5" fill="#3f7260" transform="rotate(127 6 44)"/><ellipse cx="49" cy="30" rx="28" ry="5.5" fill="#2c5344" transform="rotate(17 49 30)"/><ellipse cx="15" cy="51" rx="27" ry="5.5" fill="#2c5344" transform="rotate(126 15 51)"/><ellipse cx="57" cy="37" rx="27" ry="5.5" fill="#24473a" transform="rotate(16 57 37)"/><ellipse cx="24" cy="58" rx="27" ry="5.5" fill="#24473a" transform="rotate(126 24 58)"/><ellipse cx="65" cy="44" rx="27" ry="5.5" fill="#315c4b" transform="rotate(16 65 44)"/><ellipse cx="33" cy="65" rx="26" ry="5.5" fill="#315c4b" transform="rotate(125 33 65)"/><ellipse cx="73" cy="51" rx="26" ry="5.5" fill="#3f7260" transform="rotate(15 73 51)"/><ellipse cx="41" cy="72" rx="25" ry="5.5" fill="#3f7260" transform="rotate(125 41 72)"/><ellipse cx="80" cy="58" rx="25" ry="5.5" fill="#2c5344" transform="rotate(15 80 58)"/><ellipse cx="50" cy="80" rx="25" ry="5.5" fill="#2c5344" transform="rotate(124 50 80)"/><ellipse cx="88" cy="65" rx="25" ry="5.5" fill="#24473a" transform="rotate(14 88 65)"/><ellipse cx="59" cy="87" rx="24" ry="5.5" fill="#24473a" transform="rotate(124 59 87)"/><ellipse cx="96" cy="72" rx="24" ry="5.5" fill="#315c4b" transform="rotate(14 96 72)"/><ellipse cx="68" cy="94" rx="24" ry="5.5" fill="#315c4b" transform="rotate(123 68 94)"/><ellipse cx="104" cy="80" rx="24" ry="5.5" fill="#3f7260" transform="rotate(13 104 80)"/><ellipse cx="77" cy="101" rx="23" ry="5.5" fill="#3f7260" transform="rotate(122 77 101)"/><ellipse cx="111" cy="87" rx="23" ry="5.5" fill="#2c5344" transform="rotate(12 111 87)"/><ellipse cx="85" cy="109" rx="22" ry="5.5" fill="#2c5344" transform="rotate(122 85 109)"/><ellipse cx="119" cy="94" rx="22" ry="5.5" fill="#24473a" transform="rotate(12 119 94)"/><ellipse cx="94" cy="116" rx="22" ry="5.5" fill="#24473a" transform="rotate(121 94 116)"/><ellipse cx="127" cy="102" rx="22" ry="5.5" fill="#315c4b" transform="rotate(11 127 102)"/><ellipse cx="103" cy="124" rx="21" ry="5.5" fill="#315c4b" transform="rotate(121 103 124)"/><ellipse cx="134" cy="109" rx="21" ry="5.5" fill="#3f7260" transform="rotate(11 134 109)"/><ellipse cx="112" cy="131" rx="21" ry="5.5" fill="#3f7260" transform="rotate(120 112 131)"/><ellipse cx="142" cy="117" rx="21" ry="5.5" fill="#2c5344" transform="rotate(10 142 117)"/><ellipse cx="120" cy="139" rx="20" ry="5.5" fill="#2c5344" transform="rotate(120 120 139)"/><ellipse cx="150" cy="125" rx="20" ry="5.5" fill="#24473a" transform="rotate(10 150 125)"/><ellipse cx="129" cy="147" rx="19" ry="5.5" fill="#24473a" transform="rotate(119 129 147)"/><ellipse cx="157" cy="133" rx="19" ry="5.5" fill="#315c4b" transform="rotate(9 157 133)"/><ellipse cx="138" cy="154" rx="19" ry="5.5" fill="#315c4b" transform="rotate(118 138 154)"/><ellipse cx="165" cy="141" rx="19" ry="5.5" fill="#3f7260" transform="rotate(8 165 141)"/><ellipse cx="146" cy="162" rx="18" ry="5.5" fill="#3f7260" transform="rotate(118 146 162)"/><ellipse cx="173" cy="149" rx="18" ry="5.5" fill="#2c5344" transform="rotate(8 173 149)"/><ellipse cx="155" cy="170" rx="18" ry="5.5" fill="#2c5344" transform="rotate(117 155 170)"/><ellipse cx="180" cy="157" rx="18" ry="5.5" fill="#24473a" transform="rotate(7 180 157)"/><ellipse cx="163" cy="178" rx="17" ry="5.5" fill="#24473a" transform="rotate(117 163 178)"/><ellipse cx="188" cy="165" rx="17" ry="5.5" fill="#315c4b" transform="rotate(7 188 165)"/><ellipse cx="172" cy="186" rx="16" ry="5.5" fill="#315c4b" transform="rotate(116 172 186)"/><ellipse cx="196" cy="173" rx="16" ry="5.5" fill="#3f7260" transform="rotate(6 196 173)"/><ellipse cx="181" cy="194" rx="16" ry="5.5" fill="#3f7260" transform="rotate(116 181 194)"/><ellipse cx="203" cy="181" rx="16" ry="5.5" fill="#2c5344" transform="rotate(6 203 181)"/><ellipse cx="189" cy="202" rx="15" ry="5.5" fill="#2c5344" transform="rotate(115 189 202)"/><ellipse cx="211" cy="190" rx="15" ry="5.5" fill="#24473a" transform="rotate(5 211 190)"/><ellipse cx="198" cy="211" rx="15" ry="5.5" fill="#24473a" transform="rotate(115 198 211)"/><ellipse cx="218" cy="198" rx="15" ry="5.5" fill="#315c4b" transform="rotate(5 218 198)"/><ellipse cx="206" cy="219" rx="14" ry="5.5" fill="#315c4b" transform="rotate(114 206 219)"/><ellipse cx="226" cy="207" rx="14" ry="5.5" fill="#3f7260" transform="rotate(4 226 207)"/><g fill="#a52a40"><circle cx="70" cy="58" r="7"/><circle cx="84" cy="70" r="6"/><circle cx="138" cy="118" r="7"/><circle cx="152" cy="130" r="6"/></g><g fill="#e6c87a"><circle cx="106" cy="90" r="4"/><circle cx="196" cy="178" r="4"/></g></svg>
+
+<svg class="branch tr" viewBox="0 0 300 220" aria-hidden="true"><path d="M6 8 C76 58 148 122 212 206" fill="none" stroke="#1d3a30" stroke-width="6" stroke-linecap="round"/><ellipse cx="-12" cy="31" rx="29" ry="5.5" fill="#24473a" transform="rotate(128 -12 31)"/><ellipse cx="34" cy="17" rx="29" ry="5.5" fill="#315c4b" transform="rotate(18 34 17)"/><ellipse cx="-3" cy="38" rx="28" ry="5.5" fill="#315c4b" transform="rotate(127 -3 38)"/><ellipse cx="41" cy="24" rx="28" ry="5.5" fill="#3f7260" transform="rotate(17 41 24)"/><ellipse cx="6" cy="44" rx="28" ry="5.5" fill="#3f7260" transform="rotate(127 6 44)"/><ellipse cx="49" cy="30" rx="28" ry="5.5" fill="#2c5344" transform="rotate(17 49 30)"/><ellipse cx="15" cy="51" rx="27" ry="5.5" fill="#2c5344" transform="rotate(126 15 51)"/><ellipse cx="57" cy="37" rx="27" ry="5.5" fill="#24473a" transform="rotate(16 57 37)"/><ellipse cx="24" cy="58" rx="27" ry="5.5" fill="#24473a" transform="rotate(126 24 58)"/><ellipse cx="65" cy="44" rx="27" ry="5.5" fill="#315c4b" transform="rotate(16 65 44)"/><ellipse cx="33" cy="65" rx="26" ry="5.5" fill="#315c4b" transform="rotate(125 33 65)"/><ellipse cx="73" cy="51" rx="26" ry="5.5" fill="#3f7260" transform="rotate(15 73 51)"/><ellipse cx="41" cy="72" rx="25" ry="5.5" fill="#3f7260" transform="rotate(125 41 72)"/><ellipse cx="80" cy="58" rx="25" ry="5.5" fill="#2c5344" transform="rotate(15 80 58)"/><ellipse cx="50" cy="80" rx="25" ry="5.5" fill="#2c5344" transform="rotate(124 50 80)"/><ellipse cx="88" cy="65" rx="25" ry="5.5" fill="#24473a" transform="rotate(14 88 65)"/><ellipse cx="59" cy="87" rx="24" ry="5.5" fill="#24473a" transform="rotate(124 59 87)"/><ellipse cx="96" cy="72" rx="24" ry="5.5" fill="#315c4b" transform="rotate(14 96 72)"/><ellipse cx="68" cy="94" rx="24" ry="5.5" fill="#315c4b" transform="rotate(123 68 94)"/><ellipse cx="104" cy="80" rx="24" ry="5.5" fill="#3f7260" transform="rotate(13 104 80)"/><ellipse cx="77" cy="101" rx="23" ry="5.5" fill="#3f7260" transform="rotate(122 77 101)"/><ellipse cx="111" cy="87" rx="23" ry="5.5" fill="#2c5344" transform="rotate(12 111 87)"/><ellipse cx="85" cy="109" rx="22" ry="5.5" fill="#2c5344" transform="rotate(122 85 109)"/><ellipse cx="119" cy="94" rx="22" ry="5.5" fill="#24473a" transform="rotate(12 119 94)"/><ellipse cx="94" cy="116" rx="22" ry="5.5" fill="#24473a" transform="rotate(121 94 116)"/><ellipse cx="127" cy="102" rx="22" ry="5.5" fill="#315c4b" transform="rotate(11 127 102)"/><ellipse cx="103" cy="124" rx="21" ry="5.5" fill="#315c4b" transform="rotate(121 103 124)"/><ellipse cx="134" cy="109" rx="21" ry="5.5" fill="#3f7260" transform="rotate(11 134 109)"/><ellipse cx="112" cy="131" rx="21" ry="5.5" fill="#3f7260" transform="rotate(120 112 131)"/><ellipse cx="142" cy="117" rx="21" ry="5.5" fill="#2c5344" transform="rotate(10 142 117)"/><ellipse cx="120" cy="139" rx="20" ry="5.5" fill="#2c5344" transform="rotate(120 120 139)"/><ellipse cx="150" cy="125" rx="20" ry="5.5" fill="#24473a" transform="rotate(10 150 125)"/><ellipse cx="129" cy="147" rx="19" ry="5.5" fill="#24473a" transform="rotate(119 129 147)"/><ellipse cx="157" cy="133" rx="19" ry="5.5" fill="#315c4b" transform="rotate(9 157 133)"/><ellipse cx="138" cy="154" rx="19" ry="5.5" fill="#315c4b" transform="rotate(118 138 154)"/><ellipse cx="165" cy="141" rx="19" ry="5.5" fill="#3f7260" transform="rotate(8 165 141)"/><ellipse cx="146" cy="162" rx="18" ry="5.5" fill="#3f7260" transform="rotate(118 146 162)"/><ellipse cx="173" cy="149" rx="18" ry="5.5" fill="#2c5344" transform="rotate(8 173 149)"/><ellipse cx="155" cy="170" rx="18" ry="5.5" fill="#2c5344" transform="rotate(117 155 170)"/><ellipse cx="180" cy="157" rx="18" ry="5.5" fill="#24473a" transform="rotate(7 180 157)"/><ellipse cx="163" cy="178" rx="17" ry="5.5" fill="#24473a" transform="rotate(117 163 178)"/><ellipse cx="188" cy="165" rx="17" ry="5.5" fill="#315c4b" transform="rotate(7 188 165)"/><ellipse cx="172" cy="186" rx="16" ry="5.5" fill="#315c4b" transform="rotate(116 172 186)"/><ellipse cx="196" cy="173" rx="16" ry="5.5" fill="#3f7260" transform="rotate(6 196 173)"/><ellipse cx="181" cy="194" rx="16" ry="5.5" fill="#3f7260" transform="rotate(116 181 194)"/><ellipse cx="203" cy="181" rx="16" ry="5.5" fill="#2c5344" transform="rotate(6 203 181)"/><ellipse cx="189" cy="202" rx="15" ry="5.5" fill="#2c5344" transform="rotate(115 189 202)"/><ellipse cx="211" cy="190" rx="15" ry="5.5" fill="#24473a" transform="rotate(5 211 190)"/><ellipse cx="198" cy="211" rx="15" ry="5.5" fill="#24473a" transform="rotate(115 198 211)"/><ellipse cx="218" cy="198" rx="15" ry="5.5" fill="#315c4b" transform="rotate(5 218 198)"/><ellipse cx="206" cy="219" rx="14" ry="5.5" fill="#315c4b" transform="rotate(114 206 219)"/><ellipse cx="226" cy="207" rx="14" ry="5.5" fill="#3f7260" transform="rotate(4 226 207)"/><g fill="#a52a40"><circle cx="70" cy="58" r="7"/><circle cx="84" cy="70" r="6"/><circle cx="138" cy="118" r="7"/><circle cx="152" cy="130" r="6"/></g><g fill="#e6c87a"><circle cx="106" cy="90" r="4"/><circle cx="196" cy="178" r="4"/></g></svg>
+
+<svg class="branch br" viewBox="0 0 300 220" aria-hidden="true"><path d="M6 8 C76 58 148 122 212 206" fill="none" stroke="#1d3a30" stroke-width="6" stroke-linecap="round"/><ellipse cx="-12" cy="31" rx="29" ry="5.5" fill="#24473a" transform="rotate(128 -12 31)"/><ellipse cx="34" cy="17" rx="29" ry="5.5" fill="#315c4b" transform="rotate(18 34 17)"/><ellipse cx="-3" cy="38" rx="28" ry="5.5" fill="#315c4b" transform="rotate(127 -3 38)"/><ellipse cx="41" cy="24" rx="28" ry="5.5" fill="#3f7260" transform="rotate(17 41 24)"/><ellipse cx="6" cy="44" rx="28" ry="5.5" fill="#3f7260" transform="rotate(127 6 44)"/><ellipse cx="49" cy="30" rx="28" ry="5.5" fill="#2c5344" transform="rotate(17 49 30)"/><ellipse cx="15" cy="51" rx="27" ry="5.5" fill="#2c5344" transform="rotate(126 15 51)"/><ellipse cx="57" cy="37" rx="27" ry="5.5" fill="#24473a" transform="rotate(16 57 37)"/><ellipse cx="24" cy="58" rx="27" ry="5.5" fill="#24473a" transform="rotate(126 24 58)"/><ellipse cx="65" cy="44" rx="27" ry="5.5" fill="#315c4b" transform="rotate(16 65 44)"/><ellipse cx="33" cy="65" rx="26" ry="5.5" fill="#315c4b" transform="rotate(125 33 65)"/><ellipse cx="73" cy="51" rx="26" ry="5.5" fill="#3f7260" transform="rotate(15 73 51)"/><ellipse cx="41" cy="72" rx="25" ry="5.5" fill="#3f7260" transform="rotate(125 41 72)"/><ellipse cx="80" cy="58" rx="25" ry="5.5" fill="#2c5344" transform="rotate(15 80 58)"/><ellipse cx="50" cy="80" rx="25" ry="5.5" fill="#2c5344" transform="rotate(124 50 80)"/><ellipse cx="88" cy="65" rx="25" ry="5.5" fill="#24473a" transform="rotate(14 88 65)"/><ellipse cx="59" cy="87" rx="24" ry="5.5" fill="#24473a" transform="rotate(124 59 87)"/><ellipse cx="96" cy="72" rx="24" ry="5.5" fill="#315c4b" transform="rotate(14 96 72)"/><ellipse cx="68" cy="94" rx="24" ry="5.5" fill="#315c4b" transform="rotate(123 68 94)"/><ellipse cx="104" cy="80" rx="24" ry="5.5" fill="#3f7260" transform="rotate(13 104 80)"/><ellipse cx="77" cy="101" rx="23" ry="5.5" fill="#3f7260" transform="rotate(122 77 101)"/><ellipse cx="111" cy="87" rx="23" ry="5.5" fill="#2c5344" transform="rotate(12 111 87)"/><ellipse cx="85" cy="109" rx="22" ry="5.5" fill="#2c5344" transform="rotate(122 85 109)"/><ellipse cx="119" cy="94" rx="22" ry="5.5" fill="#24473a" transform="rotate(12 119 94)"/><ellipse cx="94" cy="116" rx="22" ry="5.5" fill="#24473a" transform="rotate(121 94 116)"/><ellipse cx="127" cy="102" rx="22" ry="5.5" fill="#315c4b" transform="rotate(11 127 102)"/><ellipse cx="103" cy="124" rx="21" ry="5.5" fill="#315c4b" transform="rotate(121 103 124)"/><ellipse cx="134" cy="109" rx="21" ry="5.5" fill="#3f7260" transform="rotate(11 134 109)"/><ellipse cx="112" cy="131" rx="21" ry="5.5" fill="#3f7260" transform="rotate(120 112 131)"/><ellipse cx="142" cy="117" rx="21" ry="5.5" fill="#2c5344" transform="rotate(10 142 117)"/><ellipse cx="120" cy="139" rx="20" ry="5.5" fill="#2c5344" transform="rotate(120 120 139)"/><ellipse cx="150" cy="125" rx="20" ry="5.5" fill="#24473a" transform="rotate(10 150 125)"/><ellipse cx="129" cy="147" rx="19" ry="5.5" fill="#24473a" transform="rotate(119 129 147)"/><ellipse cx="157" cy="133" rx="19" ry="5.5" fill="#315c4b" transform="rotate(9 157 133)"/><ellipse cx="138" cy="154" rx="19" ry="5.5" fill="#315c4b" transform="rotate(118 138 154)"/><ellipse cx="165" cy="141" rx="19" ry="5.5" fill="#3f7260" transform="rotate(8 165 141)"/><ellipse cx="146" cy="162" rx="18" ry="5.5" fill="#3f7260" transform="rotate(118 146 162)"/><ellipse cx="173" cy="149" rx="18" ry="5.5" fill="#2c5344" transform="rotate(8 173 149)"/><ellipse cx="155" cy="170" rx="18" ry="5.5" fill="#2c5344" transform="rotate(117 155 170)"/><ellipse cx="180" cy="157" rx="18" ry="5.5" fill="#24473a" transform="rotate(7 180 157)"/><ellipse cx="163" cy="178" rx="17" ry="5.5" fill="#24473a" transform="rotate(117 163 178)"/><ellipse cx="188" cy="165" rx="17" ry="5.5" fill="#315c4b" transform="rotate(7 188 165)"/><ellipse cx="172" cy="186" rx="16" ry="5.5" fill="#315c4b" transform="rotate(116 172 186)"/><ellipse cx="196" cy="173" rx="16" ry="5.5" fill="#3f7260" transform="rotate(6 196 173)"/><ellipse cx="181" cy="194" rx="16" ry="5.5" fill="#3f7260" transform="rotate(116 181 194)"/><ellipse cx="203" cy="181" rx="16" ry="5.5" fill="#2c5344" transform="rotate(6 203 181)"/><ellipse cx="189" cy="202" rx="15" ry="5.5" fill="#2c5344" transform="rotate(115 189 202)"/><ellipse cx="211" cy="190" rx="15" ry="5.5" fill="#24473a" transform="rotate(5 211 190)"/><ellipse cx="198" cy="211" rx="15" ry="5.5" fill="#24473a" transform="rotate(115 198 211)"/><ellipse cx="218" cy="198" rx="15" ry="5.5" fill="#315c4b" transform="rotate(5 218 198)"/><ellipse cx="206" cy="219" rx="14" ry="5.5" fill="#315c4b" transform="rotate(114 206 219)"/><ellipse cx="226" cy="207" rx="14" ry="5.5" fill="#3f7260" transform="rotate(4 226 207)"/><g fill="#a52a40"><circle cx="70" cy="58" r="7"/><circle cx="84" cy="70" r="6"/><circle cx="138" cy="118" r="7"/><circle cx="152" cy="130" r="6"/></g><g fill="#e6c87a"><circle cx="106" cy="90" r="4"/><circle cx="196" cy="178" r="4"/></g></svg>
+
+<main>
+  <!-- Closed envelope -->
+  <section class="scene" id="scene">
+    <p class="prelude">A Christmas Greeting</p>
+    <p class="forline">For <em>Mr. Doug</em> and family</p>
+    <div class="envelope-wrap">
+      <button class="envelope" id="envelope" type="button" aria-expanded="false"
+              aria-label="Open your Christmas card, Mr. Doug and family">
+        <span class="env-body"></span>
+        <span class="env-letter">
+          <span class="script">Merry Christmas</span>
+          <span class="small">With Gratitude</span>
+        </span>
+        <span class="env-side left"></span>
+        <span class="env-side right"></span>
+        <span class="env-bottom"></span>
+        <span class="env-flap"></span>
+        <span class="seal" aria-hidden="true">
+          <span class="seal-disc"></span>
+          <svg viewBox="0 0 100 100"><path d="M50 8 L59 38 L91 38 L65 57 L75 88 L50 69 L25 88 L35 57 L9 38 L41 38 Z"
+            fill="none" stroke="#7a5c1a" stroke-width="4" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+    </div>
+    <p class="tap-hint" id="tapHint">Tap to Open &middot; Soft Music</p>
+  </section>
+
+  <!-- Opened card -->
+  <section class="card-scene" id="cardScene" aria-hidden="true">
+    <article class="card" id="card">
+      <svg class="corner c1" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 V14 Q4 4 14 4 H36" fill="none" stroke="#c9a24b" stroke-width="2"/><circle cx="4" cy="36" r="2.6" fill="#c9a24b"/></svg>
+      <svg class="corner c2" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 V14 Q4 4 14 4 H36" fill="none" stroke="#c9a24b" stroke-width="2"/><circle cx="4" cy="36" r="2.6" fill="#c9a24b"/></svg>
+      <svg class="corner c3" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 V14 Q4 4 14 4 H36" fill="none" stroke="#c9a24b" stroke-width="2"/><circle cx="4" cy="36" r="2.6" fill="#c9a24b"/></svg>
+      <svg class="corner c4" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 V14 Q4 4 14 4 H36" fill="none" stroke="#c9a24b" stroke-width="2"/><circle cx="4" cy="36" r="2.6" fill="#c9a24b"/></svg>
+
+      <!-- Line drawn wreath -->
+      <svg class="wreath" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="draw" cx="100" cy="100" r="74" fill="none" stroke="#315c4b" stroke-width="3"/>
+        <circle class="draw2" cx="100" cy="100" r="60" fill="none" stroke="#c9a24b" stroke-width="1.6"/>
+        
+        <g class="pop"><ellipse cx="174" cy="100" rx="15" ry="5" fill="#24473a" transform="rotate(90 174 100)"/><ellipse cx="172" cy="116" rx="15" ry="5" fill="#315c4b" transform="rotate(103 172 116)"/><ellipse cx="167" cy="132" rx="15" ry="5" fill="#3f7260" transform="rotate(116 167 132)"/><ellipse cx="158" cy="146" rx="15" ry="5" fill="#2c5344" transform="rotate(129 158 146)"/><ellipse cx="146" cy="158" rx="15" ry="5" fill="#24473a" transform="rotate(141 146 158)"/><ellipse cx="132" cy="167" rx="15" ry="5" fill="#315c4b" transform="rotate(154 132 167)"/><ellipse cx="116" cy="172" rx="15" ry="5" fill="#3f7260" transform="rotate(167 116 172)"/><ellipse cx="100" cy="174" rx="15" ry="5" fill="#2c5344" transform="rotate(180 100 174)"/><ellipse cx="84" cy="172" rx="15" ry="5" fill="#24473a" transform="rotate(193 84 172)"/><ellipse cx="68" cy="167" rx="15" ry="5" fill="#315c4b" transform="rotate(206 68 167)"/><ellipse cx="54" cy="158" rx="15" ry="5" fill="#3f7260" transform="rotate(219 54 158)"/><ellipse cx="42" cy="146" rx="15" ry="5" fill="#2c5344" transform="rotate(231 42 146)"/><ellipse cx="33" cy="132" rx="15" ry="5" fill="#24473a" transform="rotate(244 33 132)"/><ellipse cx="28" cy="116" rx="15" ry="5" fill="#315c4b" transform="rotate(257 28 116)"/><ellipse cx="26" cy="100" rx="15" ry="5" fill="#3f7260" transform="rotate(270 26 100)"/><ellipse cx="28" cy="84" rx="15" ry="5" fill="#2c5344" transform="rotate(283 28 84)"/><ellipse cx="33" cy="68" rx="15" ry="5" fill="#24473a" transform="rotate(296 33 68)"/><ellipse cx="42" cy="54" rx="15" ry="5" fill="#315c4b" transform="rotate(309 42 54)"/><ellipse cx="54" cy="42" rx="15" ry="5" fill="#3f7260" transform="rotate(321 54 42)"/><ellipse cx="68" cy="33" rx="15" ry="5" fill="#2c5344" transform="rotate(334 68 33)"/><ellipse cx="84" cy="28" rx="15" ry="5" fill="#24473a" transform="rotate(347 84 28)"/><ellipse cx="100" cy="26" rx="15" ry="5" fill="#315c4b" transform="rotate(360 100 26)"/><ellipse cx="116" cy="28" rx="15" ry="5" fill="#3f7260" transform="rotate(373 116 28)"/><ellipse cx="132" cy="33" rx="15" ry="5" fill="#2c5344" transform="rotate(386 132 33)"/><ellipse cx="146" cy="42" rx="15" ry="5" fill="#24473a" transform="rotate(399 146 42)"/><ellipse cx="158" cy="54" rx="15" ry="5" fill="#315c4b" transform="rotate(411 158 54)"/><ellipse cx="167" cy="68" rx="15" ry="5" fill="#3f7260" transform="rotate(424 167 68)"/><ellipse cx="172" cy="84" rx="15" ry="5" fill="#2c5344" transform="rotate(437 172 84)"/></g>
+        <g class="pop">
+          <path d="M100 62 L108.5 88 L136 88 L114 104 L122 130 L100 114 L78 130 L86 104 L64 88 L91.5 88 Z"
+            fill="#e6c87a" stroke="#9a7a2e" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="46" cy="140" r="6" fill="#a52a40"/><circle cx="60" cy="152" r="5" fill="#a52a40"/>
+          <circle cx="154" cy="140" r="6" fill="#a52a40"/><circle cx="140" cy="152" r="5" fill="#a52a40"/>
+          <circle cx="100" cy="176" r="6" fill="#a52a40"/>
+        </g>
+      </svg>
+
+      <h1 id="greeting" tabindex="-1"><span class="w">Merry</span> <span class="w">Christmas</span></h1>
+      <p class="to">Mr. Doug and family</p>
+
+      <div class="divider" aria-hidden="true">
+        <span class="line"></span><span class="diamond"></span><span class="line"></span>
+      </div>
+
+      <div class="body-copy">
+        <p>Thank you for your guidance, your trust, and the warmth with which you lead. I am truly grateful.</p>
+        <p>May your home be filled with peace, joy, and time together that becomes a cherished memory. Wishing you a blessed Christmas and a bright New Year ahead.</p>
+      </div>
+
+      <!-- Photo booth keepsake strip -->
+      <div class="strip" aria-hidden="true">
+        <div class="strip-frames">
+          <div class="frame f1">
+            <svg viewBox="0 0 100 100"><g fill="none" stroke="#e6c87a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M50 12 L66 38 H58 L72 60 H60 L76 82 H24 L40 60 H28 L42 38 H34 Z"/>
+              <path d="M50 82 V92" stroke="#f7ecd7"/></g>
+              <circle cx="50" cy="10" r="4" fill="#e6c87a"/>
+              <circle cx="42" cy="56" r="3" fill="#f7ecd7"/><circle cx="58" cy="68" r="3" fill="#f7ecd7"/>
+              <circle cx="50" cy="44" r="3" fill="#d96a7e"/></svg>
+          </div>
+          <div class="frame f2">
+            <svg viewBox="0 0 100 100"><path d="M50 10 L59 38 L89 38 L65 56 L74 86 L50 68 L26 86 L35 56 L11 38 L41 38 Z"
+              fill="none" stroke="#e6c87a" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="50" cy="50" r="5" fill="#f7ecd7"/></svg>
+          </div>
+          <div class="frame f3">
+            <svg viewBox="0 0 100 100"><g fill="none" stroke="#e6c87a" stroke-width="3" stroke-linecap="round">
+              <path d="M38 44 V86 M62 44 V86 M38 86 H62 M38 44 H62"/>
+              <path d="M50 16 C58 26 58 34 50 40 C42 34 42 26 50 16 Z" fill="#e6c87a" stroke="none"/>
+              <path d="M30 92 H70" stroke="#f7ecd7"/></g>
+              <path d="M62 58 q8 4 4 14" fill="none" stroke="#f7ecd7" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="strip-caption">Christmas Day 2026</div>
+      </div>
+
+      <div class="signoff">
+        <p class="with">With gratitude,</p>
+        <p class="name">Abrar Shariff</p>
+        <p class="motto">Prepared. For Life.</p>
+      </div>
+    </article>
+  </section>
+</main>
+<button class="music-btn" id="musicBtn" type="button" aria-pressed="true" aria-label="Turn soft Christmas music off" title="Turn music off">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 18V6l10-2v11.5"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor" stroke="none"/>
+    <circle cx="16.5" cy="15.5" r="2.6" fill="currentColor" stroke="none"/>
+    <path class="slash" d="M3 3 L21 21" stroke="#f2b8c1"/>
+  </svg>
+</button>
+
+<script>
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scene = document.getElementById("scene");
+  var envelope = document.getElementById("envelope");
+  var cardScene = document.getElementById("cardScene");
+  var greeting = document.getElementById("greeting");
+  var opening = false;
+
+
+  /* Twinkling lights garland: two soft swags across the top */
+  (function buildLights(){
+    var wrap = document.getElementById("lights");
+    var colors = ["gold","red","cream","green"];
+    var count = window.innerWidth < 560 ? 18 : 28;
+    for(var i=0;i<count;i++){
+      var frac = (i + .5) / count;
+      var local = (frac * 2) % 1;
+      var y = (1-local)*(1-local)*2 + 2*(1-local)*local*82 + local*local*2;
+      var b = document.createElement("span");
+      b.className = "bulb " + colors[i % colors.length];
+      b.style.left = (frac * 100) + "%";
+      b.style.top = (y / 70 * 68 + 5) + "px";
+      b.style.animationDelay = (i * .23 % 3.4) + "s";
+      b.style.animationDuration = (2.9 + (i % 5) * .28) + "s";
+      wrap.appendChild(b);
+    }
+  })();
+
+  /* Soft Christmas music: a gentle piano and bells We Wish You a Merry
+     Christmas, synthesised in the browser, kept very quiet, looping.
+     It starts by itself when the card loads. Where a browser blocks
+     sound before any interaction, it starts on the first touch, tap,
+     scroll, or key press anywhere on the page. The round button only
+     turns it off; once off, nothing restarts it during this visit. */
+  var musicBtn = document.getElementById("musicBtn");
+  var audioCtx = null, masterGain = null, musicTimer = null;
+  var musicPlaying = false, musicTurnedOff = false;
+  var noteIndex = 0, nextNoteTime = 0, beatCount = 0;
+  var activeSources = [];
+  var BEAT = .52;
+  var N = {D4:293.66,E4:329.63,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25,
+           G3:196,B3:246.94,D4b:293.66,C4:261.63,E3:164.81,A3:220,D3:146.83,Fs3:185};
+  var MELODY = [
+    ["D4",1],["G4",1],["G4",.5],["A4",.5],["G4",.5],["Fs4",.5],["E4",1],["E4",1],
+    ["A4",1],["A4",.5],["B4",.5],["A4",.5],["G4",.5],["Fs4",1],["D4",1],
+    ["B4",1],["B4",.5],["C5",.5],["B4",.5],["A4",.5],["G4",1],["E4",1],
+    ["D4",.5],["D4",.5],["E4",1],["A4",1],["Fs4",1],["G4",2.5],[null,1]
+  ];
+  var CHORDS = [[196,246.94,293.66],[261.63,329.63,392],[293.66,369.99,440],[196,246.94,293.66]];
+
+  function ensureAudio(){
+    if(audioCtx) return true;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return false;
+    audioCtx = new AC();
+    var comp = audioCtx.createDynamicsCompressor();
+    comp.threshold.value = -28; comp.ratio.value = 6;
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0;
+    var filter = audioCtx.createBiquadFilter();
+    filter.type = "lowpass"; filter.frequency.value = 3200;
+    masterGain.connect(filter); filter.connect(comp); comp.connect(audioCtx.destination);
+    audioCtx.onstatechange = reflectMusicState;
+    return true;
+  }
+  function tone(freq, at, dur, vol, type){
+    var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = type || "triangle"; osc.frequency.value = freq;
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(vol, at + .018);
+    g.gain.exponentialRampToValueAtTime(.0001, at + Math.max(dur, .9));
+    osc.connect(g); g.connect(masterGain);
+    osc.start(at); osc.stop(at + Math.max(dur, .9) + .05);
+    activeSources.push(osc);
+    osc.onended = function(){
+      var k = activeSources.indexOf(osc);
+      if(k >= 0) activeSources.splice(k, 1);
+    };
+  }
+  function scheduleNote(){
+    var item = MELODY[noteIndex];
+    var at = nextNoteTime, dur = item[1] * BEAT;
+    if(item[0]){
+      var f = N[item[0]];
+      tone(f, at, dur * 1.15, .34, "triangle");        /* soft piano body */
+      tone(f * 2, at, dur * .7, .05, "sine");          /* gentle bell shimmer */
+      tone(f * 3, at, dur * .4, .018, "sine");
+    }
+    /* Quiet broken chord underneath, changing every three beats */
+    if(beatCount % 3 === 0){
+      var chord = CHORDS[Math.floor(beatCount / 3) % CHORDS.length];
+      for(var c=0;c<chord.length;c++){
+        tone(chord[c] / 2, at + c * .14, BEAT * 3.2, .055, "sine");
+      }
+    }
+    beatCount += item[1];
+    nextNoteTime += dur;
+    noteIndex = (noteIndex + 1) % MELODY.length;
+    if(noteIndex === 0) beatCount = 0;
+  }
+  function scheduler(){
+    while(nextNoteTime < audioCtx.currentTime + .7) scheduleNote();
+  }
+  /* The button is an off switch only. While the music is on, or waiting
+     for the browser to allow sound, it offers to turn the music off.
+     Once used, it shows the music is off and cannot turn it back on. */
+  function reflectMusicState(){
+    var audible = !musicTurnedOff && musicPlaying &&
+                  audioCtx && audioCtx.state === "running";
+    document.body.classList.toggle("music-on", !!audible);
+    document.body.setAttribute("data-music",
+      musicTurnedOff ? "off" : (audible ? "playing" : "waiting"));
+  }
+  function resumeAudio(){
+    if(!audioCtx || audioCtx.state === "running") return;
+    var attempt = audioCtx.resume();
+    if(attempt && attempt.catch) attempt.catch(function(){});
+  }
+  function startMusic(){
+    if(musicTurnedOff) return;
+    if(!ensureAudio()) return;
+    resumeAudio();
+    if(musicPlaying){ reflectMusicState(); return; }
+    musicPlaying = true;
+    var now = audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+    masterGain.gain.linearRampToValueAtTime(.16, now + 1.1);  /* much quieter than normal */
+    noteIndex = 0; beatCount = 0; nextNoteTime = now + .08;
+    scheduler();
+    musicTimer = setInterval(scheduler, 240);
+    reflectMusicState();
+  }
+  function turnMusicOff(){
+    if(musicTurnedOff) return;
+    musicTurnedOff = true;
+    musicPlaying = false;
+    if(musicTimer){ clearInterval(musicTimer); musicTimer = null; }
+    if(audioCtx && masterGain){
+      var now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+      masterGain.gain.linearRampToValueAtTime(0, now + .35);
+      var sources = activeSources.slice();
+      setTimeout(function(){
+        sources.forEach(function(o){ try{ o.stop(); }catch(e){} });
+      }, 420);
+    }
+    musicBtn.setAttribute("aria-pressed", "false");
+    musicBtn.setAttribute("aria-label", "Soft Christmas music is off");
+    musicBtn.title = "Music off";
+    musicBtn.disabled = true;
+    reflectMusicState();
+  }
+  musicBtn.addEventListener("click", turnMusicOff);
+
+  /* Play automatically: try right away, with no tap needed. If the
+     browser holds the sound back until the recipient interacts, the
+     first touch, tap, scroll, or key press anywhere starts it. Taps
+     on the off button itself never start it, and once it has been
+     turned off these listeners do nothing for the rest of the visit. */
+  function firstInteraction(e){
+    if(musicTurnedOff) return;
+    if(e && e.target && musicBtn.contains(e.target)) return;
+    startMusic();
+  }
+  ["pointerdown","touchstart","keydown","wheel","scroll","click"].forEach(function(type){
+    window.addEventListener(type, firstInteraction, {passive:true});
+  });
+  startMusic();
+
+  function openCard(){
+    if(opening) return;
+    opening = true;
+    envelope.setAttribute("aria-expanded","true");
+    scene.classList.add("opening");
+    startMusic();
+    var wait = reduced ? 60 : 1750;
+    setTimeout(function(){
+      scene.classList.add("gone");
+      cardScene.classList.add("shown");
+      cardScene.setAttribute("aria-hidden","false");
+      window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+      greeting.focus({preventScroll:true});
+      burst();
+    }, wait);
+  }
+  envelope.addEventListener("click", openCard);
+
+
+  /* Parallax pine branches follow the pointer gently */
+  if(!reduced){
+    window.addEventListener("pointermove", function(e){
+      var x = (e.clientX / window.innerWidth - .5) * 2;
+      var y = (e.clientY / window.innerHeight - .5) * 2;
+      document.documentElement.style.setProperty("--px", x.toFixed(3));
+      document.documentElement.style.setProperty("--py", y.toFixed(3));
+    }, {passive:true});
+  }
+
+  /* Gentle snow and gold dust */
+  var canvas = document.getElementById("snow");
+  var ctx = canvas.getContext("2d");
+  var W, H, flakes = [], sparks = [];
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  var COUNT = Math.min(130, Math.floor(window.innerWidth / 9));
+  for(var i=0;i<COUNT;i++){
+    flakes.push({
+      x:Math.random()*window.innerWidth, y:Math.random()*window.innerHeight,
+      r:.8+Math.random()*2.4, s:.25+Math.random()*.75,
+      drift:Math.random()*Math.PI*2, gold:Math.random()<.22,
+      o:.35+Math.random()*.6
+    });
+  }
+  function burst(){
+    if(reduced) return;
+    for(var i=0;i<46;i++){
+      var a = Math.random()*Math.PI*2, v = 1+Math.random()*3.2;
+      sparks.push({x:W/2, y:H*0.42, vx:Math.cos(a)*v, vy:Math.sin(a)*v-1.4,
+        r:1+Math.random()*2.4, life:1});
+    }
+  }
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){
+      var f = flakes[i];
+      if(!reduced){
+        f.y += f.s; f.drift += .008; f.x += Math.sin(f.drift)*.45;
+        if(f.y > H+6){ f.y = -6; f.x = Math.random()*W; }
+        if(f.x > W+6) f.x = -6; if(f.x < -6) f.x = W+6;
+      }
+      ctx.beginPath();
+      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx.fillStyle = f.gold ? "rgba(230,200,122,"+f.o+")" : "rgba(255,250,238,"+f.o+")";
+      ctx.fill();
+    }
+    for(var j=sparks.length-1;j>=0;j--){
+      var p = sparks[j];
+      p.x += p.vx; p.y += p.vy; p.vy += .045; p.life -= .012;
+      if(p.life <= 0){ sparks.splice(j,1); continue; }
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = "rgba(230,200,122,"+(p.life*.95)+")";
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
