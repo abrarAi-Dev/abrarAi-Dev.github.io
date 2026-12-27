@@ -1864,6 +1864,287 @@ html[data-theme="night"] .cs-journal .ab-brush{
   .topbar .pillnav a{transition:none!important}
 }
 
+
+/* ===== Evening layer 2026-12-25: daylight contrast, lantern, compass, globe, menu =====
+   Additive only. Old effects kept. Text readable in both themes. */
+html[data-theme="day"]{color-scheme:light}
+html[data-theme="day"] body{background:linear-gradient(180deg,#f7f0dc 0,#fbf7ea 42%,#efe3c2 100%);color:#22302a}
+html[data-theme="day"] h1,html[data-theme="day"] h2,html[data-theme="day"] h3,html[data-theme="day"] h4{color:#173d2c}
+html[data-theme="day"] p,html[data-theme="day"] li{color:#33443a}
+html[data-theme="day"] .sec-intro,html[data-theme="day"] .lede{color:#3d4e43}
+html[data-theme="day"] .panel,html[data-theme="day"] .card,html[data-theme="day"] .tool-card,
+html[data-theme="day"] .bcard,html[data-theme="day"] .ecard,html[data-theme="day"] .t-card,
+html[data-theme="day"] .way-tile,html[data-theme="day"] .trail-map,html[data-theme="day"] .cs-journal,
+html[data-theme="day"] .signpost-card,html[data-theme="day"] .proof-strip a{
+  background-color:#fffdf4;color:#22302a;border-color:#d8c795}
+html[data-theme="day"] .panel p,html[data-theme="day"] .card p,html[data-theme="day"] .t-card p,
+html[data-theme="day"] .way-tile p,html[data-theme="day"] .cs-journal p{color:#33443a}
+html[data-theme="day"] .page-head h1,html[data-theme="day"] .page-head p,html[data-theme="day"] .page-head .lede{color:#173d2c}
+html[data-theme="day"] .eyebrow,html[data-theme="day"] .stop-kicker,html[data-theme="day"] .fact small{color:#8a5a16}
+html[data-theme="day"] .chip,html[data-theme="day"] .tagchip,html[data-theme="day"] .tag{
+  background:#f3e3ba;color:#3d2c10;border-color:#c9a45c}
+html[data-theme="day"] .go,html[data-theme="day"] .more,html[data-theme="day"] .back-link,html[data-theme="day"] a{color:#14532d}
+html[data-theme="day"] .btn,html[data-theme="day"] .link-btn{background:#fffdf4;color:#14532d;border-color:#14532d}
+html[data-theme="day"] .btn.primary{background:#14532d;color:#fbf7ea}
+html[data-theme="day"] .btn.gold{background:#d9a441;color:#102a20;border-color:#8a5a16}
+html[data-theme="day"] .trail-stop{color:#22302a}
+html[data-theme="day"] .trail-stop span{color:#33443a}
+html[data-theme="day"] .sign-proof,html[data-theme="day"] .sign-row{color:#22302a}
+html[data-theme="day"] .sign-proof p{color:#33443a}
+html[data-theme="day"] footer,html[data-theme="day"] footer p,html[data-theme="day"] footer a{color:#33443a}
+/* Dark panels keep cream on proven dark in both themes */
+.hero h1,.hero h2,.hero h3,.campfire h1,.campfire h2,.campfire h3,
+.orchestrator h2,.orchestrator h3,.expedition h2,.expedition h3,
+.workflow-panel h3,.editorial-strip h2,.editorial-strip h3,
+.view[data-route^="project/"] .detail-head h1{color:#fbf7ea}
+.hero p,.hero li,.campfire p,.orchestrator p,.expedition p,.workflow-panel p,.editorial-strip p{color:#e6edda}
+.hero .lede{color:#e6edda}.hero .lede strong{color:#fff}
+.cs-theme-btn,.gyro-btn,.menu-btn{background:#102a20!important;color:#fbf7ea!important;border-color:#d9a441!important}
+.topbar .pillnav a{color:#f3ecd2}
+html[data-theme="night"] .panel p,html[data-theme="night"] .card p{color:#dbe8d2}
+/* Menu: pill morph, circle reveal, chamfered rows */
+.menu-btn{border-radius:999px;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s ease}
+.topbar.menu-open .menu-btn{transform:scaleX(1.12)}
+.topbar .pillnav{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+@media(max-width:1020px){
+  .topbar .pillnav{clip-path:circle(0% at calc(100% - 44px) 0);opacity:0;pointer-events:none;
+    transition:clip-path .55s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+  .topbar.menu-open .pillnav{clip-path:circle(145% at calc(100% - 44px) 0);opacity:1;pointer-events:auto}
+  .topbar.menu-open .pillnav a{animation:abMenuRow .5s cubic-bezier(.22,1,.36,1) both}
+  .topbar.menu-open .pillnav a:nth-child(2){animation-delay:.05s}
+  .topbar.menu-open .pillnav a:nth-child(3){animation-delay:.10s}
+  .topbar.menu-open .pillnav a:nth-child(4){animation-delay:.15s}
+  .topbar.menu-open .pillnav a:nth-child(5){animation-delay:.20s}
+  .topbar.menu-open .pillnav a:nth-child(6){animation-delay:.25s}
+  .topbar.menu-open .pillnav a:nth-child(7){animation-delay:.30s}
+  @keyframes abMenuRow{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+/* Lantern intro card */
+.ab-lantern-intro{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;
+  background:radial-gradient(640px 420px at 50% 38%,rgba(240,180,84,.28),transparent 65%),rgba(8,27,19,.72);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ab-lantern-intro[hidden]{display:none}
+.ab-lantern-card{max-width:520px;width:100%;text-align:center;padding:34px 28px 28px;border-radius:26px;
+  background:linear-gradient(170deg,#fdf8e9,#efe3c2);color:#22302a;border:2px solid #d9a441;
+  box-shadow:0 34px 80px rgba(0,0,0,.45);transform-origin:50% 0}
+.ab-lantern-card h2{color:#173d2c;margin:10px 0 8px;font-size:clamp(28px,5vw,40px)}
+.ab-lantern-card p{color:#33443a;margin:0 auto 18px;max-width:42ch}
+.ab-lantern-big{width:64px;height:90px;color:#6b4a2f;filter:drop-shadow(0 0 22px rgba(240,180,84,.85))}
+.ab-lantern-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ab-lantern-actions button{font:inherit;font-weight:700;cursor:pointer;border-radius:999px;padding:12px 20px}
+.ab-lantern-open{background:#14532d;color:#fbf7ea;border:2px solid #14532d}
+.ab-lantern-skip{background:#fffdf4;color:#14532d;border:2px solid #14532d}
+.ab-lantern-toggle{position:fixed;right:16px;bottom:16px;z-index:80;width:54px;height:54px;border-radius:50%;
+  border:2px solid #d9a441;background:#102a20;color:#f0c86a;cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 14px 34px rgba(8,27,19,.4)}
+.ab-lantern-toggle svg{width:24px;height:34px}
+.ab-lantern-toggle[aria-pressed="true"]{background:#d9a441;color:#102a20}
+@media(prefers-reduced-motion:no-preference){
+  .ab-lantern-card{animation:abUnwind .8s cubic-bezier(.22,1,.36,1) both}
+  .ab-lantern-big{animation:lanternSwing 2.6s ease-in-out infinite alternate;transform-origin:50% 0}
+  @keyframes abUnwind{from{opacity:0;transform:perspective(900px) rotateX(-14deg) translateY(-26px) scale(.96)}
+    to{opacity:1;transform:none}}
+  .ab-lantern-intro.ab-closing .ab-lantern-card{animation:abWind .45s ease both}
+  @keyframes abWind{to{opacity:0;transform:perspective(900px) rotateX(10deg) translateY(-18px) scale(.97)}}
+}
+/* Real compass */
+.ab-real-compass{margin-top:16px;padding:16px;border-radius:18px;background:#102a20;color:#fbf7ea;
+  border:1px solid rgba(240,200,106,.55);display:flex;gap:16px;align-items:center}
+.ab-north-dial{flex:none;width:76px;height:76px;border-radius:50%;position:relative;
+  border:2px solid #d9a441;background:radial-gradient(circle,#1d4632,#0d261b)}
+.ab-north-needle{position:absolute;left:50%;top:50%;width:4px;height:58px;margin:-29px 0 0 -2px;
+  transform:rotate(var(--ab-north,0deg));transition:transform .25s ease}
+.ab-north-needle::before{content:"";position:absolute;left:50%;top:0;margin-left:-8px;
+  border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:20px solid #e08a2e}
+.ab-north-needle::after{content:"N";position:absolute;left:50%;top:20px;transform:translateX(-50%);
+  font-size:11px;font-weight:800;color:#f0c86a}
+.ab-real-compass p{color:#e6edda;margin:4px 0 10px;font-size:14px}
+.ab-real-compass strong{color:#fbf7ea}
+.ab-compass-btn{font:inherit;font-weight:700;cursor:pointer;border-radius:999px;padding:10px 16px;
+  background:#d9a441;color:#102a20;border:2px solid #d9a441}
+/* Globe zoom */
+.ab-globe{margin-top:52px;padding:clamp(24px,4vw,40px);border-radius:26px;
+  background:linear-gradient(160deg,#102a20,#0f1e31);color:#fbf7ea;border:1px solid rgba(217,164,65,.45)}
+.ab-globe h2{color:#fbf7ea}.ab-globe p{color:#e6edda}
+.ab-globe-grid{display:grid;grid-template-columns:minmax(240px,380px) 1fr;gap:26px;align-items:center;margin-top:20px}
+.ab-globe-ball{aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;margin:auto;width:min(340px,80vw);
+  background:radial-gradient(circle at 34% 28%,#7fb069 0 12%,transparent 13%),
+  radial-gradient(circle at 62% 44%,#588157 0 16%,transparent 17%),
+  radial-gradient(circle at 44% 68%,#a3b18a 0 13%,transparent 14%),
+  radial-gradient(circle at 32% 30%,#3a7ca5,#123c5c 62%,#0b2538);
+  box-shadow:inset -28px -18px 54px rgba(0,0,0,.5),inset 14px 12px 34px rgba(255,255,255,.22),0 26px 54px rgba(0,0,0,.4);
+  transform:scale(var(--ab-zoom,1)) rotate(var(--ab-spin,0deg));transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.ab-globe-ball::before,.ab-globe-ball::after{content:"";position:absolute;inset:8%;border-radius:50%;
+  border:1px solid rgba(251,247,234,.35)}
+.ab-globe-ball::after{inset:8% 30%}
+.ab-globe-pin{position:absolute;z-index:2;width:16px;height:16px;border-radius:50%;background:#f0c86a;
+  border:3px solid #102a20;box-shadow:0 0 0 6px rgba(240,200,106,.35);transform:translate(-50%,-50%)}
+.ab-place-list{display:grid;gap:10px}
+.ab-place{font:inherit;text-align:left;cursor:pointer;border-radius:16px;padding:14px 16px;
+  background:rgba(251,247,234,.08);color:#fbf7ea;border:1px solid rgba(240,200,106,.4)}
+.ab-place strong{display:block;color:#fbf7ea}.ab-place span{color:#dbe8d2;font-size:14px}
+.ab-place[aria-pressed="true"]{background:#d9a441;color:#102a20}
+.ab-place[aria-pressed="true"] strong,.ab-place[aria-pressed="true"] span{color:#102a20}
+@media(max-width:760px){.ab-globe-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  .topbar .pillnav,.menu-btn,.ab-north-needle,.ab-globe-ball{transition:none!important}
+  .topbar.menu-open .pillnav a,.ab-lantern-card,.ab-lantern-big{animation:none!important}
+}
+
+/* ===== Named effects layer 2026-12-27: before/after, accordion, exploded, dither =====
+   Additive only. Dark panel keeps cream text readable in Daylight and Night. */
+.ab-effects{margin-top:22px;padding:clamp(22px,4vw,34px);border-radius:26px;background:linear-gradient(160deg,#102a20,#0f1e31);color:#fbf7ea;border:1px solid rgba(217,164,65,.45)}
+.ab-effects h2{color:#fbf7ea}.ab-effects p{color:#e6edda}
+.ab-ba{position:relative;margin-top:18px;border-radius:20px;overflow:hidden;border:1px solid rgba(240,200,106,.5);min-height:190px;background:#0d261b}
+.ab-ba-layer{position:absolute;inset:0;padding:26px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.ab-ba-before{background:repeating-linear-gradient(45deg,#24382e 0 14px,#1b2f25 14px 28px);color:#dbe8d2}
+.ab-ba-after{background:linear-gradient(135deg,#14532d,#1d6a4a 55%,#d9a441);color:#102a20;clip-path:inset(0 0 0 var(--ab-ba,52%))}
+.ab-ba-layer strong{font-size:clamp(24px,4vw,38px);line-height:1.05}
+.ab-ba-layer span{font-size:15px;max-width:46ch}
+.ab-ba-before strong,.ab-ba-before span{color:#fbf7ea}
+.ab-ba-after strong,.ab-ba-after span{color:#102a20}
+.ab-ba-line{position:absolute;top:0;bottom:0;left:var(--ab-ba,52%);width:4px;margin-left:-2px;background:#f0c86a;box-shadow:0 0 18px rgba(240,200,106,.8);pointer-events:none}
+.ab-ba-line::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f0c86a;color:#102a20;font-weight:800}
+.ab-ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ab-ba-tags{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f0c86a}
+@media(min-width:861px){
+  .ways-grid.ab-accordion{display:flex}
+  .ways-grid.ab-accordion .way-tile{flex:1 1 0;transition:flex .45s cubic-bezier(.22,1,.36,1),border-color .25s,background .25s,transform .25s}
+  .ways-grid.ab-accordion .way-tile:hover,.ways-grid.ab-accordion .way-tile:focus-visible,
+  .ways-grid.ab-accordion .way-tile.selected{flex:1.55 1 0}
+}
+.ab-real-compass{position:relative}
+.ab-explode-btn{font:inherit;font-weight:700;cursor:pointer;border-radius:999px;padding:9px 14px;background:transparent;color:#f0c86a;border:2px solid #d9a441;margin-left:8px}
+.ab-explode-label{position:absolute;z-index:3;padding:5px 9px;border-radius:999px;background:#f0c86a;color:#102a20;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .3s ease,transform .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none;white-space:nowrap}
+.ab-real-compass.ab-exploded .ab-explode-label{opacity:1;transform:none}
+.ab-explode-label.l1{left:8px;top:-14px}.ab-explode-label.l2{left:92px;top:-14px}
+.ab-explode-label.l3{right:12px;top:-14px}.ab-explode-label.l4{right:12px;bottom:-14px}
+.ab-dither-dot{position:fixed;z-index:95;width:7px;height:7px;border-radius:2px;background:#f0c86a;pointer-events:none;animation:abDither .7s ease-out both}
+@keyframes abDither{to{transform:translate(var(--dx),var(--dy)) rotate(140deg) scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .ways-grid.ab-accordion .way-tile,.ab-explode-label{transition:none!important}
+  .ab-dither-dot{display:none!important}
+}
+
+
+/* ===== Kravchu effects layer 2026-12-27: wind seeds, pixel wipe,
+   stacking sections, text fill, grass dent. Additive, touch friendly. ===== */
+.ab-seed{position:fixed;z-index:96;width:10px;height:6px;border-radius:60% 0 60% 0;background:#a8d08d;pointer-events:none;animation:abWind 1.5s ease-out both;box-shadow:0 0 8px rgba(240,200,106,.55)}
+.ab-seed.gold{background:#f0c86a}
+@keyframes abWind{to{transform:translate(var(--dx),var(--dy)) rotate(320deg) scale(.55);opacity:0}}
+.ab-pixel{position:fixed;z-index:97;width:26px;height:26px;background:#14532d;pointer-events:none;animation:abPixel .55s ease-out both}
+.ab-pixel:nth-child(odd){background:#d9a441}
+@keyframes abPixel{0%{opacity:0;transform:scale(.4)}35%{opacity:.9}100%{opacity:0;transform:scale(1.15)}}
+.panel.ab-stack{transition:transform .45s ease,opacity .45s ease;transform-origin:center top}
+.panel.ab-stacked{transform:scale(.985);opacity:.965}
+.ab-textfill{margin-top:14px;font-weight:800;font-size:clamp(18px,2.6vw,26px);letter-spacing:.01em;background:linear-gradient(90deg,#d9a441 var(--fill,0%),rgba(127,176,105,.45) var(--fill,0%));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="day"] .ab-textfill{background:linear-gradient(90deg,#8a5a16 var(--fill,0%),rgba(20,83,45,.35) var(--fill,0%));-webkit-background-clip:text;background-clip:text}
+.ab-grass{display:flex;align-items:flex-end;gap:3px;height:34px;margin-top:18px;overflow:hidden;cursor:pointer}
+.ab-blade{flex:1 1 0;height:26px;background:linear-gradient(#7fb069,#14532d);border-radius:60% 60% 0 0;transform-origin:bottom center;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.ab-blade.bent{transform:rotate(38deg) scaleY(.72)}
+@media(prefers-reduced-motion:reduce){
+  .ab-seed,.ab-pixel{display:none!important}
+  .panel.ab-stack{transition:none!important}
+  .panel.ab-stacked{transform:none;opacity:1}
+  .ab-textfill{--fill:100%}
+  .ab-blade{transition:none!important}
+}
+
+/* ===== Gradient accents layer 2026-12-27 =====
+   Tiny additive strips and glows only. Text colours unchanged, so
+   Daylight and Night contrast stays as already verified. */
+/* Warm: peach, coral, rust on the sunset scroll and campfire rim */
+.cs-sunset{background:linear-gradient(180deg,rgba(255,198,168,.42) 0%,rgba(255,139,107,.34) 42%,rgba(193,56,30,.30) 72%,rgba(8,27,19,.58) 100%)}
+.campfire{background-image:linear-gradient(90deg,#FFC6A8,#FF8B6B,#C1381E);background-size:100% 6px;background-repeat:no-repeat;background-position:top center}
+/* Trustworthy: turquoise, teal, navy on real compass and globe */
+.ab-real-compass,.ab-globe{background-image:linear-gradient(90deg,#30D9C6,#00977B,#05244A);background-size:100% 5px;background-repeat:no-repeat;background-position:top center}
+.ab-north-dial{background:radial-gradient(circle at 35% 30%,#00977B,#05244A 72%);border-color:#30D9C6}
+.ab-globe-ball{box-shadow:inset -28px -18px 54px rgba(5,36,74,.55),inset 14px 12px 34px rgba(48,217,198,.28),0 26px 54px rgba(0,0,0,.4),0 0 0 2px rgba(48,217,198,.35)}
+.ab-place[aria-pressed="true"]{background:linear-gradient(90deg,#30D9C6,#00977B);color:#05244A}
+.ab-place[aria-pressed="true"] strong,.ab-place[aria-pressed="true"] span{color:#05244A}
+/* Expensive: oatmeal, taupe, charcoal on the field journal spine and rim */
+.cs-journal{background-image:linear-gradient(90deg,#E0D8C8,#A99F8C,#5A3732),repeating-linear-gradient(180deg,transparent 0 30px,rgba(90,55,50,.14) 30px 32px);background-size:100% 5px,auto;background-repeat:no-repeat,repeat;background-position:top center,0 0}
+.cs-journal::before{background:linear-gradient(180deg,#E0D8C8,#A99F8C,#5A3732)}
+html[data-theme="night"] .cs-journal{background-image:linear-gradient(90deg,#E0D8C8,#A99F8C,#5A3732),repeating-linear-gradient(180deg,transparent 0 30px,rgba(224,216,200,.10) 30px 32px);background-size:100% 5px,auto;background-repeat:no-repeat,repeat;background-position:top center,0 0}
+/* Futuristic: sky, lilac, electric blue on DualCam cards only */
+.card:has(> .go[href="#/project/dualcam"]),.card:has(a[href="#/project/dualcam"]){background-image:linear-gradient(90deg,#6FCBFF,#9A6AFF,#2861FF);background-size:100% 5px;background-repeat:no-repeat;background-position:top center}
+.card:has(a[href="#/project/dualcam"]) .medallion{background:linear-gradient(135deg,#6FCBFF,#9A6AFF 55%,#2861FF);border-color:#6FCBFF;color:#ffffff;text-shadow:0 1px 3px rgba(5,36,74,.65)}
+.card:has(a[href="#/project/dualcam"]) .tag.live{border-color:#9A6AFF}
+
+/* ===== Micro-interactions layer 2026-12-27 =====
+   Wide ticket, plus to minus, drag label, cursor line, line hand-off,
+   row inset, dial step, progress strip, short burger, tilt to cursor.
+   Additive and touch friendly. Text colours stay untouched, so Daylight
+   and Night contrast is unchanged. */
+/* 1 · Wide ticket: a trail stop widens its breathing room on touch */
+.trail-stop{border-radius:14px;transition:padding .35s cubic-bezier(.22,1,.36,1),background .3s ease,box-shadow .3s ease}
+.trail-stop .dot,.trail-stop .arrow{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.trail-stop:hover,.trail-stop:focus-visible,.trail-stop:active{
+  padding-left:16px;padding-right:16px;background:rgba(217,164,65,.12);
+  box-shadow:inset 0 0 0 1px rgba(217,164,65,.35)}
+.trail-stop.is-current{background:rgba(217,164,65,.10);box-shadow:inset 0 0 0 1px rgba(217,164,65,.30)}
+.trail-stop:hover .dot,.trail-stop:focus-visible .dot,.trail-stop:active .dot{transform:scale(1.12)}
+.trail-stop:hover .arrow,.trail-stop:focus-visible .arrow,.trail-stop:active .arrow{transform:translateX(5px)}
+/* 2 · Plus to minus on the exploded view button */
+.ab-explode-btn{display:inline-flex;align-items:center;gap:8px}
+.ab-pm{position:relative;width:13px;height:13px;flex:none}
+.ab-pm::before,.ab-pm::after{content:"";position:absolute;left:0;top:50%;width:13px;height:2.5px;margin-top:-1.25px;border-radius:2px;background:#f0c86a;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.ab-pm::after{transform:rotate(90deg)}
+.ab-real-compass.ab-exploded .ab-pm::after{transform:rotate(0deg) scaleX(0)}
+/* 3 · Drag label rides the before/after divider */
+.ab-drag-label{position:absolute;z-index:4;top:14px;left:var(--ab-ba,52%);transform:translateX(-50%);
+  padding:4px 10px;border-radius:999px;background:#102a20;color:#f0c86a;border:1.5px solid #d9a441;
+  font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.18em;
+  pointer-events:none;transition:transform .25s ease,background .25s ease,color .25s ease}
+.ab-ba.ab-dragging .ab-drag-label{transform:translateX(-50%) scale(1.14);background:#f0c86a;color:#102a20}
+.ab-ba:focus-within .ab-drag-label{box-shadow:0 0 0 3px rgba(240,200,106,.55)}
+/* 4 · Cursor line: a gold line grows under the menu word */
+.topbar .pillnav a{
+  background-image:linear-gradient(90deg,#f0c86a,#d9a441),linear-gradient(180deg,rgba(251,247,234,.13),rgba(251,247,234,.045));
+  background-repeat:no-repeat;background-position:50% calc(100% - 4px),0 0;
+  background-size:0% 3px,100% 100%;
+  transition:color .25s ease,box-shadow .25s ease,transform .25s ease,background-size .35s cubic-bezier(.22,1,.36,1)}
+.topbar .pillnav a:hover,.topbar .pillnav a:focus-visible,.topbar .pillnav a:active{
+  background-image:linear-gradient(90deg,#f0c86a,#d9a441),linear-gradient(180deg,rgba(255,255,255,.24),rgba(240,200,106,.16));
+  background-size:calc(100% - 20px) 3px,100% 100%}
+.topbar .pillnav a.active{
+  background-image:linear-gradient(90deg,#102a20,#102a20),linear-gradient(180deg,#f0c86a,#d9a441);
+  background-size:calc(100% - 20px) 3px,100% 100%}
+/* 5 · Line hand-off: a short gold segment passes along under headings */
+.stop-head h2{position:relative}
+.stop-head h2::after{content:"";position:absolute;left:0;bottom:-9px;width:56px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,#d9a441,rgba(217,164,65,.15));opacity:0;transform:translateX(0) scaleX(.4);transform-origin:left}
+html[data-theme="day"] .stop-head h2::after{background:linear-gradient(90deg,#8a5a16,rgba(138,90,22,.15))}
+.reveal.in .stop-head h2::after,.block.is-arrived .stop-head h2::after{animation:abLineHandoff .95s cubic-bezier(.22,1,.36,1) .2s both}
+@keyframes abLineHandoff{0%{opacity:0;transform:translateX(0) scaleX(.4)}35%{opacity:1;transform:translateX(28px) scaleX(1.5)}100%{opacity:1;transform:translateX(64px) scaleX(.65)}}
+/* 6 · Row inset: experience and service rows step in from the left */
+.t-card,.svc-row{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .3s ease}
+.svc-row{border-radius:14px}
+.t-card:hover,.t-card:focus-within,.svc-row:hover,.svc-row:focus-within,.svc-row:active{
+  transform:translateX(6px);box-shadow:inset 4px 0 0 #d9a441,0 14px 30px rgba(107,74,47,.12)}
+html[data-theme="day"] .t-card:hover,html[data-theme="day"] .svc-row:hover{box-shadow:inset 4px 0 0 #8a5a16,0 14px 30px rgba(107,74,47,.12)}
+/* 7 · Dial step: the tick ring steps as the needle swings */
+.boards::before{transition:transform .5s steps(3,end)}
+.boards.ab-dial-step::before{transform:rotate(15deg)}
+/* 8 · Progress strip: segmented trail ticks over the scroll bar */
+.scroll-progress{height:6px;border-radius:0 4px 4px 0;
+  background-image:repeating-linear-gradient(90deg,rgba(16,42,32,.55) 0 2px,transparent 2px 26px),linear-gradient(90deg,#c65d2e,#d9a441,#7fb069);
+  box-shadow:0 1px 8px rgba(217,164,65,.55)}
+/* 9 · Short burger: the menu mark squeezes before it opens */
+.menu-btn::before{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.menu-btn:hover::before,.menu-btn:focus-visible::before,.menu-btn:active::before{transform:scaleX(.68)}
+.menu-btn[aria-expanded="true"]:hover::before,.menu-btn[aria-expanded="true"]:active::before{transform:rotate(90deg) scale(1.08)}
+/* 10 · Tilt to cursor already lives on cards; keyboard gets a lift too */
+.tilt3d:focus-visible{transform:translateY(-3px);box-shadow:0 22px 44px rgba(30,70,52,.20)}
+@media(prefers-reduced-motion:reduce){
+  .trail-stop,.trail-stop .dot,.trail-stop .arrow,.ab-pm::before,.ab-pm::after,
+  .ab-drag-label,.topbar .pillnav a,.t-card,.svc-row,.boards::before,.menu-btn::before{transition:none!important}
+  .trail-stop:hover,.trail-stop:focus-visible,.trail-stop:active,.trail-stop.is-current{padding-left:2px;padding-right:2px}
+  .trail-stop:hover .dot,.trail-stop:hover .arrow,.t-card:hover,.svc-row:hover,.svc-row:active,
+  .boards.ab-dial-step::before,.menu-btn:hover::before,.tilt3d:focus-visible{transform:none}
+  .reveal.in .stop-head h2::after,.block.is-arrived .stop-head h2::after{animation:none!important;opacity:1;transform:translateX(64px) scaleX(.65)}
+  .ab-ba.ab-dragging .ab-drag-label{transform:translateX(-50%)}
+}
 </style>
 </head>
 <body>
@@ -1884,6 +2165,21 @@ html[data-theme="night"] .cs-journal .ab-brush{
     </nav>
   </div>
 </header>
+
+<div class="ab-lantern-intro" id="abLanternIntro" role="dialog" aria-modal="false" aria-labelledby="abLanternTitle" hidden>
+  <div class="ab-lantern-card">
+    <svg class="ab-lantern-big" viewBox="0 0 40 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3v5"/><path d="M13 8h14l3 6H10l3-6Z" fill="currentColor" stroke="none"/><path d="M12 14h16l-1.6 30H13.6L12 14Z" fill="rgba(240,180,84,.5)"/><path d="M20 22c1.8 2.6 2.7 4.4 2.7 6.4a2.9 2.9 0 0 1-5.4 0C17.3 26.4 18.2 24.6 20 22Z" fill="#e08a2e" stroke="none"/><path d="M11 44h18l2.5 6h-23L11 44Z" fill="currentColor" stroke="none"/></svg>
+    <h2 id="abLanternTitle">Light the lantern, walk the trail</h2>
+    <p>Service first. Systems that serve. Open the card and the trail unwinds into the main page.</p>
+    <div class="ab-lantern-actions">
+      <button type="button" class="ab-lantern-open" id="abLanternOpen">Open the trail</button>
+      <button type="button" class="ab-lantern-skip" id="abLanternSkip">Skip intro</button>
+    </div>
+  </div>
+</div>
+<button type="button" class="ab-lantern-toggle" id="abLanternToggle" aria-pressed="false" aria-label="Lantern intro toggle" title="Lantern">
+<svg viewBox="0 0 40 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3v5"/><path d="M13 8h14l3 6H10l3-6Z" fill="currentColor" stroke="none"/><path d="M12 14h16l-1.6 30H13.6L12 14Z" fill="rgba(240,180,84,.45)"/><path d="M20 22c1.8 2.6 2.7 4.4 2.7 6.4a2.9 2.9 0 0 1-5.4 0C17.3 26.4 18.2 24.6 20 22Z" fill="#e08a2e" stroke="none"/><path d="M11 44h18l2.5 6h-23L11 44Z" fill="currentColor" stroke="none"/></svg>
+</button>
 <main id="main" tabindex="-1">
 <!-- ================= HOME ================= -->
 <section class="view" data-route="home" data-title="Home">
@@ -1952,6 +2248,15 @@ html[data-theme="night"] .cs-journal .ab-brush{
             <div class="sign-row"><span>Standard</span><span>A person checks the result</span></div>
           </div>
           <p class="sign-foot">People at the center</p>
+          <div class="ab-real-compass" aria-label="Real compass">
+            <div class="ab-north-dial" aria-hidden="true"><div class="ab-north-needle" id="abNorthNeedle"></div></div>
+            <div>
+              <strong>Real north, when your device can feel it</strong>
+              <p id="abCompassStatus">Proof compass above shows my four directions. This needle shows true north only after you allow motion and heading access. No heading, no claim.</p>
+              <button type="button" class="ab-compass-btn" id="abCompassBtn">Allow compass</button>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -2194,6 +2499,35 @@ html[data-theme="night"] .cs-journal .ab-brush{
       </div>
     </div>
 
+
+    <section class="ab-globe reveal" aria-label="Globe zoom, places of work">
+      <p class="eyebrow" style="color:#f0c86a">Globe zoom · Places that shaped the work</p>
+      <h2>Tap a place. The globe leans closer.</h2>
+      <p>Truthful places only, already on this page. The list beside the globe is the flat readable version, no pinch needed.</p>
+      <div class="ab-globe-grid">
+        <div class="ab-globe-ball" id="abGlobeBall" aria-hidden="true"><span class="ab-globe-pin" id="abGlobePin" style="left:68%;top:42%"></span></div>
+        <div class="ab-place-list" role="group" aria-label="Choose a place">
+          <button type="button" class="ab-place" data-place="india" aria-pressed="true"><strong>India · Chennai roots</strong><span>Bharat Scouts and Guides, UNICEF India, UReport for young people across India.</span></button>
+          <button type="button" class="ab-place" data-place="springfield" aria-pressed="false"><strong>Springfield, Illinois</strong><span>MS Computer Science, University of Illinois Springfield, 2022 to 2023.</span></button>
+          <button type="button" class="ab-place" data-place="charlotte" aria-pressed="false"><strong>Charlotte, NC</strong><span>Enterprise AI and business analysis chapter at Eficens Systems, hybrid.</span></button>
+          <button type="button" class="ab-place" data-place="anderson" aria-pressed="false"><strong>Anderson University, SC</strong><span>MS Business Analytics in progress, expected May 2027.</span></button>
+          <button type="button" class="ab-place" data-place="columbia" aria-pressed="false"><strong>Columbia, SC</strong><span>Indian Waters Council, Scouting America, since December 9, 2026. Serve here, grow here.</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ab-effects reveal" aria-label="Before and after, rough trail to clear trail">
+      <p class="eyebrow" style="color:#f0c86a">Before / after · Drag the divider</p>
+      <h2>Rough trail in. Clear trail out.</h2>
+      <p>Same work, two states. Drag, tap, or use arrow keys on the divider.</p>
+      <div class="ab-ba" id="abBeforeAfter">
+        <div class="ab-ba-layer ab-ba-before"><strong>Before: scattered notes</strong><span>Lists in three places, numbers nobody trusts, next step hiding.</span></div>
+        <div class="ab-ba-layer ab-ba-after"><strong>After: one clear trail</strong><span>Clean data, practical AI draft, human check, plain language answer.</span></div>
+        <div class="ab-ba-line" aria-hidden="true"></div>
+        <input class="ab-ba-range" id="abBaRange" type="range" min="4" max="96" value="52" aria-label="Reveal after state">
+      </div>
+      <div class="ab-ba-tags"><span>Before</span><span>After</span></div>
+    </section>
     <div class="block reveal">
       <div class="stop-head">
         <div class="waypoint" aria-hidden="true">✦</div>
@@ -4579,6 +4913,296 @@ html[data-theme="night"] .cs-journal .ab-brush{
           }).join("");
           if(frame>=total){clearInterval(timer);timer=null;strong.textContent=original;}
         },42);
+      });
+    });
+  });
+})();
+</script>
+
+<script>
+/* Evening layer 2026-12-25 · data-evening-layer="2026-12-25"
+   Lantern intro, real compass heading, globe zoom places. Defensive. */
+(function(){
+  "use strict";
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function safe(fn){try{fn()}catch(e){}}
+  safe(function(){
+    var intro=document.getElementById("abLanternIntro"),
+        toggle=document.getElementById("abLanternToggle"),
+        openBtn=document.getElementById("abLanternOpen"),
+        skipBtn=document.getElementById("abLanternSkip");
+    if(!intro||!toggle)return;
+    var seen=false;
+    try{seen=sessionStorage.getItem("abLanternSeen")==="1"}catch(e){}
+    function show(){intro.hidden=false;intro.classList.remove("ab-closing");
+      toggle.setAttribute("aria-pressed","true");
+      if(openBtn)openBtn.focus({preventScroll:true});}
+    function hide(){intro.classList.add("ab-closing");
+      toggle.setAttribute("aria-pressed","false");
+      try{sessionStorage.setItem("abLanternSeen","1")}catch(e){}
+      setTimeout(function(){intro.hidden=true;intro.classList.remove("ab-closing")},reduced?0:430);}
+    if(!seen&&!reduced)show(); else if(!seen&&reduced){try{sessionStorage.setItem("abLanternSeen","1")}catch(e){}}
+    if(openBtn)openBtn.addEventListener("click",hide);
+    if(skipBtn)skipBtn.addEventListener("click",hide);
+    intro.addEventListener("click",function(e){if(e.target===intro)hide()});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!intro.hidden)hide()});
+    toggle.addEventListener("click",function(){intro.hidden?show():hide()});
+  });
+  safe(function(){
+    var btn=document.getElementById("abCompassBtn"),
+        status=document.getElementById("abCompassStatus"),
+        needle=document.getElementById("abNorthNeedle");
+    if(!btn||!status||!needle)return;
+    var listening=false;
+    function setNeedle(heading){
+      if(typeof heading!=="number"||isNaN(heading))return false;
+      var h=((heading%360)+360)%360;
+      needle.style.setProperty("--ab-north",(-h)+"deg");
+      status.textContent="True north is up on the dial. Your heading is about "+Math.round(h)+" degrees. Turn the device and the needle keeps pointing north.";
+      return true;
+    }
+    function onEvent(e){
+      var heading=null;
+      if(typeof e.webkitCompassHeading==="number")heading=e.webkitCompassHeading;
+      else if(e.absolute&&typeof e.alpha==="number")heading=360-e.alpha;
+      if(heading!==null&&setNeedle(heading)){btn.textContent="Compass live";}
+    }
+    function start(){
+      if(listening)return; listening=true;
+      window.addEventListener("deviceorientationabsolute",onEvent,true);
+      window.addEventListener("deviceorientation",onEvent,true);
+      status.textContent="Listening for heading. If this device has no compass sensor, the needle stays still and makes no north claim.";
+      setTimeout(function(){
+        if(btn.textContent!=="Compass live"){
+          status.textContent="No heading received on this device or browser yet. Fallback: proof compass above still works, and this needle makes no north claim.";
+          btn.textContent="Try compass again"; listening=false;
+        }
+      },3500);
+    }
+    btn.addEventListener("click",function(){
+      var DOE=window.DeviceOrientationEvent;
+      if(!DOE){status.textContent="This browser does not expose device orientation. Fallback: proof compass above still works, no north claim here.";return;}
+      if(typeof DOE.requestPermission==="function"){
+        DOE.requestPermission().then(function(r){
+          if(r==="granted")start();
+          else status.textContent="Motion permission was not granted. Fallback: proof compass above still works, no north claim here.";
+        }).catch(function(){status.textContent="Compass permission could not be completed. Fallback: proof compass above still works.";});
+      }else start();
+    });
+  });
+  safe(function(){
+    var ball=document.getElementById("abGlobeBall"),pin=document.getElementById("abGlobePin");
+    if(!ball||!pin)return;
+    var places={
+      india:{x:68,y:42,zoom:1.18,spin:-8},
+      springfield:{x:30,y:34,zoom:1.22,spin:10},
+      charlotte:{x:34,y:40,zoom:1.3,spin:7},
+      anderson:{x:35,y:43,zoom:1.34,spin:6},
+      columbia:{x:36,y:44,zoom:1.38,spin:5}
+    };
+    document.querySelectorAll(".ab-place[data-place]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var p=places[btn.getAttribute("data-place")]; if(!p)return;
+        document.querySelectorAll(".ab-place").forEach(function(b){b.setAttribute("aria-pressed","false")});
+        btn.setAttribute("aria-pressed","true");
+        pin.style.left=p.x+"%"; pin.style.top=p.y+"%";
+        ball.style.setProperty("--ab-zoom",reduced?1:p.zoom);
+        ball.style.setProperty("--ab-spin",(reduced?0:p.spin)+"deg");
+      });
+    });
+  });
+})();
+</script>
+
+<script>
+/* Named effects layer 2026-12-27: before/after divider, way-tile accordion,
+   exploded compass labels, dither burst on selection. Defensive, additive. */
+(function(){
+  "use strict";
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function safe(fn){try{fn()}catch(e){}}
+  safe(function(){
+    var box=document.getElementById("abBeforeAfter"),range=document.getElementById("abBaRange");
+    if(!box||!range)return;
+    function set(v){box.style.setProperty("--ab-ba",v+"%");}
+    set(range.value);
+    range.addEventListener("input",function(){set(range.value);});
+  });
+  safe(function(){
+    var grid=document.getElementById("waysGrid");
+    if(grid)grid.classList.add("ab-accordion");
+  });
+  safe(function(){
+    var panel=document.querySelector(".ab-real-compass");
+    if(!panel)return;
+    [["l1","Needle"],["l2","Dial"],["l3","Permission"],["l4","Honest fallback"]].forEach(function(pair){
+      var s=document.createElement("span");
+      s.className="ab-explode-label "+pair[0];s.textContent=pair[1];s.setAttribute("aria-hidden","true");
+      panel.appendChild(s);
+    });
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="ab-explode-btn";btn.textContent="Exploded view";
+    btn.setAttribute("aria-pressed","false");
+    btn.addEventListener("click",function(){
+      var on=panel.classList.toggle("ab-exploded");
+      btn.setAttribute("aria-pressed",on?"true":"false");
+    });
+    var host=panel.querySelector("div:last-of-type")||panel;
+    host.appendChild(btn);
+  });
+  safe(function(){
+    if(reduced)return;
+    document.addEventListener("click",function(e){
+      var t=e.target.closest&&e.target.closest(".ab-place,.way-tile,.board,.orch-step,.trail-stop");
+      if(!t)return;
+      var r=t.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+      for(var i=0;i<14;i++){
+        var d=document.createElement("span");d.className="ab-dither-dot";
+        var a=(Math.PI*2*i)/14,dist=34+Math.random()*46;
+        d.style.left=cx+"px";d.style.top=cy+"px";
+        d.style.setProperty("--dx",Math.cos(a)*dist+"px");
+        d.style.setProperty("--dy",Math.sin(a)*dist+"px");
+        if(i%3===0)d.style.background="#7fb069";
+        document.body.appendChild(d);
+        (function(el){setTimeout(function(){el.remove();},760);})(d);
+      }
+    },true);
+  });
+})();
+</script>
+
+<script>
+/* Kravchu effects layer 2026-12-27: wind seeds (particle morph lite),
+   pixel wipe on menu, stacking sections, text fill, grass dent. */
+(function(){
+  "use strict";
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function safe(fn){try{fn()}catch(e){}}
+  safe(function(){ /* wind sim + particle morph lite: tap hero, seeds blow */
+    if(reduced)return;
+    var hero=document.querySelector(".hero"); if(!hero)return;
+    hero.addEventListener("click",function(e){
+      if(e.target.closest&&e.target.closest("a,button,input"))return;
+      for(var i=0;i<18;i++){
+        var d=document.createElement("span");
+        d.className="ab-seed"+(i%3===0?" gold":"");
+        d.style.left=e.clientX+"px"; d.style.top=e.clientY+"px";
+        d.style.setProperty("--dx",(120+Math.random()*260)+"px");
+        d.style.setProperty("--dy",(-90+Math.random()*120)+"px");
+        document.body.appendChild(d);
+        (function(el){setTimeout(function(){el.remove();},1550);})(d);
+      }
+    });
+  });
+  safe(function(){ /* pixel wipe on menu open/close */
+    if(reduced)return;
+    var btn=document.getElementById("menuBtn"); if(!btn)return;
+    btn.addEventListener("click",function(){
+      var cols=Math.ceil(innerWidth/26),rows=3;
+      for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+        var d=document.createElement("span"); d.className="ab-pixel";
+        d.style.left=(c*26)+"px"; d.style.top=(64+r*26)+"px";
+        d.style.animationDelay=((c+r)*14)+"ms";
+        document.body.appendChild(d);
+        (function(el){setTimeout(function(){el.remove();},900);})(d);
+      }
+    });
+  });
+  safe(function(){ /* stacking sections: passed panels settle smaller */
+    var panels=[].slice.call(document.querySelectorAll(".panel"));
+    panels.forEach(function(p){p.classList.add("ab-stack");});
+    if(reduced)return;
+    var ticking=false;
+    function update(){
+      ticking=false;
+      panels.forEach(function(p){
+        var r=p.getBoundingClientRect();
+        p.classList.toggle("ab-stacked",r.bottom<innerHeight*0.45&&r.bottom>0);
+      });
+    }
+    addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+    update();
+  });
+  safe(function(){ /* text fill on scroll, inserted after hero micro line */
+    var host=document.querySelector(".hero-micro"); if(!host)return;
+    var el=document.createElement("p");
+    el.className="ab-textfill"; el.textContent="Trail tested. Human checked.";
+    host.parentNode.insertBefore(el,host.nextSibling);
+    if(reduced){el.style.setProperty("--fill","100%");return;}
+    var ticking=false;
+    function update(){
+      ticking=false;
+      var r=el.getBoundingClientRect();
+      var pct=Math.max(0,Math.min(100,(innerHeight-r.top)/(innerHeight*0.7)*100));
+      el.style.setProperty("--fill",pct+"%");
+    }
+    addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+    update();
+  });
+  safe(function(){ /* grass dent in footer: tap or move, blades bend and spring back */
+    var footer=document.querySelector("footer"); if(!footer)return;
+    var grass=document.createElement("div");
+    grass.className="ab-grass"; grass.setAttribute("aria-hidden","true");
+    var blades=[];
+    for(var i=0;i<48;i++){
+      var b=document.createElement("span"); b.className="ab-blade";
+      b.style.height=(16+Math.random()*18)+"px";
+      grass.appendChild(b); blades.push(b);
+    }
+    footer.appendChild(grass);
+    if(reduced)return;
+    function dent(e){
+      var r=grass.getBoundingClientRect();
+      var x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+      blades.forEach(function(b,i){
+        var bx=(i+0.5)/blades.length*r.width;
+        b.classList.toggle("bent",Math.abs(bx-x)<70);
+      });
+      clearTimeout(grass._t);
+      grass._t=setTimeout(function(){blades.forEach(function(b){b.classList.remove("bent");});},650);
+    }
+    grass.addEventListener("pointermove",dent);
+    grass.addEventListener("click",dent);
+    grass.addEventListener("touchstart",dent,{passive:true});
+  });
+})();
+</script>
+
+<script>
+/* Micro-interactions layer 2026-12-27: plus to minus icon, drag label,
+   dial step ticks. The rest is CSS. Defensive, additive. */
+(function(){
+  "use strict";
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function safe(fn){try{fn()}catch(e){}}
+  safe(function(){ /* plus to minus on the exploded view button */
+    var btn=document.querySelector(".ab-explode-btn");
+    if(!btn||btn.querySelector(".ab-pm"))return;
+    var icon=document.createElement("span");
+    icon.className="ab-pm"; icon.setAttribute("aria-hidden","true");
+    btn.insertBefore(icon,btn.firstChild);
+  });
+  safe(function(){ /* drag label on the before/after divider */
+    var box=document.getElementById("abBeforeAfter"),range=document.getElementById("abBaRange");
+    if(!box||!range||box.querySelector(".ab-drag-label"))return;
+    var label=document.createElement("span");
+    label.className="ab-drag-label"; label.textContent="DRAG";
+    label.setAttribute("aria-hidden","true");
+    box.appendChild(label);
+    range.addEventListener("pointerdown",function(){box.classList.add("ab-dragging");});
+    ["pointerup","pointercancel","blur"].forEach(function(ev){
+      range.addEventListener(ev,function(){box.classList.remove("ab-dragging");});
+    });
+  });
+  safe(function(){ /* dial step: tick ring steps when a direction is chosen */
+    if(reduced)return;
+    var dial=document.getElementById("compassDial");
+    if(!dial)return;
+    document.querySelectorAll("button.board[data-direction]").forEach(function(board){
+      board.addEventListener("click",function(){
+        dial.classList.remove("ab-dial-step"); void dial.offsetWidth;
+        dial.classList.add("ab-dial-step");
+        window.setTimeout(function(){dial.classList.remove("ab-dial-step");},560);
       });
     });
   });
