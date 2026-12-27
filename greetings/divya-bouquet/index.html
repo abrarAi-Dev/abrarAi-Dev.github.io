@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Divya</title><meta name="description" content="A sakura bouquet under the moon, for Divya. From Abrar.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#050308;color:#fff;overflow:hidden;font-family:Georgia,serif}
+#scene{position:fixed;inset:0;width:100%;height:100%}
+.top{position:fixed;top:34px;left:0;right:0;text-align:center;pointer-events:none}
+.top .line{font-family:monospace;font-size:13px;letter-spacing:.08em;color:#ffe7f1;opacity:.92}
+h1{margin:10px 0 0;font-size:clamp(42px,11vw,84px);font-weight:400;text-shadow:0 0 30px rgba(255,120,180,.6)}
+.bottom{position:fixed;left:0;right:0;bottom:26px;text-align:center;pointer-events:none;padding:0 20px}
+.from{font-size:clamp(19px,5vw,27px);color:#ffb7d5;text-shadow:0 2px 16px #000}
+button{pointer-events:auto;margin-top:14px;border:1px solid rgba(255,183,213,.65);background:rgba(255,105,180,.14);color:#fff;border-radius:999px;padding:10px 19px;font-size:15px}
+.code{position:fixed;left:14px;right:14px;bottom:118px;height:86px;overflow:hidden;font-family:monospace;font-size:10px;line-height:1.45;color:rgba(255,210,228,.34);white-space:pre;pointer-events:none;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+</style></head><body>
+<canvas id="scene"></canvas>
+<div class="top"><div class="line">found these, thought of you.</div><h1>For Divya</h1></div>
+<div class="code">for petal in sakura:
+    bloom(petal, moonlight=True)
+bouquet.tie(ribbon="pink")
+send(to="Divya", sender="Abrar")</div>
+<div class="bottom"><div class="from">From Abrar</div><button id="again">Bloom again</button></div>
+<script>
+const c=document.getElementById('scene'),x=c.getContext('2d');let W,H,D,start=performance.now(),flowers=[],petals=[];
+function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(D,0,0,D,0,0);make();}
+function make(){flowers=[];petals=[];const cx=W/2,cy=H*.43,R=Math.min(W,H)*.34;
+ for(let i=0;i<150;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*R;flowers.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r*.82,s:7+Math.random()*15,delay:Math.random()*5200,rot:Math.random()*6.28,hue:326+Math.random()*18});}
+ for(let i=0;i<90;i++)petals.push({x:Math.random()*W,y:Math.random()*H,s:2+Math.random()*4,v:.25+Math.random()*.7,ph:Math.random()*6.28});
+}
+function flower(f,t){const e=Math.max(0,Math.min(1,t));if(e<=0)return;const s=f.s*(0.3+0.7*e);x.save();x.translate(f.x,f.y);x.rotate(f.rot);x.shadowColor='rgba(255,150,200,.95)';x.shadowBlur=12;
+ for(let p=0;p<5;p++){x.save();x.rotate(p*Math.PI*2/5);const g=x.createRadialGradient(0,0,1,0,-s,s);g.addColorStop(0,'rgba(255,240,248,.98)');g.addColorStop(.55,`hsla(${f.hue},95%,76%,.92)`);g.addColorStop(1,`hsla(${f.hue},90%,58%,.55)`);x.fillStyle=g;x.beginPath();x.ellipse(0,-s*.62,s*.42,s*.72,0,0,6.29);x.fill();x.restore();}
+ x.fillStyle='rgba(255,255,255,.95)';x.beginPath();x.arc(0,0,Math.max(1.4,s*.16),0,6.29);x.fill();x.restore();}
+function draw(now){x.fillStyle='#050308';x.fillRect(0,0,W,H);
+ // moon glow and moon
+ const mx=W*.22,my=H*.25,mr=Math.min(W,H)*.085;const glow=x.createRadialGradient(mx,my,mr*.2,mx,my,mr*4);glow.addColorStop(0,'rgba(255,210,225,.42)');glow.addColorStop(1,'rgba(255,210,225,0)');x.fillStyle=glow;x.fillRect(0,0,W,H);
+ x.fillStyle='#e8dde2';x.shadowColor='rgba(255,220,235,.9)';x.shadowBlur=28;x.beginPath();x.arc(mx,my,mr,0,6.29);x.fill();x.shadowBlur=0;
+ x.fillStyle='rgba(150,135,145,.35)';[[ -.3,-.2,.22],[.25,.1,.16],[-.05,.38,.13],[.42,-.35,.11]].forEach(q=>{x.beginPath();x.arc(mx+q[0]*mr,my+q[1]*mr,q[2]*mr,0,6.29);x.fill();});
+ // stems
+ const bx=W/2,by=H*.72;x.strokeStyle='rgba(255,170,205,.55)';x.lineWidth=1;
+ for(const f of flowers){if(now-start>f.delay){x.beginPath();x.moveTo(bx,by);x.quadraticCurveTo((bx+f.x)/2+(f.x-bx)*.12,(by+f.y)/2,f.x,f.y);x.stroke();}}
+ // bow and wrap
+ x.strokeStyle='rgba(255,130,185,.95)';x.lineWidth=2;x.shadowColor='rgba(255,110,175,.9)';x.shadowBlur=12;
+ x.beginPath();x.ellipse(bx-34,by+8,34,15,-.45,0,6.29);x.stroke();x.beginPath();x.ellipse(bx+34,by+8,34,15,.45,0,6.29);x.stroke();
+ x.beginPath();x.moveTo(bx-18,by+18);x.lineTo(bx-30,by+92);x.lineTo(bx,by+76);x.lineTo(bx+30,by+92);x.lineTo(bx+18,by+18);x.stroke();
+ x.fillStyle='#ff7eb6';x.beginPath();x.arc(bx,by+8,7,0,6.29);x.fill();x.shadowBlur=0;
+ for(const f of flowers)flower(f,(now-start-f.delay)/900);
+ for(const p of petals){p.y+=p.v;p.x+=Math.sin(now/900+p.ph)*.35;if(p.y>H+10){p.y=-10;p.x=Math.random()*W;}x.fillStyle='rgba(255,205,226,.75)';x.beginPath();x.ellipse(p.x,p.y,p.s,p.s*.55,p.ph,0,6.29);x.fill();}
+ requestAnimationFrame(draw);}
+addEventListener('resize',resize);document.getElementById('again').onclick=()=>{start=performance.now();make();};resize();requestAnimationFrame(draw);
+</script></body></html>
