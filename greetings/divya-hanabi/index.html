@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Divya</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:monospace}
+#scene{position:fixed;left:0;top:0;width:100%;height:62%}
+.editor{position:fixed;left:10px;right:10px;bottom:10px;height:35%;background:#111827;border:1px solid #263244;border-radius:12px;color:#dbeafe;padding:34px 16px 14px;font-size:clamp(11px,3.2vw,15px);line-height:1.65;white-space:pre-wrap;overflow:hidden}
+.bar{position:absolute;top:0;left:0;right:0;height:28px;background:#0b1220;border-bottom:1px solid #263244;display:flex;align-items:center;gap:7px;padding:0 12px;color:#94a3b8;font-size:11px}
+.dot{width:9px;height:9px;border-radius:50%}.r{background:#ff5f57}.y{background:#febc2e}.g{background:#28c840}.file{margin-left:12px}
+.k{color:#c084fc}.n{color:#fbbf24}.f{color:#93c5fd}.v{color:#fca5a5}.cursor{display:inline-block;width:7px;height:15px;background:#e5e7eb;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+</style></head><body>
+<canvas id="scene"></canvas>
+<div class="editor"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="file">hanabi.py</span></div><span id="code"></span><span class="cursor"></span></div>
+<script>
+const c=document.getElementById('scene'),x=c.getContext('2d');let W,H,D,rockets=[],sparks=[];
+function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight*.62;c.width=W*D;c.height=H*D;c.style.height=H+'px';x.setTransform(D,0,0,D,0,0);}
+function launch(){rockets.push({x:W*.15+Math.random()*W*.7,y:H*.82,vy:-(H*.012+Math.random()*H*.005),target:H*.16+Math.random()*H*.3,hue:[42,322,200,265,18,150][Math.random()*6|0]});}
+function explode(r){const rings=2+(Math.random()*2|0);
+ for(let ring=0;ring<rings;ring++){const n=180+ring*90,hue=ring?Math.random()*360:r.hue,sp0=1.4+ring*1.7;
+  for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.02,sp=sp0*(0.92+Math.random()*.16);sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:.004+Math.random()*.005,hue,light:62+Math.random()*30,s:1+Math.random()*1.8});}}
+}
+function mountains(lightHue){x.beginPath();x.moveTo(0,H*.82);for(let i=0;i<=40;i++){const px=i/40*W,py=H*.82-Math.abs(Math.sin(i*1.7)*H*.07+Math.sin(i*.63)*H*.05);x.lineTo(px,py);}x.lineTo(W,H*.86);x.lineTo(0,H*.86);x.closePath();const g=x.createLinearGradient(0,H*.62,0,H*.86);g.addColorStop(0,`hsla(${lightHue},55%,24%,.95)`);g.addColorStop(1,'#05070d');x.fillStyle=g;x.fill();}
+function draw(){x.fillStyle='rgba(2,3,10,.22)';x.fillRect(0,0,W,H);
+ for(let i=0;i<70;i++){x.fillStyle='rgba(255,255,255,.55)';x.fillRect((i*97)%W,(i*53)%(H*.55),1,1);}
+ if(Math.random()<.045&&rockets.length<5)launch();
+ rockets=rockets.filter(r=>{r.y+=r.vy;r.vy+=.04;x.fillStyle=`hsla(${r.hue},100%,80%,.95)`;x.shadowColor=`hsla(${r.hue},100%,70%,1)`;x.shadowBlur=10;x.fillRect(r.x,r.y,2,7);if(r.y<=r.target||r.vy>=-1){explode(r);return false}return true});
+ let mainHue=42;
+ sparks=sparks.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.986;p.vy=p.vy*.986+.035;p.life-=p.decay;mainHue=p.hue;x.fillStyle=`hsla(${p.hue},100%,${p.light}%,${Math.max(p.life,0)})`;x.shadowColor=`hsla(${p.hue},100%,70%,.95)`;x.shadowBlur=7;x.beginPath();x.arc(p.x,p.y,p.s,0,6.29);x.fill();
+  // lake reflection
+  x.fillStyle=`hsla(${p.hue},100%,${p.light}%,${Math.max(p.life,0)*.38})`;x.fillRect(p.x+Math.sin(p.y*.4)*3,H*.86+(H*.82-p.y)*.16,2,1.4);
+  return p.life>0;});
+ x.shadowBlur=0;mountains(mainHue);
+ // pagoda silhouette left
+ x.fillStyle='rgba(20,12,8,.92)';const px=W*.09,py=H*.82;[34,26,18].forEach((w,i)=>{x.fillRect(px-w/2,py-18-i*16,w,5);x.fillRect(px-5,py-14-i*16,10,14);});
+ requestAnimationFrame(draw);}
+addEventListener('resize',resize);addEventListener('pointerdown',e=>{if(e.clientY<H)launch();});resize();for(let i=0;i<4;i++)setTimeout(launch,i*450);requestAnimationFrame(draw);
+const lines=`FPS = 60
+TAIL = 2.8
+
+def hanabi(t):
+    sky = NightSky(t)
+    sky.launch(SHOW)
+    for shell in SHOW:
+        age = t - shell.time
+        if 0 <= age < shell.life + TAIL:
+            sky.burst(shell, age)
+            sky.split(shell, age)
+    light = sky.light()
+    peaks = mountains(t, light)
+    sky.lake(SHORE, light, t)
+    return sky.expose(), peaks, light`;
+let i=0;const el=document.getElementById('code');
+function type(){el.textContent=lines.slice(0,i);i++;if(i<=lines.length)setTimeout(type,34);else setTimeout(()=>{i=0;type();},4200);}type();
+</script></body></html>
