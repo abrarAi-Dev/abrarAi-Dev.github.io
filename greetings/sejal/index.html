@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Sejal</title>
+<meta name="description" content="ASCII fireworks for Sejal. From Abrar.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#02030a;color:#fff;font-family:Georgia,serif;overflow:hidden}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:34px 22px 30px;text-align:center;pointer-events:none}
+.small{font-family:Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:#ffe3a3;opacity:.9}
+h1{margin:8px 0 0;font-size:clamp(48px,12vw,96px);font-weight:400;line-height:1;text-shadow:0 0 30px rgba(255,190,80,.65)}
+.msg{max-width:620px;font-size:clamp(17px,4.4vw,24px);line-height:1.55;color:#fff7e8;text-shadow:0 2px 18px #000}
+.from{margin-top:14px;font-size:clamp(18px,4.6vw,26px);color:#ffd27a}
+button{pointer-events:auto;margin-top:18px;border:1px solid rgba(255,210,122,.7);background:rgba(255,170,40,.14);color:#fff;border-radius:999px;padding:11px 20px;font-size:15px;cursor:pointer;backdrop-filter:blur(8px)}
+button:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="ASCII fireworks bursting in the night sky for Sejal"></canvas>
+<main class="wrap">
+  <div>
+    <div class="small">A sky full of tiny sparks</div>
+    <h1>For Sejal</h1>
+  </div>
+  <div>
+    <div class="msg">Divya by name, Sejal by heart.<br>May your year burst open in colour, again and again.</div>
+    <div class="from">From Abrar</div>
+    <button id="burst" type="button">More fireworks</button>
+  </div>
+</main>
+<script>
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+let W,H,DPR,rockets=[],sparks=[],stars=[];
+const chars='.*+x%#@Sejal'.split('');
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);stars=Array.from({length:130},()=>({x:Math.random()*W,y:Math.random()*H*.82,s:Math.random()*1.6+.4,a:Math.random()*.7+.2}));}
+function launch(x){rockets.push({x:x??(W*.15+Math.random()*W*.7),y:H+10,vy:-(H*.011+Math.random()*H*.004),target:H*.18+Math.random()*H*.34,hue:[42,322,190,265,18][Math.random()*5|0]});}
+function explode(r){
+  const n=150+Math.random()*90|0;
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2,sp=Math.pow(Math.random(),.55)*(2.2+Math.random()*4.6);
+    sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:.006+Math.random()*.009,ch:chars[Math.random()*chars.length|0],size:8+Math.random()*10,hue:r.hue+(Math.random()-.5)*36,light:58+Math.random()*30});
+  }
+}
+function draw(){
+  ctx.fillStyle='rgba(2,3,10,.28)';ctx.fillRect(0,0,W,H);
+  for(const s of stars){ctx.fillStyle=`rgba(255,255,255,${s.a})`;ctx.fillRect(s.x,s.y,s.s,s.s);}
+  if(Math.random()<.035&&rockets.length<5)launch();
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  rockets=rockets.filter(r=>{r.y+=r.vy;r.vy+=.035;ctx.font='14px monospace';ctx.fillStyle=`hsla(${r.hue},100%,78%,.95)`;ctx.shadowColor=`hsla(${r.hue},100%,70%,1)`;ctx.shadowBlur=12;ctx.fillText('*',r.x,r.y);if(r.y<=r.target||r.vy>=-1){explode(r);return false}return true});
+  sparks=sparks.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.035;p.life-=p.decay;ctx.font=p.size+'px monospace';ctx.fillStyle=`hsla(${p.hue},100%,${p.light}%,${Math.max(p.life,0)})`;ctx.shadowColor=`hsla(${p.hue},100%,70%,.95)`;ctx.shadowBlur=9;ctx.fillText(p.ch,p.x,p.y);return p.life>0&&p.y<H+30});
+  ctx.shadowBlur=0;requestAnimationFrame(draw);
+}
+addEventListener('resize',resize);
+addEventListener('pointerdown',e=>{if(e.target.tagName!=='BUTTON')launch(e.clientX);});
+document.getElementById('burst').addEventListener('click',()=>{for(let i=0;i<5;i++)setTimeout(()=>launch(),i*160);});
+resize();for(let i=0;i<4;i++)setTimeout(()=>launch(),i*420);requestAnimationFrame(draw);
+</script>
+</body>
+</html>
