@@ -9,11 +9,11 @@
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#030205;color:#fff;font-family:Georgia,serif;overflow:hidden}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block}
 .wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:34px 22px 30px;text-align:center;pointer-events:none}
-.small{font-family:Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:#ffd7e8;opacity:.85}
-h1{margin:8px 0 0;font-size:clamp(44px,11vw,92px);font-weight:400;line-height:1;text-shadow:0 0 28px rgba(255,105,180,.55)}
-.msg{max-width:620px;font-size:clamp(17px,4.4vw,24px);line-height:1.55;color:#ffeef6;text-shadow:0 2px 18px #000}
-.from{margin-top:14px;font-size:clamp(18px,4.6vw,26px);color:#ffb7d5}
-button{pointer-events:auto;margin-top:18px;border:1px solid rgba(255,183,213,.65);background:rgba(255,105,180,.14);color:#fff;border-radius:999px;padding:11px 20px;font-size:15px;cursor:pointer;backdrop-filter:blur(8px)}
+.small{font-family:Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:#ffb3b3;opacity:.85}
+h1{margin:8px 0 0;font-size:clamp(44px,11vw,92px);font-weight:400;line-height:1;text-shadow:0 0 28px rgba(220,20,60,.65)}
+.msg{max-width:620px;font-size:clamp(17px,4.4vw,24px);line-height:1.55;color:#fff1f1;text-shadow:0 2px 18px #000}
+.from{margin-top:14px;font-size:clamp(18px,4.6vw,26px);color:#ff8fa3}
+button{pointer-events:auto;margin-top:18px;border:1px solid rgba(255,120,140,.7);background:rgba(180,10,40,.22);color:#fff;border-radius:999px;padding:11px 20px;font-size:15px;cursor:pointer;backdrop-filter:blur(8px)}
 button:active{transform:scale(.98)}
 @media (prefers-reduced-motion:reduce){.small,h1,.msg{transition:none}}
 </style>
@@ -26,7 +26,7 @@ button:active{transform:scale(.98)}
     <h1>For Divya</h1>
   </div>
   <div>
-    <div class="msg">Some flowers are bought.<br>This one was coded, petal by petal, just because your name deserved a bloom.</div>
+    <div class="msg">A velvet red rose, coded petal by petal.<br>Not bought. Built, just for you.</div>
     <div class="from">From Abrar</div>
     <button id="again" type="button">Bloom again</button>
   </div>
@@ -37,23 +37,34 @@ let W,H,DPR,particles=[],start=performance.now();
 const chars='.*+x%#@Divya'.split('');
 function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);make();}
 function flowerPoint(i,n){
-  const t=i/n, petal=Math.floor(t*9), a=(petal/9)*Math.PI*2 + (Math.random()-.5)*.72;
-  const r=Math.pow(Math.random(),.62)*Math.min(W,H)*.30;
-  const cx=W/2, cy=H*.52;
-  const x=cx+Math.cos(a)*r*1.18;
-  const y=cy+Math.sin(a)*r*.78 - Math.abs(Math.cos(a))*8;
-  return {x,y};
+  const cx=W/2, cy=H*.50, R=Math.min(W,H)*.34;
+  const u=Math.random();
+  if(u<.10){ // stem and leaves
+    const leaf=Math.random()<.38;
+    if(leaf){const side=Math.random()<.5?-1:1,a=Math.random()*Math.PI;return{x:cx+side*(18+Math.cos(a)*R*.34),y:cy+R*.62+Math.sin(a)*R*.13,stem:true};}
+    return{x:cx+Math.sin((Math.random()*1.4))*8-4,y:cy+R*.18+Math.random()*R*.95,stem:true};
+  }
+  // Layered rose: spiral petals, tight centre opening outward
+  const layer=Math.pow(Math.random(),.72); // 0 centre, 1 outer
+  const theta=layer*Math.PI*7.2 + Math.random()*.55;
+  const petalWave=.72+.28*Math.sin(theta*2.7+layer*5);
+  const r=R*(.10+.90*layer)*petalWave;
+  const x=cx+Math.cos(theta)*r*1.02;
+  const y=cy+Math.sin(theta)*r*.82 - layer*R*.06;
+  return{x,y,layer};
 }
 function make(){
-  particles=[];const n=Math.min(2600,Math.max(1200,W*2.2|0));
+  particles=[];const n=Math.min(3400,Math.max(1700,W*3|0));
   for(let i=0;i<n;i++){
-    const stem=i>n*.86;
-    const target=stem?{x:W/2+(Math.random()-.5)*14,y:H*.52+Math.random()*H*.25}:flowerPoint(i,n);
+    const target=flowerPoint(i,n);
+    const stem=!!target.stem;
+    const layer=target.layer??0;
     particles.push({
       sx:Math.random()*W,sy:Math.random()*H,tx:target.x,ty:target.y,
-      ch:chars[Math.random()*chars.length|0],size:7+Math.random()*9,
-      delay:Math.random()*1400,dur:2600+Math.random()*2200,
-      hue:stem?145:322+Math.random()*28,light:stem?48+Math.random()*20:58+Math.random()*28,
+      ch:chars[Math.random()*chars.length|0],size:6+Math.random()*8,
+      delay:Math.random()*900,dur:2400+Math.random()*1800,
+      hue:stem?138:348+Math.random()*10,
+      light:stem?34+Math.random()*22:22+layer*30+Math.random()*14,
       sway:Math.random()*Math.PI*2
     });
   }
