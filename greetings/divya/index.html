@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Divya</title>
+<meta name="description" content="A little flower, coded just for Divya. From Abrar.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#030205;color:#fff;font-family:Georgia,serif;overflow:hidden}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:34px 22px 30px;text-align:center;pointer-events:none}
+.small{font-family:Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:#ffd7e8;opacity:.85}
+h1{margin:8px 0 0;font-size:clamp(44px,11vw,92px);font-weight:400;line-height:1;text-shadow:0 0 28px rgba(255,105,180,.55)}
+.msg{max-width:620px;font-size:clamp(17px,4.4vw,24px);line-height:1.55;color:#ffeef6;text-shadow:0 2px 18px #000}
+.from{margin-top:14px;font-size:clamp(18px,4.6vw,26px);color:#ffb7d5}
+button{pointer-events:auto;margin-top:18px;border:1px solid rgba(255,183,213,.65);background:rgba(255,105,180,.14);color:#fff;border-radius:999px;padding:11px 20px;font-size:15px;cursor:pointer;backdrop-filter:blur(8px)}
+button:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.small,h1,.msg{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Pink flower made of tiny glowing characters blooming for Divya"></canvas>
+<main class="wrap">
+  <div>
+    <div class="small">A little unnecessary beauty</div>
+    <h1>For Divya</h1>
+  </div>
+  <div>
+    <div class="msg">Some flowers are bought.<br>This one was coded, petal by petal, just because your name deserved a bloom.</div>
+    <div class="from">From Abrar</div>
+    <button id="again" type="button">Bloom again</button>
+  </div>
+</main>
+<script>
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+let W,H,DPR,particles=[],start=performance.now();
+const chars='.*+x%#@Divya'.split('');
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);make();}
+function flowerPoint(i,n){
+  const t=i/n, petal=Math.floor(t*9), a=(petal/9)*Math.PI*2 + (Math.random()-.5)*.72;
+  const r=Math.pow(Math.random(),.62)*Math.min(W,H)*.30;
+  const cx=W/2, cy=H*.52;
+  const x=cx+Math.cos(a)*r*1.18;
+  const y=cy+Math.sin(a)*r*.78 - Math.abs(Math.cos(a))*8;
+  return {x,y};
+}
+function make(){
+  particles=[];const n=Math.min(2600,Math.max(1200,W*2.2|0));
+  for(let i=0;i<n;i++){
+    const stem=i>n*.86;
+    const target=stem?{x:W/2+(Math.random()-.5)*14,y:H*.52+Math.random()*H*.25}:flowerPoint(i,n);
+    particles.push({
+      sx:Math.random()*W,sy:Math.random()*H,tx:target.x,ty:target.y,
+      ch:chars[Math.random()*chars.length|0],size:7+Math.random()*9,
+      delay:Math.random()*1400,dur:2600+Math.random()*2200,
+      hue:stem?145:322+Math.random()*28,light:stem?48+Math.random()*20:58+Math.random()*28,
+      sway:Math.random()*Math.PI*2
+    });
+  }
+}
+function ease(t){return 1-Math.pow(1-t,3)}
+function draw(now){
+  ctx.fillStyle='rgba(3,2,5,.34)';ctx.fillRect(0,0,W,H);
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const p of particles){
+    let t=(now-start-p.delay)/p.dur;t=Math.max(0,Math.min(1,t));const e=ease(t);
+    const scatter=(1-e)*36;
+    const x=p.sx+(p.tx-p.sx)*e+Math.sin(now/700+p.sway)*scatter*.18;
+    const y=p.sy+(p.ty-p.sy)*e+Math.cos(now/800+p.sway)*scatter*.12 + Math.sin(now/1100+p.sway)*2*e;
+    ctx.font=p.size+'px monospace';
+    ctx.fillStyle=`hsla(${p.hue},95%,${p.light}%,${.25+.75*e})`;
+    ctx.shadowColor=`hsla(${p.hue},100%,70%,.9)`;ctx.shadowBlur=e>.85?8:0;
+    ctx.fillText(p.ch,x,y);
+  }
+  ctx.shadowBlur=0;
+  requestAnimationFrame(draw);
+}
+addEventListener('resize',resize);
+document.getElementById('again').addEventListener('click',()=>{start=performance.now();make();});
+resize();requestAnimationFrame(draw);
+</script>
+</body>
+</html>
