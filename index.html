@@ -2197,6 +2197,67 @@ html[data-theme="day"]{--muted2:#5a6852}
 html[data-theme="day"] h1 em,html[data-theme="day"] h2 em{color:#96691d}
 html[data-theme="day"] .trail-stop .arrow{color:#96691d}
 </style>
+
+<style>
+/* Screenshot contrast fix 2026-12-28. Dark scenes stay cream on
+   dark in Daylight and Night camp. Light boxes get dark text.
+   Old work, Perch direction and animations kept. */
+html[data-theme] .hero h1,
+html[data-theme] .campfire h1,html[data-theme] .campfire h2,
+html[data-theme] .orchestrator h2,html[data-theme] .orchestrator h3,
+html[data-theme] .expedition h2,html[data-theme] .expedition h3,
+html[data-theme] .workflow-panel h3,
+html[data-theme] .editorial-strip h2,html[data-theme] .editorial-strip h3,
+html[data-theme] .view[data-route^="project/"] .detail-head h1{color:#fbf7ea}
+html[data-theme] .hero h1 em,html[data-theme] .campfire h1 em,
+html[data-theme] .campfire h2 em{color:#f0c86a}
+html[data-theme] .hero p,html[data-theme] .hero li,
+html[data-theme] .hero .lede,html[data-theme] .hero-role span,
+html[data-theme] .hero-micro,html[data-theme] .honor-box p,
+html[data-theme] .campfire p,html[data-theme] .orchestrator p,
+html[data-theme] .expedition p,html[data-theme] .workflow-panel p,
+html[data-theme] .editorial-strip p{color:#eef3df}
+html[data-theme] .hero .lede strong,html[data-theme] .hero-role{color:#fff7df}
+html[data-theme] .trail3d-tag,html[data-theme] .status-pill,
+html[data-theme] .gyro-btn{background:rgba(6,23,15,.86);color:#fbf7ea;border-color:rgba(240,200,106,.78)}
+html[data-theme] .hero-name{color:#f3e3ba}
+html[data-theme] .honor-box{background:rgba(6,23,15,.86);color:#fbf7ea}
+html[data-theme] .honor-box strong{display:block;color:#f0c86a;line-height:1.35;overflow-wrap:anywhere}
+
+/* Page heads and section intros: text always matches its box. */
+html[data-theme="day"] .page-head,html[data-theme="day"] .detail-head{
+  background:#fdf8e9;color:#22302a;border-color:#d8c795}
+html[data-theme="day"] .page-head h1,html[data-theme="day"] .detail-head h1{color:#173d2c}
+html[data-theme="day"] .page-head h1 em,html[data-theme="day"] .detail-head h1 em{color:#7c5410}
+html[data-theme="day"] .page-head .lede,html[data-theme="day"] .detail-head .lede,
+html[data-theme="day"] .sec-intro{background:rgba(255,253,244,.94);color:#22302a;text-shadow:none}
+html[data-theme="day"] .page-head .eyebrow,html[data-theme="day"] .detail-head .eyebrow{
+  background:transparent;color:#7c5410;text-shadow:none}
+html[data-theme="night"] .page-head,html[data-theme="night"] .detail-head{
+  background:#16301f;color:#f3ecd2;border-color:rgba(240,200,106,.34)}
+html[data-theme="night"] .page-head h1,html[data-theme="night"] .detail-head h1{color:#fbf7ea}
+html[data-theme="night"] .page-head h1 em,html[data-theme="night"] .detail-head h1 em{color:#f0c86a}
+html[data-theme="night"] .page-head .lede,html[data-theme="night"] .detail-head .lede,
+html[data-theme="night"] .sec-intro{background:rgba(6,23,15,.78);color:#eef3df;text-shadow:none}
+html[data-theme="night"] .page-head .eyebrow,html[data-theme="night"] .detail-head .eyebrow{
+  background:rgba(6,23,15,.72);color:#f0c86a;text-shadow:none}
+html[data-theme="night"] .stop-head,html[data-theme="night"] .page-head{text-shadow:none}
+html[data-theme="night"] .metric{color:#dbe8d2}
+html[data-theme="day"] .metric{color:#33443a}
+
+/* Lantern stays clear of reading text and the phone browser bar. */
+.ab-lantern-toggle{right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+@media(max-width:700px){
+  .ab-lantern-toggle{width:46px;height:46px;right:12px;
+    bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  .ab-lantern-toggle svg{width:20px;height:29px}
+  .hero{padding-bottom:118px}
+  .honor-box{max-width:calc(100% - 4px);margin-bottom:30px;padding:18px}
+  .hero-role,.honor-box{padding-right:58px}
+  .card{padding-right:58px}
+}
+</style>
 </head>
 <body>
 <canvas id="forestScroll" aria-hidden="true"></canvas>
