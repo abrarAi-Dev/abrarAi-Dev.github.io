@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Happy New Year 2027, Shiva</title>
-<meta name="description" content="A Happy New Year 2027 card for Shiva, with love and gratitude.">
-<meta property="og:title" content="Happy New Year 2027, Shiva">
+<title>Happy New Year 2027, Shiva sirrrrr</title>
+<meta name="description" content="A Happy New Year 2027 card for Shiva sirrrrr, with love and gratitude.">
+<meta property="og:title" content="Happy New Year 2027, Shiva sirrrrr">
 <meta property="og:description" content="Tap to open your New Year card.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -46,21 +46,22 @@ h1{font-size:clamp(34px,9vw,54px);line-height:1.08;margin:14px 0 6px;font-weight
 <div class="kicker">With love and gratitude</div>
 <h1>Happy New Year</h1>
 <div class="year" id="yearNum">2027</div>
-<div class="for">for Shiva</div>
+<div class="for">for Shiva sirrrrr</div>
 <div class="scene"><div class="envelope" id="env" role="button" aria-label="Tap to open your card" tabindex="0">
-<div class="face front"><div class="seal">&#10022;</div><div class="to">For Shiva</div><div class="tap">Tap to open</div></div>
+<div class="face front"><div class="seal">&#10022;</div><div class="to">For Shiva sirrrrr</div><div class="tap">Tap to open</div></div>
 <div class="face back"><div class="big">Happy<br>New Year 2027</div><div class="small">peace, joy and new beginnings</div></div>
 </div></div>
 <div class="count" id="count"></div>
 <div class="hint" id="hint">Tap the envelope, and let the new year in. Move your finger and watch the stars follow.</div>
 <section class="letter" id="letter">
-<p class="dear">Dear Shiva,</p>
-<p>Thank you for being part of my journey this year. Your presence, kindness, and the small moments we shared have meant more than words can say.</p>
-<p>As we step into 2027, I wish you health, peace, courage, and many reasons to smile.</p>
+<p class="dear">Dear Shiva sirrrrr,</p>
+<p>When I look back at this year, so many of my best memories have you in them. The drives, the laughter, the late talks, the small adventures, the plans we made like two boys who still believe life can surprise us.</p>
+<p>You stood beside me in joy, and you also saw me in my weak and emotional moments. That is not small for me. I am truly sorry for the hurt I caused in these last days. Your friendship is one of the purest things I have here.</p>
+<p>I wish this new year brings you peace, health, success, and a heart that feels light again. When you feel like it, I hope we create many more happy memories and new adventures together, like before.</p>
 <div class="divider">&#10022; &#10022; &#10022;</div>
 <p class="wish">May 2027 bring you peace in your heart, joy in your days, laughter with the people you love, and time together that becomes a cherished memory.</p>
 <p style="text-align:center">Wishing you good health, happiness, and beautiful new beginnings.</p>
-<p class="sign">With gratitude,<b>Abrar Shariff</b></p>
+<p class="sign">With love,<b>Abrar Shariff</b></p>
 </section>
 <div class="controls" id="controls"><button id="wishBtn" type="button">Make a wish</button><button id="starsBtn" type="button">Shower stars</button><button id="replayBtn" type="button">Replay magic</button></div><div class="wishmsg" id="wishMsg"></div>
 </div>
@@ -94,7 +95,7 @@ setTimeout(()=>{document.getElementById('letter').classList.add('show');document
 document.addEventListener('pointermove',e=>{if(Math.random()<.55)parts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.4,vy:-Math.random()*1.6-.4,life:.8,c:COLS[Math.floor(Math.random()*COLS.length)],r:1+Math.random()*2});});
 document.addEventListener('click',e=>{if(e.target.closest('button')||e.target.closest('.envelope'))return;burst(e.clientX,e.clientY);});
 function celebrate(){burst(innerWidth/2,innerHeight*.3);setTimeout(()=>burst(innerWidth*.22,innerHeight*.24),260);setTimeout(()=>burst(innerWidth*.78,innerHeight*.24),520);setTimeout(()=>burst(innerWidth/2,innerHeight*.48),820);}
-document.getElementById('wishBtn').addEventListener('click',()=>{celebrate();document.getElementById('wishMsg').textContent='Your wish is on its way, Shiva. May 2027 answer it gently.';});
+document.getElementById('wishBtn').addEventListener('click',()=>{celebrate();document.getElementById('wishMsg').textContent='Your wish is on its way, Shiva sirrrrr. May 2027 answer it gently.';});
 document.getElementById('starsBtn').addEventListener('click',celebrate);
 document.getElementById('replayBtn').addEventListener('click',()=>{opened=false;env.classList.remove('open');document.getElementById('letter').classList.remove('show');document.getElementById('controls').classList.remove('show');document.getElementById('wishMsg').textContent='';document.getElementById('hint').style.display='block';window.scrollTo({top:0,behavior:'smooth'});setTimeout(openCard,650);});
 env.addEventListener('click',openCard);
