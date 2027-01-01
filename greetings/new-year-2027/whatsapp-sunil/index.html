@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Happy New Year 2027, Sunil</title>
-<meta name="description" content="A Happy New Year 2027 card for Sunil, with love and gratitude.">
-<meta property="og:title" content="Happy New Year 2027, Sunil">
+<title>Happy New Year 2027, Sunil and Aashrita</title>
+<meta name="description" content="A Happy New Year 2027 card for Sunil and Aashrita, with love and gratitude.">
+<meta property="og:title" content="Happy New Year 2027, Sunil and Aashrita">
 <meta property="og:description" content="Tap to open your New Year card.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -46,17 +46,17 @@ h1{font-size:clamp(34px,9vw,54px);line-height:1.08;margin:14px 0 6px;font-weight
 <div class="kicker">With love and gratitude</div>
 <h1>Happy New Year</h1>
 <div class="year" id="yearNum">2027</div>
-<div class="for">for Sunil</div>
+<div class="for">for Sunil and Aashrita</div>
 <div class="scene"><div class="envelope" id="env" role="button" aria-label="Tap to open your card" tabindex="0">
-<div class="face front"><div class="seal">&#10022;</div><div class="to">For Sunil</div><div class="tap">Tap to open</div></div>
+<div class="face front"><div class="seal">&#10022;</div><div class="to">For Sunil and Aashrita</div><div class="tap">Tap to open</div></div>
 <div class="face back"><div class="big">Happy<br>New Year 2027</div><div class="small">peace, joy and new beginnings</div></div>
 </div></div>
 <div class="count" id="count"></div>
 <div class="hint" id="hint">Tap the envelope, and let the new year in. Move your finger and watch the stars follow.</div>
 <section class="letter" id="letter">
-<p class="dear">Dear Sunil,</p>
-<p>Thank you for your friendship, your support, and the good moments we have shared. People like you make the journey lighter and warmer.</p>
-<p>I wish you health, peace, success, laughter, and a strong, beautiful 2027 for you and your family.</p>
+<p class="dear">Dear Sunil and Aashrita,</p>
+<p>Thank you both for your friendship, your support, and the good moments we have shared. People like you make the journey lighter and warmer.</p>
+<p>I wish you both health, peace, love, laughter, success, and a strong, beautiful 2027 together with your family.</p>
 <div class="divider">&#10022; &#10022; &#10022;</div>
 <p class="wish">May 2027 bring you peace in your heart, joy in your days, laughter with the people you love, and time together that becomes a cherished memory.</p>
 <p style="text-align:center">Wishing you good health, happiness, and beautiful new beginnings.</p>
@@ -94,7 +94,7 @@ setTimeout(()=>{document.getElementById('letter').classList.add('show');document
 document.addEventListener('pointermove',e=>{if(Math.random()<.55)parts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.4,vy:-Math.random()*1.6-.4,life:.8,c:COLS[Math.floor(Math.random()*COLS.length)],r:1+Math.random()*2});});
 document.addEventListener('click',e=>{if(e.target.closest('button')||e.target.closest('.envelope'))return;burst(e.clientX,e.clientY);});
 function celebrate(){burst(innerWidth/2,innerHeight*.3);setTimeout(()=>burst(innerWidth*.22,innerHeight*.24),260);setTimeout(()=>burst(innerWidth*.78,innerHeight*.24),520);setTimeout(()=>burst(innerWidth/2,innerHeight*.48),820);}
-document.getElementById('wishBtn').addEventListener('click',()=>{celebrate();document.getElementById('wishMsg').textContent='Your wish is on its way, Sunil. May 2027 answer it gently.';});
+document.getElementById('wishBtn').addEventListener('click',()=>{celebrate();document.getElementById('wishMsg').textContent='Your wish is on its way, Sunil and Aashrita. May 2027 answer it gently.';});
 document.getElementById('starsBtn').addEventListener('click',celebrate);
 document.getElementById('replayBtn').addEventListener('click',()=>{opened=false;env.classList.remove('open');document.getElementById('letter').classList.remove('show');document.getElementById('controls').classList.remove('show');document.getElementById('wishMsg').textContent='';document.getElementById('hint').style.display='block';window.scrollTo({top:0,behavior:'smooth'});setTimeout(openCard,650);});
 env.addEventListener('click',openCard);
