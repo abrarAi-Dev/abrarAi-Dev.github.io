@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027, Akshita</title>
+<meta name="description" content="A Happy New Year 2027 card for Akshita, with love and gratitude.">
+<meta property="og:title" content="Happy New Year 2027, Akshita">
+<meta property="og:description" content="Tap to open your New Year card.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--accent:#0f766e;--accent2:#5eead4}
+body{font-family:Georgia,'Times New Roman',serif;background:radial-gradient(120% 90% at 50% 0%,#24366e 0%,#0b1230 55%,#060a1f 100%);color:#fdf6e3;min-height:100dvh;overflow-x:hidden}body::before{content:'';position:fixed;inset:-30%;z-index:0;background:conic-gradient(from 0deg,transparent,rgba(255,217,122,.16),transparent,rgba(125,211,252,.14),transparent,rgba(249,168,212,.12),transparent);animation:aurora 18s linear infinite;pointer-events:none}@keyframes aurora{to{transform:rotate(360deg)}}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:2;max-width:600px;margin:0 auto;padding:28px 18px 60px;text-align:center}
+.kicker{letter-spacing:.35em;font-size:12px;text-transform:uppercase;color:var(--accent2);font-family:system-ui,sans-serif}
+h1{font-size:clamp(34px,9vw,54px);line-height:1.08;margin:14px 0 6px;font-weight:600}
+.year{font-size:clamp(64px,20vw,118px);line-height:1;font-weight:700;background:linear-gradient(110deg,#fff3c4,var(--accent) 35%,#ffffff 50%,var(--accent2) 65%,#9a6b12);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.02em;animation:shimmer 3.2s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,217,122,.35))}@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.for{font-size:clamp(20px,5.6vw,27px);font-style:italic;color:#ffeec2;margin-top:8px}
+.scene{perspective:1200px;margin:34px auto 10px;width:min(88vw,420px)}
+.envelope{position:relative;width:100%;aspect-ratio:4/3;cursor:pointer;transform-style:preserve-3d;transition:transform .25s ease-out;-webkit-tap-highlight-color:transparent;animation:floaty 3.4s ease-in-out infinite;filter:drop-shadow(0 0 26px rgba(255,217,122,.45))}@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.face{position:absolute;inset:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;backface-visibility:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,233,168,.45)}
+.front{background:linear-gradient(150deg,var(--accent) 0%,#7a4d08 130%);color:#fff8e6}
+.front .seal{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9a441 60%,#8a5d10);display:flex;align-items:center;justify-content:center;font-size:30px;color:#5c3d05;box-shadow:0 8px 20px rgba(0,0,0,.4);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.front .to{font-size:clamp(21px,6vw,27px);font-style:italic}
+.front .tap{font-family:system-ui,sans-serif;font-size:14px;letter-spacing:.18em;text-transform:uppercase;opacity:.92}
+.back{background:linear-gradient(160deg,#fffaf0,#f7ead0);color:#3d2c10;transform:rotateY(180deg)}
+.back .big{font-size:clamp(30px,9vw,44px);line-height:1.1}
+.back .small{font-size:18px;font-style:italic;color:#7a5a1e}
+.envelope.open{transform:rotateY(180deg)!important;transition:transform 1.1s cubic-bezier(.2,.7,.25,1)}
+.count{font-size:54px;height:64px;color:var(--accent2);font-weight:700}
+.letter{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease;background:linear-gradient(180deg,rgba(255,250,240,.98),rgba(250,238,214,.98));color:#3a2a12;border-radius:20px;padding:34px 26px;margin-top:26px;text-align:left;box-shadow:0 30px 60px rgba(0,0,0,.5);font-size:20px;line-height:1.65}
+.letter.show{opacity:1;transform:none}.letter p,.letter .divider{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}.letter.show p,.letter.show .divider{opacity:1;transform:none}.letter.show p:nth-child(2){transition-delay:.25s}.letter.show p:nth-child(3){transition-delay:.5s}.letter.show p:nth-child(4){transition-delay:.75s}.controls{display:none;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}.controls.show{display:flex}.controls button{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#241703;border:0;border-radius:999px;padding:13px 20px;font-family:system-ui,sans-serif;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.35)}.controls button:active{transform:scale(.96)}.wishmsg{min-height:34px;margin-top:14px;font-style:italic;color:#ffeec2;font-size:19px}
+.letter p{margin-bottom:18px}
+.letter .dear{font-size:23px;font-style:italic}
+.letter .wish{text-align:center;font-size:24px;color:#7a4d08;margin:26px 0 6px;line-height:1.45}
+.letter .sign{text-align:right;font-style:italic;margin-top:22px}
+.letter .sign b{display:block;font-size:26px;font-style:normal;color:#5c3d05}
+.divider{text-align:center;color:var(--accent);letter-spacing:.6em;margin:8px 0 18px}
+#musicBtn{position:fixed;right:16px;bottom:16px;z-index:5;background:rgba(10,16,40,.85);color:#ffeec2;border:1px solid rgba(255,233,168,.6);border-radius:999px;padding:11px 18px;font-family:system-ui,sans-serif;font-size:15px;cursor:pointer;display:none}
+.hint{font-family:system-ui,sans-serif;font-size:14px;color:#cfd8ff;opacity:.85;margin-top:14px}
+.verify *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.front .seal{animation:none}.envelope.open{transition:none}}
+</style></head><body>
+<canvas id="sky"></canvas>
+<div class="wrap">
+<div class="kicker">With love and gratitude</div>
+<h1>Happy New Year</h1>
+<div class="year" id="yearNum">2027</div>
+<div class="for">for Akshita</div>
+<div class="scene"><div class="envelope" id="env" role="button" aria-label="Tap to open your card" tabindex="0">
+<div class="face front"><div class="seal">&#10022;</div><div class="to">For Akshita</div><div class="tap">Tap to open</div></div>
+<div class="face back"><div class="big">Happy<br>New Year 2027</div><div class="small">peace, joy and new beginnings</div></div>
+</div></div>
+<div class="count" id="count"></div>
+<div class="hint" id="hint">Tap the envelope, and let the new year in. Move your finger and watch the stars follow.</div>
+<section class="letter" id="letter">
+<p class="dear">Dear Akshita,</p>
+<p>Thank you for your friendship, your warmth, and the good memories we have shared. I am grateful our paths crossed and that I got to know a kind friend in you.</p>
+<p>I wish you health, peace, laughter, success, and a beautiful 2027 filled with love and good people around you.</p>
+<div class="divider">&#10022; &#10022; &#10022;</div>
+<p class="wish">May 2027 bring you peace in your heart, joy in your days, laughter with the people you love, and time together that becomes a cherished memory.</p>
+<p style="text-align:center">Wishing you good health, happiness, and beautiful new beginnings.</p>
+<p class="sign">With gratitude,<b>Abrar</b></p>
+</section>
+<div class="controls" id="controls"><button id="wishBtn" type="button">Make a wish</button><button id="starsBtn" type="button">Shower stars</button><button id="replayBtn" type="button">Replay magic</button></div><div class="wishmsg" id="wishMsg"></div>
+</div>
+<button id="musicBtn" aria-label="Turn music off">Music off</button>
+<script>
+const cv=document.getElementById('sky'),ctx=cv.getContext('2d');let W,H,stars=[],parts=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:130},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,p:Math.random()*6.28}));}
+size();addEventListener('resize',size);
+const COLS=['#ffd97a','#fff3c4','#5eead4','#ffb3c8','#a8c8ff'];
+function burst(x,y){for(let i=0;i<90;i++){const a=Math.random()*6.283,s=1.5+Math.random()*5.5;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.4,life:1,c:COLS[i%COLS.length],r:1.4+Math.random()*2.4});}}
+let t=0;function loop(){t+=.016;ctx.clearRect(0,0,W,H);
+for(const s of stars){ctx.globalAlpha=.35+.55*Math.abs(Math.sin(t*1.4+s.p));ctx.fillStyle='#ffeec2';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();}
+ctx.globalAlpha=1;parts=parts.filter(p=>p.life>0);
+for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life-=.011;ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();}
+ctx.globalAlpha=1;requestAnimationFrame(loop);}loop();
+// soft generated music, gentle arpeggio, no audio file
+let AC=null,musicTimer=null,musicOn=false;
+const NOTES=[523.25,587.33,659.25,783.99,659.25,587.33,440,523.25,493.88,587.33,659.25,587.33];
+let ni=0;
+function note(f){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;const o2=AC.createOscillator(),g2=AC.createGain();o2.type='triangle';o2.frequency.value=f*2;g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(.14,AC.currentTime+.06);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+1.9);g2.gain.setValueAtTime(.035,AC.currentTime);g2.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+1.2);o.connect(g).connect(AC.destination);o2.connect(g2).connect(AC.destination);o.start();o2.start();o.stop(AC.currentTime+2);o2.stop(AC.currentTime+1.3);}
+function startMusic(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){return;}musicOn=true;const btn=document.getElementById('musicBtn');btn.style.display='block';btn.textContent='Music off';note(NOTES[ni++%NOTES.length]);clearInterval(musicTimer);musicTimer=setInterval(()=>note(NOTES[ni++%NOTES.length]),720);}
+function stopMusic(){musicOn=false;clearInterval(musicTimer);document.getElementById('musicBtn').textContent='Music on';}
+document.getElementById('musicBtn').addEventListener('click',e=>{e.stopPropagation();musicOn?stopMusic():startMusic();});
+const env=document.getElementById('env');let opened=false;
+// gentle 3D tilt before opening
+document.addEventListener('pointermove',e=>{if(opened)return;const x=(e.clientX/innerWidth-.5)*16,y=(e.clientY/innerHeight-.5)*-12;env.style.transform='rotateY('+x+'deg) rotateX('+y+'deg)';});
+function openCard(){if(opened)return;opened=true;env.style.transform='';const c=document.getElementById('count');document.getElementById('hint').style.display='none';startMusic();
+let n=3;c.textContent=n;const iv=setInterval(()=>{n--;if(n>0){c.textContent=n;}else{clearInterval(iv);c.textContent='';env.classList.add('open');
+burst(innerWidth/2,innerHeight*.32);setTimeout(()=>burst(innerWidth*.25,innerHeight*.25),350);setTimeout(()=>burst(innerWidth*.75,innerHeight*.25),650);
+setTimeout(()=>{document.getElementById('letter').classList.add('show');document.getElementById('controls').classList.add('show');burst(innerWidth/2,innerHeight*.45);},750);}},620);}
+document.addEventListener('pointermove',e=>{if(Math.random()<.55)parts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.4,vy:-Math.random()*1.6-.4,life:.8,c:COLS[Math.floor(Math.random()*COLS.length)],r:1+Math.random()*2});});
+document.addEventListener('click',e=>{if(e.target.closest('button')||e.target.closest('.envelope'))return;burst(e.clientX,e.clientY);});
+function celebrate(){burst(innerWidth/2,innerHeight*.3);setTimeout(()=>burst(innerWidth*.22,innerHeight*.24),260);setTimeout(()=>burst(innerWidth*.78,innerHeight*.24),520);setTimeout(()=>burst(innerWidth/2,innerHeight*.48),820);}
+document.getElementById('wishBtn').addEventListener('click',()=>{celebrate();document.getElementById('wishMsg').textContent='Your wish is on its way, Akshita. May 2027 answer it gently.';});
+document.getElementById('starsBtn').addEventListener('click',celebrate);
+document.getElementById('replayBtn').addEventListener('click',()=>{opened=false;env.classList.remove('open');document.getElementById('letter').classList.remove('show');document.getElementById('controls').classList.remove('show');document.getElementById('wishMsg').textContent='';document.getElementById('hint').style.display='block';window.scrollTo({top:0,behavior:'smooth'});setTimeout(openCard,650);});
+env.addEventListener('click',openCard);
+env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard();}});
+if(location.hash==='#open'){document.body.classList.add('verify');setTimeout(openCard,300);}
+</script></body></html>
