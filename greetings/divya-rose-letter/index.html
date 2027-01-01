@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Divya</title>
+<meta name="description" content="A letter that blooms into a rose, made with code for Divya. From Abrar.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-family:Georgia,'Times New Roman',serif}
+body{background:radial-gradient(ellipse 90% 55% at 50% 46%,rgba(120,4,24,.55),rgba(40,0,10,.28) 48%,#000 78%)}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 34px) 26px 0;text-align:center;pointer-events:none;transition:opacity 1.2s ease}
+.top .for{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#ffb9c2;opacity:.9;margin-bottom:14px}
+.top h1{margin:0;font-weight:400;font-size:clamp(25px,6.4vw,42px);line-height:1.35;text-shadow:0 0 26px rgba(255,40,80,.55)}
+.bottom{position:fixed;left:0;right:0;bottom:0;padding:0 26px calc(env(safe-area-inset-bottom) + 30px);text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+.bottom.show{opacity:1}
+.bottom .see{font-size:clamp(26px,7vw,44px);font-style:italic;text-shadow:0 0 26px rgba(255,40,80,.6)}
+.bottom .from{margin-top:12px;font-size:clamp(17px,4.6vw,23px);color:#ffb9c2}
+button{pointer-events:auto;margin-top:18px;border:1px solid rgba(255,140,160,.65);background:rgba(140,8,34,.28);color:#fff;border-radius:999px;padding:10px 22px;font-size:15px;font-family:Georgia,serif;cursor:pointer;backdrop-filter:blur(6px)}
+button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.top,.bottom{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="A letter made of code particles that blooms into a red rose for Divya"></canvas>
+<div class="top" id="top">
+  <div class="for">For Divya</div>
+  <h1>I wrote you a letter<br>I could never send</h1>
+</div>
+<div class="bottom" id="bottom">
+  <div class="see">this is how I see you.</div>
+  <div class="from">For Divya, from Abrar</div>
+  <button id="again" type="button">Watch it bloom again</button>
+</div>
+<script>
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+const topEl=document.getElementById('top'),bottomEl=document.getElementById('bottom');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CHARS='.*+x%#@{}();=<>01'.split('');
+let W,H,DPR,parts=[],petals=[],start=performance.now(),raf;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+function rosePoints(){
+  const off=document.createElement('canvas');off.width=off.height=440;
+  const o=off.getContext('2d',{willReadFrequently:true});
+  o.textAlign='center';o.textBaseline='middle';
+  o.font='370px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif';
+  o.fillText('\u{1F339}',220,226);
+  const d=o.getImageData(0,0,440,440).data,pts=[];
+  for(let y=0;y<440;y+=3)for(let x=0;x<440;x+=3){
+    const i=(y*440+x)*4;
+    if(d[i+3]>90)pts.push({x:x/440,y:y/440,r:d[i],g:d[i+1],b:d[i+2]});
+  }
+  return pts;
+}
+function heartPoint(t){
+  const x=16*Math.pow(Math.sin(t),3);
+  const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+  return{x:.5+x/36,y:.5-y/36};
+}
+function build(){
+  const rose=rosePoints();
+  const N=Math.min(5200,rose.length);
+  parts=[];
+  for(let i=0;i<N;i++){
+    const rp=rose[Math.floor(i/N*rose.length)];
+    const ht=heartPoint((i/N)*Math.PI*2 + (Math.random()-.5)*.05);
+    const hr=Math.sqrt(Math.random())*.92;
+    parts.push({
+      ch:CHARS[i%CHARS.length],
+      sx:Math.random(),sy:Math.random(),
+      hx:.5+(ht.x-.5)*hr,hy:.5+(ht.y-.5)*hr,
+      rx:rp.x,ry:rp.y,r:rp.r,g:rp.g,b:rp.b,
+      ph:Math.random()*Math.PI*2,delay:Math.random()*.35
+    });
+  }
+  petals=Array.from({length:26},()=>({x:Math.random(),y:Math.random(),s:5+Math.random()*9,ph:Math.random()*6.28,sp:.008+Math.random()*.02,rot:Math.random()*6.28}));
+}
+function resize(){
+  DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  canvas.width=W*DPR;canvas.height=H*DPR;
+  canvas.style.width=W+'px';canvas.style.height=H+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);build();
+}
+function drawEnvelope(t){
+  // envelope of floating characters with glowing heart, then flap opens, letter rises
+  const cx=W/2,cy=H*.56,ew=Math.min(W*.78,420),eh=ew*.58;
+  const open=ease(seg(t,2.6,4.2));
+  const rise=ease(seg(t,3.4,5.2));
+  const fade=1-seg(t,8.6,9.6);
+  if(fade<=0)return;
+  ctx.save();ctx.globalAlpha=fade;
+  // letter paper
+  const pw=ew*.86,ph=eh*1.55;
+  const px=cx-pw/2,py=cy-eh/2+6-rise*ph*.62;
+  if(rise>0){
+    ctx.fillStyle='rgba(255,248,238,.97)';
+    ctx.shadowColor='rgba(255,120,140,.55)';ctx.shadowBlur=34;
+    ctx.beginPath();ctx.roundRect(px,py,pw,ph,6);ctx.fill();
+    ctx.shadowBlur=0;
+    const lines=['Dear Divya,','I tried to tell you','how I see you.','Words were not enough.','So I let them bloom.','','Abrar'];
+    ctx.fillStyle='#5b2330';ctx.textAlign='left';
+    ctx.font='italic '+Math.max(17,pw*.062)+'px Georgia,serif';
+    lines.forEach((ln,i)=>{
+      const a=seg(t,5.0+i*.62,5.7+i*.62);
+      if(a<=0)return;
+      ctx.globalAlpha=fade*a;
+      ctx.fillText(ln,px+pw*.11,py+ph*.16+i*ph*.115);
+    });
+    ctx.globalAlpha=fade;
+  }
+  // envelope body
+  ctx.fillStyle='rgba(26,4,12,.92)';
+  ctx.strokeStyle='rgba(255,120,145,.8)';ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.roundRect(cx-ew/2,cy-eh/2,ew,eh,8);ctx.fill();ctx.stroke();
+  // floating characters along envelope edges
+  ctx.font='13px monospace';ctx.textAlign='center';
+  for(let i=0;i<90;i++){
+    const p=i/90;let x,y;
+    if(i<30){x=cx-ew/2+p*3*ew/3*1;y=cy-eh/2;}
+    else if(i<60){x=cx-ew/2+((i-30)/30)*ew;y=cy+eh/2;}
+    else if(i<75){x=cx-ew/2;y=cy-eh/2+((i-60)/15)*eh;}
+    else{x=cx+ew/2;y=cy-eh/2+((i-75)/15)*eh;}
+    const wob=Math.sin(t*1.6+i)*2.2;
+    ctx.fillStyle='rgba(255,150,168,.75)';
+    ctx.fillText(CHARS[i%CHARS.length],x+wob,y+Math.cos(t*1.3+i)*2);
+  }
+  // side folds
+  ctx.strokeStyle='rgba(255,120,145,.45)';
+  ctx.beginPath();
+  ctx.moveTo(cx-ew/2,cy+eh/2);ctx.lineTo(cx,cy+eh*.08);ctx.lineTo(cx+ew/2,cy+eh/2);
+  ctx.stroke();
+  // flap opening upward
+  const flapY=cy-eh/2-open*eh*.95;
+  ctx.fillStyle='rgba(44,6,18,.96)';
+  ctx.strokeStyle='rgba(255,120,145,.85)';
+  ctx.beginPath();
+  ctx.moveTo(cx-ew/2,cy-eh/2);ctx.lineTo(cx+ew/2,cy-eh/2);ctx.lineTo(cx,flapY+ (1-open)*eh*.52);
+  ctx.closePath();ctx.fill();ctx.stroke();
+  // glowing heart seal
+  const hs=1+Math.sin(t*2.4)*.08,ha=1-open;
+  if(ha>0){
+    ctx.globalAlpha=fade*ha;
+    ctx.save();ctx.translate(cx,cy+eh*.02);ctx.scale(hs,hs);
+    ctx.shadowColor='#ff2d55';ctx.shadowBlur=30;ctx.fillStyle='#ff3355';
+    ctx.beginPath();
+    ctx.moveTo(0,14);
+    ctx.bezierCurveTo(-26,-6,-14,-26,0,-12);
+    ctx.bezierCurveTo(14,-26,26,-6,0,14);
+    ctx.fill();ctx.restore();
+  }
+  ctx.restore();
+}
+function drawParticles(t){
+  const toHeart=ease(seg(t,9.2,11.4));
+  const toRose=ease(seg(t,12.2,15.2));
+  if(t<8.8)return;
+  const size=Math.min(W*.94,H*.56);
+  const ox=(W-size)/2,oy=H*.50-size/2;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='11px monospace';
+  for(const p of parts){
+    const a1=ease(seg(t,9.0+p.delay,11.2+p.delay));
+    const a2=ease(seg(t,12.0+p.delay,15.0+p.delay));
+    let x=lerp(p.sx,p.hx,a1),y=lerp(p.sy,p.hy,a1);
+    x=lerp(x,p.rx,a2);y=lerp(y,p.ry,a2);
+    const tw=Math.sin(t*2+p.ph)*1.6;
+    const px=ox+x*size+tw,py=oy+y*size+Math.cos(t*1.7+p.ph)*1.4;
+    if(a2>.02){
+      ctx.fillStyle='rgba('+p.r+','+p.g+','+p.b+','+(0.25+0.75*a2)+')';
+    }else{
+      ctx.fillStyle='rgba(255,'+Math.floor(120+80*Math.sin(p.ph))+',170,'+(0.35+0.6*a1)+')';
+    }
+    if(a2>.55&&p.ch.length===1&&(p.ph*10|0)%3===0){
+      ctx.fillRect(px-1.4,py-1.4,2.8,2.8);
+    }else{
+      ctx.fillText(p.ch,px,py);
+    }
+  }
+  // drifting petals after bloom
+  const pa=seg(t,14.6,16);
+  if(pa>0){
+    for(const pt of petals){
+      pt.y+=pt.sp/60;pt.x+=Math.sin(t+pt.ph)*.0006;pt.rot+=.01;
+      if(pt.y>1.05){pt.y=-.05;pt.x=Math.random();}
+      ctx.save();ctx.translate(pt.x*W,pt.y*H);ctx.rotate(pt.rot);
+      ctx.globalAlpha=pa*.8;ctx.fillStyle='#e8264a';
+      ctx.beginPath();ctx.ellipse(0,0,pt.s,pt.s*.55,0,0,6.29);ctx.fill();
+      ctx.restore();
+    }
+    ctx.globalAlpha=1;
+  }
+}
+function frame(now){
+  const t=reduced?17:(now-start)/1000;
+  ctx.clearRect(0,0,W,H);
+  drawEnvelope(t);
+  drawParticles(t);
+  topEl.style.opacity=t>8.8?Math.max(0,1-(t-8.8)):1;
+  if(t>15.4)bottomEl.classList.add('show');
+  if(!reduced&&t<40)raf=requestAnimationFrame(frame);
+}
+function play(){
+  cancelAnimationFrame(raf);
+  bottomEl.classList.remove('show');
+  topEl.style.opacity=1;
+  build();
+  start=performance.now();
+  raf=requestAnimationFrame(frame);
+}
+document.getElementById('again').addEventListener('click',play);
+addEventListener('resize',()=>{resize();if(reduced)frame(performance.now());});
+resize();play();
+</script>
+</body>
+</html>
