@@ -8,237 +8,363 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-family:Georgia,'Times New Roman',serif}
-body{background:radial-gradient(ellipse 90% 55% at 50% 46%,rgba(120,4,24,.55),rgba(40,0,10,.28) 48%,#000 78%)}
-#scene{position:fixed;top:0;left:0;width:100%;height:54%;display:block}
-.editor{position:fixed;left:0;right:0;bottom:0;height:46%;background:#0d1117;border-top:1px solid #26303d;color:#c9d1d9;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;padding:12px 14px 18px 52px;overflow:hidden;white-space:pre}
-.editor:before{content:'rose-letter.html';position:absolute;top:0;left:0;right:0;padding:8px 14px;background:#161b22;color:#8b949e;font-size:11px;border-bottom:1px solid #26303d}
-.editor .code{margin-top:26px}
-.k{color:#ff7b72}.s{color:#a5d6ff}.f{color:#d2a8ff}.n{color:#79c0ff}.c{color:#8b949e}
-.top{position:fixed;top:0;left:0;right:0;height:54%;padding:calc(env(safe-area-inset-top) + 30px) 26px 0;text-align:center;pointer-events:none;transition:opacity 1.2s ease}
-.top .for{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#ffb9c2;opacity:.9;margin-bottom:14px}
-.top h1{margin:0;font-weight:400;font-size:clamp(25px,6.4vw,42px);line-height:1.35;text-shadow:0 0 26px rgba(255,40,80,.55)}
-.bottom{position:fixed;left:0;right:0;top:54%;transform:translateY(-118px);padding:0 26px;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
-.bottom.show{opacity:1}
-.bottom .see{font-size:clamp(26px,7vw,44px);font-style:italic;text-shadow:0 0 26px rgba(255,40,80,.6)}
-.bottom .from{margin-top:12px;font-size:clamp(17px,4.6vw,23px);color:#ffb9c2}
-@media (prefers-reduced-motion:reduce){.top,.bottom{transition:none}}
+body{background:radial-gradient(ellipse 95% 42% at 50% 30%,rgba(130,6,28,.5),rgba(45,0,12,.25) 52%,#000 80%)}
+#scene{position:fixed;top:0;left:0;width:100%;height:62%;display:block}
+.top{position:fixed;top:0;left:0;right:0;height:62%;padding:calc(env(safe-area-inset-top) + 24px) 26px 0;text-align:center;pointer-events:none}
+.top h1{margin:0;font-weight:400;font-size:clamp(24px,6.2vw,40px);line-height:1.32;text-shadow:0 0 26px rgba(255,40,80,.55)}
+.bottom{position:fixed;left:0;right:0;top:0;height:62%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 26px 20px;text-align:center;pointer-events:none;opacity:0}
+.bottom .see{font-size:clamp(27px,7.2vw,44px);font-style:italic;text-shadow:0 0 26px rgba(255,40,80,.65)}
+.bottom .from{margin-top:10px;font-size:clamp(17px,4.6vw,23px);color:#ffb9c2}
+.editor{position:fixed;left:0;right:0;bottom:0;height:38%;background:#0d1117;border-top:1px solid #2b3644;color:#d6deeb;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;display:flex;flex-direction:column}
+.tabbar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#161b22;color:#9fb0c3;font-size:11.5px;border-bottom:1px solid #2b3644;flex:none}
+.tabbar .hint{color:#ff9db0}
+.codewrap{overflow:hidden;padding:8px 14px 8px 0;flex:1}
+.line{display:flex;white-space:pre;opacity:0}
+.line.on{opacity:1}
+.ln{width:44px;flex:none;text-align:right;padding-right:14px;color:#5b6b7f;user-select:none}
+.line.cur .src:after{content:'';display:inline-block;width:7px;height:15px;margin-left:3px;vertical-align:-2px;background:#ff7b9c;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.k{color:#ff7b72}.s{color:#a5d6ff}.f{color:#d2a8ff}.n{color:#79c0ff}.c{color:#8b949e;font-style:italic}.o{color:#d6deeb}
+@media (prefers-reduced-motion:reduce){.line.cur .src:after{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="scene" aria-label="A letter made of code particles that blooms into a red rose for Divya"></canvas>
-<div class="top" id="top">
-  <h1>I wrote you a letter<br>I could never send</h1>
-</div>
-<div class="editor" aria-hidden="true"><div class="code" id="code"></div></div>
+<div class="top" id="top"><h1>I wrote you a letter<br>I could never send</h1></div>
 <div class="bottom" id="bottom">
   <div class="see">this is how I see you.</div>
   <div class="from">For Divya, from Abrar</div>
 </div>
+<div class="editor" aria-hidden="true">
+  <div class="tabbar"><span>rose-letter.html</span><span class="hint">tap anywhere to replay</span></div>
+  <div class="codewrap" id="code"></div>
+</div>
 <script>
 const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
-const topEl=document.getElementById('top'),bottomEl=document.getElementById('bottom');
+const topEl=document.getElementById('top'),bottomEl=document.getElementById('bottom'),codeEl=document.getElementById('code');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const freezeT=parseFloat(new URLSearchParams(location.search).get('t'));
 const CHARS='.*+x%#@{}();=<>01'.split('');
 let W,H,DPR,parts=[],petals=[],start=performance.now(),raf;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
+// seeded rng so every replay and screenshot is identical
+let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
 
-function rosePoints(){
-  const off=document.createElement('canvas');off.width=off.height=440;
-  const o=off.getContext('2d',{willReadFrequently:true});
-  o.textAlign='center';o.textBaseline='middle';
-  o.font='370px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif';
-  o.fillText('\u{1F339}',220,226);
-  const d=o.getImageData(0,0,440,440).data,pts=[];
-  for(let y=0;y<440;y+=3)for(let x=0;x<440;x+=3){
-    const i=(y*440+x)*4;
-    if(d[i+3]>90)pts.push({x:x/440,y:y/440,r:d[i],g:d[i+1],b:d[i+2]});
+// ---------- offscreen rose, drawn as layered petals so it reads as a rose ----------
+function drawRoseArt(o){
+  const cx=260,cy=205;
+  // stem
+  const sg=o.createLinearGradient(0,340,0,640);sg.addColorStop(0,'#2e8b4a');sg.addColorStop(1,'#14532a');
+  o.strokeStyle=sg;o.lineWidth=17;o.lineCap='round';
+  o.beginPath();o.moveTo(cx,345);o.quadraticCurveTo(cx-14,480,cx-6,632);o.stroke();
+  o.strokeStyle='rgba(140,230,170,.35)';o.lineWidth=4;
+  o.beginPath();o.moveTo(cx-5,360);o.quadraticCurveTo(cx-18,480,cx-11,620);o.stroke();
+  // leaves
+  function leaf(x,y,dir,len,wid){
+    o.save();o.translate(x,y);o.scale(dir,1);o.rotate(-.5);
+    const g=o.createLinearGradient(0,0,len,0);g.addColorStop(0,'#1c6b38');g.addColorStop(1,'#35a35c');
+    o.fillStyle=g;o.beginPath();
+    o.moveTo(0,0);o.bezierCurveTo(len*.35,-wid,len*.8,-wid*.7,len,0);
+    o.bezierCurveTo(len*.8,wid*.7,len*.35,wid,0,0);o.fill();
+    o.strokeStyle='rgba(190,255,210,.55)';o.lineWidth=3;
+    o.beginPath();o.moveTo(4,0);o.quadraticCurveTo(len*.5,-wid*.12,len-6,0);o.stroke();
+    o.restore();
+  }
+  leaf(cx-8,470,-1,150,52);
+  leaf(cx-4,548,1,132,46);
+  // sepals under bloom
+  o.fillStyle='#1e7a3c';
+  for(let i=0;i<5;i++){
+    const a=Math.PI*(.18+i*.16);
+    o.save();o.translate(cx,cy+118);o.rotate(a-Math.PI/2);
+    o.beginPath();o.moveTo(-17,0);o.quadraticCurveTo(0,86,17,0);o.quadraticCurveTo(0,26,-17,0);o.fill();
+    o.restore();
+  }
+  // petal rings, outer to inner
+  const rings=[
+    {n:7,off:98,len:140,wid:132,cols:['#6d071f','#850c28','#750a24']},
+    {n:6,off:66,len:122,wid:112,cols:['#8f0f2e','#a51236','#8f0f2e']},
+    {n:5,off:38,len:100,wid:92,cols:['#ad143a','#bf1a42','#ad143a']},
+    {n:5,off:15,len:76,wid:68,cols:['#c2183f','#d82650','#c2183f']}
+  ];
+  rings.forEach((ring,ri)=>{
+    for(let i=0;i<ring.n;i++){
+      const a=(i/ring.n)*Math.PI*2+ri*.42;
+      o.save();o.translate(cx+Math.cos(a)*ring.off,cy+Math.sin(a)*ring.off*.94);o.rotate(a+Math.PI/2);
+      const g=o.createLinearGradient(0,ring.len*.4,0,-ring.len*.75);
+      g.addColorStop(0,'#4a0413');g.addColorStop(.45,ring.cols[i%3]);g.addColorStop(1,'#e0456a');
+      o.fillStyle=g;o.beginPath();
+      o.moveTo(0,ring.len*.42);
+      o.bezierCurveTo(-ring.wid*.78,ring.len*.08,-ring.wid*.72,-ring.len*.58,-ring.wid*.18,-ring.len*.76);
+      o.quadraticCurveTo(0,-ring.len*.86,ring.wid*.18,-ring.len*.76);
+      o.bezierCurveTo(ring.wid*.72,-ring.len*.58,ring.wid*.78,ring.len*.08,0,ring.len*.42);
+      o.fill();
+      o.strokeStyle='rgba(70,2,16,.65)';o.lineWidth=3;o.stroke();
+      o.strokeStyle='rgba(255,150,170,.4)';o.lineWidth=2.4;
+      o.beginPath();o.moveTo(0,ring.len*.3);o.quadraticCurveTo(ring.wid*.1,-ring.len*.2,0,-ring.len*.66);o.stroke();
+      o.restore();
+    }
+  });
+  // spiral heart of the rose
+  o.lineCap='round';
+  for(let k=0;k<3;k++){
+    o.strokeStyle=k%2?'rgba(255,110,140,.9)':'rgba(90,3,22,.85)';
+    o.lineWidth=10-k*2;o.beginPath();
+    for(let a=0;a<=Math.PI*4.6;a+=.08){
+      const r=66-a*4.0-k*9;if(r<3)break;
+      const x=cx+Math.cos(a+k*2.1)*r,y=cy+Math.sin(a+k*2.1)*r*.94;
+      a===0?o.moveTo(x,y):o.lineTo(x,y);
+    }
+    o.stroke();
+  }
+  o.fillStyle='#e83a63';o.beginPath();o.arc(cx,cy,12,0,6.29);o.fill();
+}
+function sampleArt(draw,w,h,step){
+  const off=document.createElement('canvas');off.width=w;off.height=h;
+  const o=off.getContext('2d',{willReadFrequently:true});draw(o);
+  const d=o.getImageData(0,0,w,h).data,pts=[];
+  for(let y=0;y<h;y+=step)for(let x=0;x<w;x+=step){
+    const i=(y*w+x)*4;
+    if(d[i+3]>110)pts.push({x:x/w,y:y/h,r:d[i],g:d[i+1],b:d[i+2]});
   }
   return pts;
 }
-function heartPoint(t){
-  const x=16*Math.pow(Math.sin(t),3);
-  const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
-  return{x:.5+x/36,y:.5-y/36};
-}
 function build(){
-  const rose=rosePoints();
-  const N=Math.min(5200,rose.length);
-  parts=[];
+  seed=42;
+  const rose=sampleArt(drawRoseArt,520,640,4);
+  const heart=sampleArt(o=>{
+    const g=o.createRadialGradient(190,150,30,200,210,240);
+    g.addColorStop(0,'#ff8fab');g.addColorStop(.55,'#ff4d76');g.addColorStop(1,'#d81b4e');
+    o.fillStyle=g;o.beginPath();
+    o.moveTo(200,368);
+    o.bezierCurveTo(40,250,28,150,86,96);
+    o.bezierCurveTo(132,54,192,78,200,128);
+    o.bezierCurveTo(208,78,268,54,314,96);
+    o.bezierCurveTo(372,150,360,250,200,368);
+    o.fill();
+  },400,400,4);
+  const key=p=>p.y+p.x*.35;
+  rose.sort((a,b)=>key(a)-key(b));heart.sort((a,b)=>key(a)-key(b));
+  const N=5400;parts=[];
   for(let i=0;i<N;i++){
     const rp=rose[Math.floor(i/N*rose.length)];
-    const ht=heartPoint((i/N)*Math.PI*2 + (Math.random()-.5)*.05);
-    const hr=Math.sqrt(Math.random())*.92;
+    const hp=heart[Math.floor(i/N*heart.length)];
     parts.push({
       ch:CHARS[i%CHARS.length],
-      sx:Math.random(),sy:Math.random(),
-      hx:.5+(ht.x-.5)*hr,hy:.5+(ht.y-.5)*hr,
-      rx:rp.x,ry:rp.y,r:rp.r,g:rp.g,b:rp.b,
-      ph:Math.random()*Math.PI*2,delay:Math.random()*.35
+      // start scattered across the letter paper (design coords)
+      sx:78+rnd()*234,sy:116+rnd()*206,
+      hx:70+hp.x*250,hy:96+hp.y*250,
+      rx:44+rp.x*302,ry:16+rp.y*372,
+      r:rp.r,g:rp.g,b:rp.b,
+      hr:hp.r,hg:hp.g,hb:hp.b,
+      ph:rnd()*6.28,delay:rnd()*.5
     });
   }
-  petals=Array.from({length:26},()=>({x:Math.random(),y:Math.random(),s:5+Math.random()*9,ph:Math.random()*6.28,sp:.008+Math.random()*.02,rot:Math.random()*6.28}));
+  petals=Array.from({length:14},(_,i)=>({
+    x:i%2?318+rnd()*52:20+rnd()*52,
+    off:rnd(),sp:.05+rnd()*.05,s:9+rnd()*8,ph:rnd()*6.28,rot:rnd()*6.28
+  }));
 }
 function resize(){
-  DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=Math.round(innerHeight*.54);
+  DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=Math.round(innerHeight*.62);
   canvas.width=W*DPR;canvas.height=H*DPR;
   canvas.style.width=W+'px';canvas.style.height=H+'px';
-  ctx.setTransform(DPR,0,0,DPR,0,0);build();
+}
+// design space is 390x523; scale to fit stage, centered
+function designTransform(){
+  const s=Math.min(W/390,H/523);
+  ctx.setTransform(DPR*s,0,0,DPR*s,DPR*(W-390*s)/2,DPR*(H-523*s)/2);
+  return s;
+}
+function heartPath(cx,cy,size){
+  ctx.beginPath();
+  ctx.moveTo(cx,cy+size*.52);
+  ctx.bezierCurveTo(cx-size*1.05,cy-size*.05,cx-size*.72,cy-size*.78,cx,cy-size*.3);
+  ctx.bezierCurveTo(cx+size*.72,cy-size*.78,cx+size*1.05,cy-size*.05,cx,cy+size*.52);
+  ctx.closePath();
 }
 function drawEnvelope(t){
-  // envelope of floating characters with glowing heart, then flap opens, letter rises
-  const cx=W/2,cy=H*.56,ew=Math.min(W*.78,420),eh=ew*.58;
-  const open=ease(seg(t,2.6,4.2));
-  const rise=ease(seg(t,3.4,5.2));
-  const fade=1-seg(t,8.6,9.6);
-  if(fade<=0)return;
-  ctx.save();ctx.globalAlpha=fade;
-  // letter paper
-  const pw=ew*.86,ph=eh*1.55;
-  const px=cx-pw/2,py=cy-eh/2+6-rise*ph*.62;
+  const fadeIn=ease(seg(t,.4,1.5));
+  const fadeOut=1-seg(t,8.8,9.7);
+  const alpha=fadeIn*fadeOut;
+  if(alpha<=0)return;
+  const open=ease(seg(t,2.4,3.6));
+  const rise=ease(seg(t,3.4,4.9));
+  ctx.save();ctx.globalAlpha=alpha;
+  ctx.beginPath();ctx.rect(-60,-60,510,570);ctx.clip();
+  // soft shadow under envelope
+  ctx.fillStyle='rgba(0,0,0,.55)';
+  ctx.beginPath();ctx.ellipse(195,506,158,13,0,0,6.29);ctx.fill();
+  // envelope back panel
+  let g=ctx.createLinearGradient(0,340,0,498);
+  g.addColorStop(0,'#42101f');g.addColorStop(1,'#22040f');
+  ctx.fillStyle=g;ctx.strokeStyle='rgba(255,140,160,.6)';ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.roundRect(45,340,300,158,10);ctx.fill();ctx.stroke();
+  // flap, tip rises as it opens, drawn behind the letter
+  const tipY=lerp(432,282,open);
+  g=ctx.createLinearGradient(0,tipY,0,345);
+  g.addColorStop(0,'#5c1628');g.addColorStop(1,'#380b1a');
+  ctx.fillStyle=g;ctx.strokeStyle='rgba(255,140,160,.75)';
+  ctx.beginPath();ctx.moveTo(47,342);ctx.lineTo(343,342);ctx.lineTo(195,tipY);ctx.closePath();
+  ctx.fill();ctx.stroke();
+  // letter paper rising out
+  const lw=250,lh=222,lx=70,ly=lerp(362,108,rise);
   if(rise>0){
-    ctx.fillStyle='rgba(255,248,238,.97)';
-    ctx.shadowColor='rgba(255,120,140,.55)';ctx.shadowBlur=34;
-    ctx.beginPath();ctx.roundRect(px,py,pw,ph,6);ctx.fill();
-    ctx.shadowBlur=0;
+    ctx.save();
+    ctx.shadowColor='rgba(255,110,140,.5)';ctx.shadowBlur=30;
+    const pg=ctx.createLinearGradient(0,ly,0,ly+lh);
+    pg.addColorStop(0,'#fffaf0');pg.addColorStop(1,'#ffeedd');
+    ctx.fillStyle=pg;
+    ctx.beginPath();ctx.roundRect(lx,ly,lw,lh,7);ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle='rgba(190,120,110,.5)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.roundRect(lx,ly,lw,lh,7);ctx.stroke();
     const lines=['Dear Divya,','I tried to tell you','how I see you.','Words were not enough.','So I let them bloom.','','Abrar'];
-    ctx.fillStyle='#5b2330';ctx.textAlign='left';
-    ctx.font='italic '+Math.max(17,pw*.062)+'px Georgia,serif';
+    ctx.fillStyle='#5b2330';ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    ctx.font='italic 21px "Segoe Script","Brush Script MT",Georgia,serif';
     lines.forEach((ln,i)=>{
-      const a=seg(t,5.0+i*.62,5.7+i*.62);
-      if(a<=0)return;
-      ctx.globalAlpha=fade*a;
-      ctx.fillText(ln,px+pw*.11,py+ph*.16+i*ph*.115);
+      const a=seg(t,4.7+i*.42,5.25+i*.42);
+      if(a<=0||!ln)return;
+      ctx.globalAlpha=alpha*a;
+      ctx.fillText(ln,lx+30,ly+44+i*27);
     });
-    ctx.globalAlpha=fade;
+    ctx.globalAlpha=alpha;
   }
-  // envelope body
-  ctx.fillStyle='rgba(26,4,12,.92)';
-  ctx.strokeStyle='rgba(255,120,145,.8)';ctx.lineWidth=1.4;
-  ctx.beginPath();ctx.roundRect(cx-ew/2,cy-eh/2,ew,eh,8);ctx.fill();ctx.stroke();
-  // floating characters along envelope edges
-  ctx.font='13px monospace';ctx.textAlign='center';
-  for(let i=0;i<90;i++){
-    const p=i/90;let x,y;
-    if(i<30){x=cx-ew/2+p*3*ew/3*1;y=cy-eh/2;}
-    else if(i<60){x=cx-ew/2+((i-30)/30)*ew;y=cy+eh/2;}
-    else if(i<75){x=cx-ew/2;y=cy-eh/2+((i-60)/15)*eh;}
-    else{x=cx+ew/2;y=cy-eh/2+((i-75)/15)*eh;}
-    const wob=Math.sin(t*1.6+i)*2.2;
-    ctx.fillStyle='rgba(255,150,168,.75)';
-    ctx.fillText(CHARS[i%CHARS.length],x+wob,y+Math.cos(t*1.3+i)*2);
-  }
-  // side folds
-  ctx.strokeStyle='rgba(255,120,145,.45)';
+  // envelope front body over the letter lower edge
+  g=ctx.createLinearGradient(0,340,0,498);
+  g.addColorStop(0,'#521426');g.addColorStop(1,'#2c0513');
+  ctx.fillStyle=g;ctx.strokeStyle='rgba(255,140,160,.65)';ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.roundRect(45,340,300,158,10);ctx.fill();ctx.stroke();
+  // side and bottom folds for depth
+  ctx.fillStyle='rgba(255,105,135,.09)';
+  ctx.beginPath();ctx.moveTo(45,498);ctx.lineTo(195,424);ctx.lineTo(345,498);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,140,160,.4)';ctx.lineWidth=1.3;
   ctx.beginPath();
-  ctx.moveTo(cx-ew/2,cy+eh/2);ctx.lineTo(cx,cy+eh*.08);ctx.lineTo(cx+ew/2,cy+eh/2);
+  ctx.moveTo(45,344);ctx.lineTo(195,424);ctx.lineTo(345,344);
+  ctx.moveTo(45,498);ctx.lineTo(195,424);ctx.lineTo(345,498);
   ctx.stroke();
-  // flap opening upward
-  const flapY=cy-eh/2-open*eh*.95;
-  ctx.fillStyle='rgba(44,6,18,.96)';
-  ctx.strokeStyle='rgba(255,120,145,.85)';
-  ctx.beginPath();
-  ctx.moveTo(cx-ew/2,cy-eh/2);ctx.lineTo(cx+ew/2,cy-eh/2);ctx.lineTo(cx,flapY+ (1-open)*eh*.52);
-  ctx.closePath();ctx.fill();ctx.stroke();
-  // glowing heart seal
-  const hs=1+Math.sin(t*2.4)*.08,ha=1-open;
-  if(ha>0){
-    ctx.globalAlpha=fade*ha;
-    ctx.save();ctx.translate(cx,cy+eh*.02);ctx.scale(hs,hs);
-    ctx.shadowColor='#ff2d55';ctx.shadowBlur=30;ctx.fillStyle='#ff3355';
-    ctx.beginPath();
-    ctx.moveTo(0,14);
-    ctx.bezierCurveTo(-26,-6,-14,-26,0,-12);
-    ctx.bezierCurveTo(14,-26,26,-6,0,14);
-    ctx.fill();ctx.restore();
+  // glowing heart seal, fades as flap opens
+  const sealA=1-seg(t,2.4,3.1);
+  if(sealA>0){
+    const pulse=1+Math.sin(t*2.6)*.07;
+    ctx.globalAlpha=alpha*sealA;
+    ctx.save();ctx.translate(195,424);ctx.scale(pulse,pulse);
+    ctx.shadowColor='#ff2d55';ctx.shadowBlur=34;
+    const hg=ctx.createRadialGradient(-8,-14,4,0,0,42);
+    hg.addColorStop(0,'#ff8fab');hg.addColorStop(.6,'#ff3355');hg.addColorStop(1,'#c40f3d');
+    ctx.fillStyle=hg;heartPath(0,0,34);ctx.fill();
+    ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,255,.75)';
+    ctx.beginPath();ctx.ellipse(-11,-13,6,4,-.6,0,6.29);ctx.fill();
+    ctx.restore();ctx.globalAlpha=alpha;
+  }
+  // small code characters floating evenly around the envelope
+  ctx.font='12px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+  const per=2*(332+190);
+  for(let i=0;i<30;i++){
+    let d=(i/30)*per,x,y;
+    if(d<332){x=29+d;y=324;}
+    else if(d<332+190){x=361;y=324+(d-332);}
+    else if(d<664+190){x=361-(d-522);y=514;}
+    else{x=29;y=514-(d-854);}
+    const tw=.35+.45*(.5+.5*Math.sin(t*2+i*1.7));
+    ctx.fillStyle='rgba(255,150,170,'+tw+')';
+    ctx.fillText(CHARS[i%CHARS.length],x+Math.sin(t+i)*2,y+Math.cos(t*.8+i)*2);
   }
   ctx.restore();
 }
 function drawParticles(t){
-  const toHeart=ease(seg(t,9.2,11.4));
-  const toRose=ease(seg(t,12.2,15.2));
-  if(t<8.8)return;
-  const size=Math.min(W*.94,H*.56);
-  const ox=(W-size)/2,oy=H*.50-size/2;
+  if(t<8.7)return;
+  const appear=seg(t,8.8,9.6);
   ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.font='11px monospace';
   for(const p of parts){
-    const a1=ease(seg(t,9.0+p.delay,11.2+p.delay));
-    const a2=ease(seg(t,12.0+p.delay,15.0+p.delay));
+    const a1=ease(seg(t,9.3+p.delay,11.0+p.delay));
+    const a2=ease(seg(t,11.8+p.delay*.7,14.3+p.delay*.7));
     let x=lerp(p.sx,p.hx,a1),y=lerp(p.sy,p.hy,a1);
     x=lerp(x,p.rx,a2);y=lerp(y,p.ry,a2);
-    const tw=Math.sin(t*2+p.ph)*1.6;
-    const px=ox+x*size+tw,py=oy+y*size+Math.cos(t*1.7+p.ph)*1.4;
-    if(a2>.02){
-      ctx.fillStyle='rgba('+p.r+','+p.g+','+p.b+','+(0.25+0.75*a2)+')';
+    const settled=Math.max(a1,a2);
+    const drift=(1-settled)*7;
+    x+=Math.sin(t*1.8+p.ph)*drift*.4+Math.sin(t*1.1+p.ph)*1.1;
+    y+=Math.cos(t*1.5+p.ph)*drift*.4+Math.cos(t*.9+p.ph)*1.1;
+    const r=Math.round(lerp(p.hr,p.r,a2)),gg=Math.round(lerp(p.hg,p.g,a2)),b=Math.round(lerp(p.hb,p.b,a2));
+    ctx.fillStyle='rgba('+r+','+gg+','+b+','+(appear*(.55+.45*settled))+')';
+    if(a2>.35||a1>.75){
+      ctx.beginPath();ctx.arc(x,y,2.5,0,6.29);ctx.fill();
     }else{
-      ctx.fillStyle='rgba(255,'+Math.floor(120+80*Math.sin(p.ph))+',170,'+(0.35+0.6*a1)+')';
-    }
-    if(a2>.55&&p.ch.length===1&&(p.ph*10|0)%3===0){
-      ctx.fillRect(px-1.4,py-1.4,2.8,2.8);
-    }else{
-      ctx.fillText(p.ch,px,py);
+      ctx.font='11px monospace';ctx.fillText(p.ch,x,y);
     }
   }
-  // drifting petals after bloom
-  const pa=seg(t,14.6,16);
+  // shaped petals drifting at the sides, fading before the caption zone
+  const pa=seg(t,14.4,15.4);
   if(pa>0){
     for(const pt of petals){
-      pt.y+=pt.sp/60;pt.x+=Math.sin(t+pt.ph)*.0006;pt.rot+=.01;
-      if(pt.y>1.05){pt.y=-.05;pt.x=Math.random();}
-      ctx.save();ctx.translate(pt.x*W,pt.y*H);ctx.rotate(pt.rot);
-      ctx.globalAlpha=pa*.8;ctx.fillStyle='#e8264a';
-      ctx.beginPath();ctx.ellipse(0,0,pt.s,pt.s*.55,0,0,6.29);ctx.fill();
+      const prog=((pt.off+(t-14.4)*pt.sp)%1+1)%1;
+      const y=30+prog*360;
+      const x=pt.x+Math.sin(t*.9+pt.ph)*13;
+      const fade=Math.sin(prog*Math.PI);
+      ctx.save();ctx.translate(x,y);ctx.rotate(pt.rot+Math.sin(t*.7+pt.ph)*.7);
+      ctx.globalAlpha=pa*fade*.85;
+      const pg=ctx.createLinearGradient(0,-pt.s,0,pt.s);
+      pg.addColorStop(0,'#ff6b8a');pg.addColorStop(1,'#c40f3d');
+      ctx.fillStyle=pg;ctx.beginPath();
+      ctx.moveTo(0,-pt.s);
+      ctx.bezierCurveTo(pt.s*.85,-pt.s*.35,pt.s*.6,pt.s*.75,0,pt.s);
+      ctx.bezierCurveTo(-pt.s*.6,pt.s*.75,-pt.s*.85,-pt.s*.35,0,-pt.s);
+      ctx.fill();
+      ctx.strokeStyle='rgba(255,170,185,.5)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(0,-pt.s*.8);ctx.quadraticCurveTo(pt.s*.15,0,0,pt.s*.8);ctx.stroke();
       ctx.restore();
     }
     ctx.globalAlpha=1;
   }
 }
-const CODE_LINES=[
-'<span class=c>&lt;!-- a letter, turned into a rose --&gt;</span>',
-'<span class=k>const</span> letter = <span class=s>"for Divya"</span>;',
-'<span class=k>const</span> words = [<span class=s>"beautiful"</span>, <span class=s>"bloom"</span>];',
-'',
-'<span class=k>function</span> <span class=f>envelope</span>() {',
-'  heart.<span class=f>glow</span>(<span class=s>"#ff3355"</span>);',
-'  flap.<span class=f>open</span>();',
-'}',
-'',
-'<span class=k>function</span> <span class=f>write</span>() {',
-'  <span class=k>return</span> <span class=s>"words were not enough"</span>;',
-'}',
-'',
-'particles.<span class=f>from</span>(letter)',
-'  .<span class=f>form</span>(<span class=s>"heart"</span>)',
-'  .<span class=f>bloom</span>(<span class=s>"rose"</span>, { petals: <span class=n>26</span> });',
-'',
-'<span class=c>// this is how I see you</span>',
-'<span class=k>const</span> from = <span class=s>"Abrar"</span>;'
+const CODE=[
+[0.3,'<span class=c>// a letter, turned into a rose</span>'],
+[0.9,'<span class=k>const</span> <span class=o>letter</span> <span class=o>=</span> <span class=s>"for Divya"</span><span class=o>;</span>'],
+[1.6,''],
+[2.4,'<span class=o>envelope.</span><span class=f>seal</span><span class=o>(</span><span class=s>"heart"</span><span class=o>);</span>'],
+[3.1,'<span class=o>flap.</span><span class=f>open</span><span class=o>();</span>'],
+[3.9,'<span class=o>letter.</span><span class=f>rise</span><span class=o>();</span>'],
+[4.7,'<span class=o>letter.</span><span class=f>write</span><span class=o>(</span><span class=s>"Dear Divya,"</span><span class=o>);</span>'],
+[5.8,'<span class=c>// words were not enough</span>'],
+[6.6,''],
+[8.8,'<span class=o>particles.</span><span class=f>from</span><span class=o>(letter)</span>'],
+[9.9,'<span class=o>  .</span><span class=f>form</span><span class=o>(</span><span class=s>"heart"</span><span class=o>)</span>'],
+[11.9,'<span class=o>  .</span><span class=f>bloom</span><span class=o>(</span><span class=s>"rose"</span><span class=o>);</span>'],
+[14.7,'<span class=c>// this is how I see you</span>'],
+[15.3,'<span class=k>const</span> <span class=o>from</span> <span class=o>=</span> <span class=s>"Abrar"</span><span class=o>;</span>']
 ];
-const codeEl=document.getElementById('code');
+codeEl.innerHTML=CODE.map((l,i)=>'<div class=line><span class=ln>'+(i+1)+'</span><span class=src>'+(l[1]||' ')+'</span></div>').join('');
+const lineEls=[...codeEl.children];
 function frame(now){
-  const t=reduced?17:(now-start)/1000;
-  ctx.clearRect(0,0,W,H);
+  const t=reduced?16.5:(isNaN(freezeT)?(now-start)/1000:freezeT);
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  designTransform();
   drawEnvelope(t);
   drawParticles(t);
-  topEl.style.opacity=t>8.8?Math.max(0,1-(t-8.8)):1;
-  const shown=Math.min(CODE_LINES.length,Math.floor(t*1.25)+1);
-  codeEl.innerHTML=CODE_LINES.slice(0,shown).join('\n');
-  if(t>15.4)bottomEl.classList.add('show');
-  if(!reduced&&t<40)raf=requestAnimationFrame(frame);
+  topEl.style.opacity=seg(t,.2,1.1)*(1-seg(t,8.6,9.4));
+  bottomEl.style.opacity=seg(t,14.6,15.6);
+  let last=-1;
+  CODE.forEach((l,i)=>{
+    const on=t>=l[0];
+    lineEls[i].classList.toggle('on',on);
+    lineEls[i].classList.remove('cur');
+    if(on)last=i;
+  });
+  if(last>=0)lineEls[last].classList.add('cur');
+  if(!reduced&&isNaN(freezeT))raf=requestAnimationFrame(frame);
 }
 function play(){
   cancelAnimationFrame(raf);
-  bottomEl.classList.remove('show');
-  topEl.style.opacity=1;
   build();
   start=performance.now();
   raf=requestAnimationFrame(frame);
 }
 addEventListener('click',play);
-addEventListener('resize',()=>{resize();if(reduced)frame(performance.now());});
+addEventListener('resize',()=>{resize();if(reduced||!isNaN(freezeT))frame(performance.now());});
 resize();play();
 </script>
 </body>
