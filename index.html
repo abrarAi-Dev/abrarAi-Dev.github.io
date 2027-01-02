@@ -390,7 +390,7 @@ if(!reduced){
     el.addEventListener('pointermove',e=>{
       const r=el.getBoundingClientRect();
       const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      el.style.transform='perspective(800px) rotateX('+(-y*7)+'deg) rotateY('+(x*7)+'deg) translateY(-4px)';
+      el.style.transform='perspective(700px) rotateX('+(-y*11)+'deg) rotateY('+(x*11)+'deg) translateY(-6px) scale(1.015)';
     });
     el.addEventListener('pointerleave',()=>el.style.transform='');
   });
@@ -426,15 +426,16 @@ document.getElementById('tiltBtn').addEventListener('click',async()=>{
       const permission=await DeviceOrientationEvent.requestPermission();
       if(permission!=='granted'){btn.textContent='Tilt not allowed';return;}
     }
+    btn.textContent='Tilt is alive, move your device';
     addEventListener('deviceorientation',e=>{
+      if(e.gamma===null && e.beta===null) return;
       const card=document.getElementById('compassCard');
       const x=Math.max(-14,Math.min(14,(e.gamma||0)/2));
       const y=Math.max(-14,Math.min(14,((e.beta||45)-45)/2));
       card.style.setProperty('--ry',x+'deg');
       card.style.setProperty('--rx',(-y)+'deg');
-      needle.style.setProperty('--deg',((e.alpha||0)%360)+'deg');
+      if(e.alpha!==null) needle.style.setProperty('--deg',(e.alpha%360)+'deg');
     });
-    btn.textContent='Tilt is alive';
   }catch(err){btn.textContent='Tilt unavailable here';}
 });
 </script>
