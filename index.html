@@ -137,6 +137,37 @@ body.lantern-on .hero{background:radial-gradient(circle at var(--lx,78%) var(--l
   .btn:hover{transform:none}
   .project{--scale:1}
 }
+/* Alive layer: fireflies, depth, reveal, tilt, progress. Reduced motion turns it off below. */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:80}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.hero-grid{z-index:2}
+@keyframes floaty{0%,100%{transform:translateY(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}50%{transform:translateY(-10px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}}
+.compass-card{animation:floaty 7s ease-in-out infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.compass::before{content:"";position:absolute;inset:18px;border:2px dashed rgba(35,68,51,.35);border-radius:50%;animation:spinSlow 36s linear infinite}
+.compass::after{content:"";position:absolute;inset:52px;border:1px solid rgba(217,154,43,.55);border-radius:50%;animation:spinSlow 24s linear infinite reverse}
+.needle{z-index:2}
+.reveal{opacity:0;transform:translateY(34px) rotateX(7deg);transform-origin:top;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1)}
+.reveal.in{opacity:1;transform:none}
+.card,.proof,.job,.detail,.contact{transition:transform .35s ease,box-shadow .35s ease;transform-style:preserve-3d;will-change:transform}
+.card:hover,.proof:hover,.job:hover{box-shadow:0 28px 60px rgba(0,0,0,.28)}
+.project{position:relative;overflow:hidden}
+.project::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.34) 50%,transparent 58%);transform:translateX(-70%) rotate(8deg);transition:transform .8s ease;pointer-events:none}
+.project[aria-selected="true"]::after{transform:translateX(70%) rotate(8deg)}
+@keyframes campPulse{0%,100%{box-shadow:0 24px 60px rgba(0,0,0,.35)}50%{box-shadow:0 30px 76px rgba(217,154,43,.38)}}
+.project[aria-selected="true"]{animation:campPulse 3.6s ease-in-out infinite}
+.detail.flip{animation:detailIn .55s cubic-bezier(.2,.9,.25,1)}
+@keyframes detailIn{from{opacity:.35;transform:perspective(900px) rotateX(9deg) translateY(16px)}to{opacity:1;transform:none}}
+.kicker{position:relative}
+.btn{transition:transform .25s ease,background .25s ease,color .25s ease}
+.skills span{transition:transform .25s ease,background .25s ease}
+.skills span:hover{transform:translateY(-4px) rotate(-1deg);background:var(--accent);color:var(--accent-ink)}
+.layer{transition:transform .12s linear}
+@media (prefers-reduced-motion:reduce){
+  .compass-card,.compass::before,.compass::after,.project[aria-selected="true"]{animation:none!important}
+  .reveal{opacity:1;transform:none}
+  #embers{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}
   .compass-card,.project{transform:none!important}
@@ -144,12 +175,14 @@ body.lantern-on .hero{background:radial-gradient(circle at var(--lx,78%) var(--l
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 <header class="topbar"><nav class="nav" aria-label="Portfolio">
 <a href="#home" class="active">Home</a><a href="#proof">Proof</a><a href="#projects">Projects</a><a href="#community">Community</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
 <button id="themeBtn" type="button" aria-pressed="false">Daylight</button>
 </nav></header>
 
 <main id="home" class="hero">
+<canvas id="embers" aria-hidden="true"></canvas>
 <div class="trail-scene" aria-hidden="true">
 <div class="layer back"><svg viewBox="0 0 1200 420" preserveAspectRatio="none"><path d="M0 300 L140 170 L260 270 L420 120 L560 260 L720 140 L880 280 L1030 150 L1200 300 L1200 420 L0 420Z" fill="#234433"/></svg></div>
 <div class="layer mid"><svg viewBox="0 0 1200 420" preserveAspectRatio="none"><path d="M0 340 L120 230 L250 330 L390 210 L540 340 L700 220 L850 340 L1000 230 L1200 350 L1200 420 L0 420Z" fill="#183626"/></svg></div>
@@ -161,7 +194,7 @@ body.lantern-on .hero{background:radial-gradient(circle at var(--lx,78%) var(--l
 <h1>Service first. <em>Systems that serve.</em></h1>
 <p class="lede">Service taught me people. Data taught me patterns. AI helps me connect both. Member experience, clean data and practical AI, checked by a person before it reaches a family.</p>
 <div class="role"><strong>Member Experience and AI Systems Coordinator</strong><span>Indian Waters Council, Scouting America · Columbia, SC · Since Dec 9, 2026</span></div>
-<div class="actions"><a class="btn primary" href="#projects">Walk the project trail</a><a class="btn" href="#contact">Start a conversation</a></div>
+<div class="actions"><a class="btn primary" href="#projects">Walk the project trail</a><a class="btn" href="#contact">Start a conversation</a><button class="btn" id="tiltBtn" type="button">Tilt to explore</button></div>
 </div>
 <div class="compass-card" id="compassCard">
 <div class="compass" aria-hidden="true"><b class="n">N</b><b class="e">E</b><b class="s">S</b><b class="w">W</b><div class="needle" id="needle"></div></div>
@@ -338,6 +371,72 @@ addEventListener('scroll',()=>{
 
 const compare=document.getElementById('compare'), range=document.getElementById('compareRange');
 range.addEventListener('input',()=>compare.style.setProperty('--split',range.value+'%'));
+
+/* Alive layer */
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.section-head,.proof,.card,.job,.detail,.contact,.compare').forEach(el=>el.classList.add('reveal'));
+if(!reduced && 'IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}else{
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+}
+addEventListener('scroll',()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%';
+},{passive:true});
+if(!reduced){
+  document.querySelectorAll('.card,.proof,.job').forEach(el=>{
+    el.addEventListener('pointermove',e=>{
+      const r=el.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform='perspective(800px) rotateX('+(-y*7)+'deg) rotateY('+(x*7)+'deg) translateY(-4px)';
+    });
+    el.addEventListener('pointerleave',()=>el.style.transform='');
+  });
+  let auto=setInterval(()=>select(selected+1,true),6500);
+  ['pointerdown','touchstart','wheel'].forEach(ev=>ring.addEventListener(ev,()=>{clearInterval(auto);},{passive:true,once:true}));
+  const canvas=document.getElementById('embers'), ctx=canvas.getContext('2d');
+  let dots=[];
+  function sizeCanvas(){
+    canvas.width=canvas.clientWidth*devicePixelRatio;
+    canvas.height=canvas.clientHeight*devicePixelRatio;
+    const count=Math.min(90,Math.max(36,innerWidth/14));
+    dots=Array.from({length:count},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:(Math.random()*2.2+.7)*devicePixelRatio,s:(Math.random()*.35+.12)*devicePixelRatio,drift:(Math.random()-.5)*.25*devicePixelRatio,a:Math.random()*.65+.25}));
+  }
+  sizeCanvas(); addEventListener('resize',sizeCanvas);
+  (function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    dots.forEach(d=>{
+      d.y-=d.s; d.x+=d.drift;
+      if(d.y<-10){d.y=canvas.height+10;d.x=Math.random()*canvas.width;}
+      ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,205,92,'+d.a+')'; ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+}
+const detailBox=document.querySelector('.detail');
+const oldSelect=select;
+select=function(i,scroll){oldSelect(i,scroll);detailBox.classList.remove('flip');void detailBox.offsetWidth;detailBox.classList.add('flip');};
+document.getElementById('tiltBtn').addEventListener('click',async()=>{
+  const btn=document.getElementById('tiltBtn');
+  try{
+    if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
+      const permission=await DeviceOrientationEvent.requestPermission();
+      if(permission!=='granted'){btn.textContent='Tilt not allowed';return;}
+    }
+    addEventListener('deviceorientation',e=>{
+      const card=document.getElementById('compassCard');
+      const x=Math.max(-14,Math.min(14,(e.gamma||0)/2));
+      const y=Math.max(-14,Math.min(14,((e.beta||45)-45)/2));
+      card.style.setProperty('--ry',x+'deg');
+      card.style.setProperty('--rx',(-y)+'deg');
+      needle.style.setProperty('--deg',((e.alpha||0)%360)+'deg');
+    });
+    btn.textContent='Tilt is alive';
+  }catch(err){btn.textContent='Tilt unavailable here';}
+});
 </script>
 </body>
 </html>
